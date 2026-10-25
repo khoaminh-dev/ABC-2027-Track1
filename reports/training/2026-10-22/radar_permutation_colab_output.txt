@@ -1,0 +1,176 @@
+Chưa có last.pt permutation tương thích; tạo một run mới.
+=== RADAR PERMUTATION — KHỞI TẠO / CỬA SỔ / NHÃN: PASS ===
+Training run: /content/drive/MyDrive/ABC2027/training_reports/20261022T122027_592395Z/radar_permutation15_20261022T122429_492667Z
+Train: chọn đều 6 thứ tự radar, gồm thứ tự gốc; validation giữ nguyên.
+Train: 2,048 windows / 256 batches mỗi epoch | val: 231 batches | tối đa 30 epochs
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+Epoch 01/30 | train 128/256 | loss=0.4512
+Epoch 01/30 | train 256/256 | loss=0.3939
+Epoch 01 | validation toàn bộ stream...
+Epoch 01 | mean F1=0.3692 | F1@0.5=0.2736 | FA/h=87.37 | best=0.3692 (epoch 1) | 81.7 s *
+Epoch 02/30 | train 128/256 | loss=0.2791
+Epoch 02/30 | train 256/256 | loss=0.2790
+Epoch 02 | validation toàn bộ stream...
+Epoch 02 | mean F1=0.3086 | F1@0.5=0.2609 | FA/h=127.39 | best=0.3692 (epoch 1) | 74.6 s
+Epoch 03/30 | train 128/256 | loss=0.2542
+Epoch 03/30 | train 256/256 | loss=0.2432
+Epoch 03 | validation toàn bộ stream...
+Epoch 03 | mean F1=0.3550 | F1@0.5=0.3195 | FA/h=102.50 | best=0.3692 (epoch 1) | 73.0 s
+Epoch 04/30 | train 128/256 | loss=0.2268
+Epoch 04/30 | train 256/256 | loss=0.2237
+Epoch 04 | validation toàn bộ stream...
+Epoch 04 | mean F1=0.4032 | F1@0.5=0.3299 | FA/h=79.07 | best=0.4032 (epoch 4) | 71.8 s *
+Epoch 05/30 | train 128/256 | loss=0.2027
+Epoch 05/30 | train 256/256 | loss=0.1891
+Epoch 05 | validation toàn bộ stream...
+Epoch 05 | mean F1=0.6073 | F1@0.5=0.5340 | FA/h=31.73 | best=0.6073 (epoch 5) | 76.3 s *
+Epoch 06/30 | train 128/256 | loss=0.1856
+Epoch 06/30 | train 256/256 | loss=0.1759
+Epoch 06 | validation toàn bộ stream...
+Epoch 06 | mean F1=0.5327 | F1@0.5=0.4475 | FA/h=44.90 | best=0.6073 (epoch 5) | 75.3 s
+Epoch 07/30 | train 128/256 | loss=0.1547
+Epoch 07/30 | train 256/256 | loss=0.1480
+Epoch 07 | validation toàn bộ stream...
+Epoch 07 | mean F1=0.6061 | F1@0.5=0.5027 | FA/h=30.26 | best=0.6073 (epoch 5) | 75.4 s
+Epoch 08/30 | train 128/256 | loss=0.1555
+Epoch 08/30 | train 256/256 | loss=0.1490
+Epoch 08 | validation toàn bộ stream...
+Epoch 08 | mean F1=0.5978 | F1@0.5=0.4565 | FA/h=28.80 | best=0.6073 (epoch 5) | 77.7 s
+Epoch 09/30 | train 128/256 | loss=0.1316
+Epoch 09/30 | train 256/256 | loss=0.1256
+Epoch 09 | validation toàn bộ stream...
+Epoch 09 | mean F1=0.5892 | F1@0.5=0.4747 | FA/h=34.17 | best=0.6073 (epoch 5) | 80.0 s
+Epoch 10/30 | train 128/256 | loss=0.1229
+Epoch 10/30 | train 256/256 | loss=0.1181
+Epoch 10 | validation toàn bộ stream...
+Epoch 10 | mean F1=0.5673 | F1@0.5=0.4808 | FA/h=39.05 | best=0.6073 (epoch 5) | 77.1 s
+Epoch 11/30 | train 128/256 | loss=0.0989
+Epoch 11/30 | train 256/256 | loss=0.0981
+Epoch 11 | validation toàn bộ stream...
+Epoch 11 | mean F1=0.6041 | F1@0.5=0.4972 | FA/h=28.31 | best=0.6073 (epoch 5) | 77.4 s
+Epoch 12/30 | train 128/256 | loss=0.0876
+Epoch 12/30 | train 256/256 | loss=0.0855
+Epoch 12 | validation toàn bộ stream...
+Epoch 12 | mean F1=0.5704 | F1@0.5=0.4385 | FA/h=31.73 | best=0.6073 (epoch 5) | 80.4 s
+Epoch 13/30 | train 128/256 | loss=0.0777
+Epoch 13/30 | train 256/256 | loss=0.0745
+Epoch 13 | validation toàn bộ stream...
+Epoch 13 | mean F1=0.6292 | F1@0.5=0.4750 | FA/h=19.52 | best=0.6292 (epoch 13) | 79.6 s *
+Epoch 14/30 | train 128/256 | loss=0.0697
+Epoch 14/30 | train 256/256 | loss=0.0653
+Epoch 14 | validation toàn bộ stream...
+Epoch 14 | mean F1=0.5746 | F1@0.5=0.4420 | FA/h=29.28 | best=0.6292 (epoch 13) | 77.2 s
+Epoch 15/30 | train 128/256 | loss=0.0561
+Epoch 15/30 | train 256/256 | loss=0.0573
+Epoch 15 | validation toàn bộ stream...
+Epoch 15 | mean F1=0.5586 | F1@0.5=0.4216 | FA/h=32.21 | best=0.6292 (epoch 13) | 78.2 s
+Epoch 16/30 | train 128/256 | loss=0.0483
+Epoch 16/30 | train 256/256 | loss=0.0478
+Epoch 16 | validation toàn bộ stream...
+Epoch 16 | mean F1=0.6142 | F1@0.5=0.4607 | FA/h=26.36 | best=0.6292 (epoch 13) | 80.2 s
+Epoch 17/30 | train 128/256 | loss=0.0514
+Epoch 17/30 | train 256/256 | loss=0.0455
+Epoch 17 | validation toàn bộ stream...
+Epoch 17 | mean F1=0.6105 | F1@0.5=0.4719 | FA/h=26.36 | best=0.6292 (epoch 13) | 78.4 s
+Epoch 18/30 | train 128/256 | loss=0.0309
+Epoch 18/30 | train 256/256 | loss=0.0320
+Epoch 18 | validation toàn bộ stream...
+Epoch 18 | mean F1=0.5665 | F1@0.5=0.3931 | FA/h=26.36 | best=0.6292 (epoch 13) | 77.0 s
+Epoch 19/30 | train 128/256 | loss=0.0334
+Epoch 19/30 | train 256/256 | loss=0.0305
+Epoch 19 | validation toàn bộ stream...
+Epoch 19 | mean F1=0.6000 | F1@0.5=0.4471 | FA/h=24.40 | best=0.6292 (epoch 13) | 77.9 s
+Epoch 20/30 | train 128/256 | loss=0.0273
+Epoch 20/30 | train 256/256 | loss=0.0269
+Epoch 20 | validation toàn bộ stream...
+Epoch 20 | mean F1=0.6089 | F1@0.5=0.4971 | FA/h=25.87 | best=0.6292 (epoch 13) | 79.8 s
+Epoch 21/30 | train 128/256 | loss=0.0202
+Epoch 21/30 | train 256/256 | loss=0.0196
+Epoch 21 | validation toàn bộ stream...
+Epoch 21 | mean F1=0.6082 | F1@0.5=0.4678 | FA/h=24.40 | best=0.6292 (epoch 13) | 81.3 s
+
+=== CHECKPOINT ĐƯỢC CHỌN THEO PROTOCOL BASELINE ===
+best_epoch	completed_epochs	optimizer_steps	source	mean_event_f1	f1@0.1	f1@0.3	f1@0.5	f1@0.7	tp@0.3	fp@0.3	fn@0.3	fa_per_hour@0.3	start_mae_s@0.3	start_median_abs_s@0.3	end_mae_s@0.3	ignored_predictions@0.3
+0	13	21	5376	selection_decoder	0.62917	0.75	0.6625	0.475	0.3125	53	40	14	19.52331	0.57132	0.32	0.41434	12
+
+
+=== BASELINE VÀ RADAR PERMUTATION — D08 CỐ ĐỊNH ===
+model	epoch	source	mean_event_f1	f1@0.1	f1@0.3	f1@0.5	f1@0.7	tp@0.3	fp@0.3	fn@0.3	fa_per_hour@0.3	start_mae_s@0.3	start_median_abs_s@0.3	end_mae_s@0.3	ignored_predictions@0.3	delta_mean_f1_pp
+0	baseline	12	baseline	0.75058	0.81119	0.76923	0.67133	0.44755	55	21	12	10.24974	0.43491	0.18	0.37600	13	0.00000
+1	radar_permutation	13	radar_permutation	0.66667	0.79470	0.71523	0.49007	0.31788	54	30	13	14.64248	0.62926	0.38	0.48444	11	-8.39161
+
+=== RECALL THEO LOẠI TÉ — VALIDATION ===
+model	tiou_threshold	fall_type	evaluable	tp	fn	recall
+0	baseline	0.3	Chute01	14	11	3	0.7857
+1	baseline	0.3	Chute02	19	19	0	1.0000
+2	baseline	0.3	Chute03	20	19	1	0.9500
+3	baseline	0.3	Chute04	14	6	8	0.4286
+4	baseline	0.5	Chute01	14	9	5	0.6429
+5	baseline	0.5	Chute02	19	17	2	0.8947
+6	baseline	0.5	Chute03	20	17	3	0.8500
+7	baseline	0.5	Chute04	14	5	9	0.3571
+8	radar_permutation	0.3	Chute01	14	12	2	0.8571
+9	radar_permutation	0.3	Chute02	19	18	1	0.9474
+10	radar_permutation	0.3	Chute03	20	16	4	0.8000
+11	radar_permutation	0.3	Chute04	14	8	6	0.5714
+12	radar_permutation	0.5	Chute01	14	7	7	0.5000
+13	radar_permutation	0.5	Chute02	19	14	5	0.7368
+14	radar_permutation	0.5	Chute03	20	10	10	0.5000
+15	radar_permutation	0.5	Chute04	14	6	8	0.4286
+
+=== EVENT ĐƯỢC / MẤT MATCH SO VỚI BASELINE ===
+tiou_threshold	transition	events
+0	0.3	gained_TP	5
+1	0.3	kept_TP	49
+2	0.3	lost_TP	6
+3	0.3	still_FN	7
+4	0.5	gained_TP	5
+5	0.5	kept_TP	32
+6	0.5	lost_TP	16
+7	0.5	still_FN	14
+
+tiou_threshold	gt_id	stream_id	fall_type	transition	matched_tiou_baseline	matched_tiou_permutation	p_max_baseline	p_max_permutation
+2	0.3	gt_0363	val_00	Chute04	gained_TP	NaN	0.51471	0.00080	0.99464
+9	0.3	gt_0376	val_00	Chute03	lost_TP	0.89423	NaN	0.99914	0.15689
+16	0.3	gt_0386	val_00	Chute04	gained_TP	NaN	0.35882	0.02422	0.98772
+18	0.3	gt_0388	val_00	Chute02	lost_TP	0.55866	NaN	0.99879	0.01541
+25	0.3	gt_0402	val_01	Chute03	lost_TP	0.75373	NaN	0.99899	0.24517
+34	0.3	gt_0419	val_01	Chute03	lost_TP	0.93458	NaN	0.99917	0.09503
+35	0.3	gt_0420	val_01	Chute03	gained_TP	NaN	0.71658	0.46552	0.99141
+53	0.3	gt_0448	val_02	Chute01	gained_TP	NaN	0.37736	0.99889	0.99699
+57	0.3	gt_0454	val_02	Chute04	lost_TP	0.69620	NaN	0.99833	0.99736
+62	0.3	gt_0470	val_03	Chute04	gained_TP	NaN	0.34848	0.96674	0.93377
+66	0.3	gt_0477	val_04	Chute03	lost_TP	0.75676	NaN	0.99918	0.60520
+67	0.5	gt_0360	val_00	Chute01	lost_TP	0.69531	NaN	0.99914	0.94153
+69	0.5	gt_0363	val_00	Chute04	gained_TP	NaN	0.51471	0.00080	0.99464
+76	0.5	gt_0376	val_00	Chute03	lost_TP	0.89423	NaN	0.99914	0.15689
+82	0.5	gt_0385	val_00	Chute02	lost_TP	0.75714	NaN	0.99918	0.99670
+85	0.5	gt_0388	val_00	Chute02	lost_TP	0.55866	NaN	0.99879	0.01541
+87	0.5	gt_0391	val_00	Chute01	gained_TP	NaN	0.59350	0.99925	0.99701
+90	0.5	gt_0399	val_01	Chute03	lost_TP	0.88889	NaN	0.99889	0.99662
+92	0.5	gt_0402	val_01	Chute03	lost_TP	0.75373	NaN	0.99899	0.24517
+98	0.5	gt_0411	val_01	Chute01	lost_TP	0.54622	NaN	0.99922	0.99706
+101	0.5	gt_0419	val_01	Chute03	lost_TP	0.93458	NaN	0.99917	0.09503
+102	0.5	gt_0420	val_01	Chute03	gained_TP	NaN	0.71658	0.46552	0.99141
+105	0.5	gt_0423	val_01	Chute03	lost_TP	0.94805	NaN	0.99901	0.99647
+107	0.5	gt_0428	val_02	Chute02	lost_TP	0.54867	NaN	0.99918	0.99685
+111	0.5	gt_0433	val_02	Chute03	lost_TP	0.56497	NaN	0.99906	0.99778
+114	0.5	gt_0436	val_02	Chute01	lost_TP	0.61728	NaN	0.99841	0.99531
+116	0.5	gt_0439	val_02	Chute02	gained_TP	NaN	0.70833	0.99892	0.99729
+121	0.5	gt_0450	val_02	Chute03	lost_TP	0.52857	NaN	0.99895	0.99620
+122	0.5	gt_0451	val_02	Chute04	gained_TP	NaN	0.53266	0.99356	0.99202
+124	0.5	gt_0454	val_02	Chute04	lost_TP	0.69620	NaN	0.99833	0.99736
+130	0.5	gt_0473	val_04	Chute02	lost_TP	0.91304	NaN	0.99908	0.99145
+133	0.5	gt_0477	val_04	Chute03	lost_TP	0.75676	NaN	0.99918	0.60520
+
+=== SỐ CỬA SỔ THEO THỨ TỰ RADAR QUA TOÀN BỘ EPOCH ===
+windows
+012	7186
+021	7104
+102	7115
+120	7199
+201	7236
+210	7168
+
+Một seed, validation development; chưa đổi baseline, ensemble hoặc submission.

@@ -1,0 +1,7 @@
+row_index,case_id,gt_id,frames,window_start_s,window_end_s,timestamp_ok,target_matches,cache_delta_max_abs_error,context_other_evaluable_frames,context_ignored_zone_frames
+0,01,gt_0387,550,1504.10,1515.10,True,True,0.0,0,0
+1,02,gt_0378,563,858.48,869.74,True,True,0.0,0,0
+2,03,gt_0444,551,1298.82,1309.84,True,True,0.0,0,0
+3,04,gt_0454,505,1749.84,1759.94,True,True,0.0,0,0
+4,05,gt_0042,550,776.22,787.22,True,True,0.0,0,0
+5,06,gt_0015,550,853.32,864.32,True,True,0.0,0,0

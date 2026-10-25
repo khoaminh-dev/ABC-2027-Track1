@@ -1,0 +1,105 @@
+{
+  "source": "user_message_tables_and_seven_original_png_attachments",
+  "recorded_date": "2026-10-21",
+  "timezone": "Asia/Saigon",
+  "execution_count": null,
+  "execution_time": null,
+  "text_path": "reports/training/2026-10-21/chute04_signal_colab_output.txt",
+  "text_sha256": "a51e2d021fff6b7002542ae1f91a15b6f895f71bc703a664a5adfb24002f1956",
+  "text_format": "User-message transcription with row_index headings and normalized whitespace; displayed rounding and truncated selection text retained, not original stdout/CSV bytes.",
+  "images": [
+    {
+      "attachment_index": 1,
+      "case_id": "01",
+      "gt_id": "gt_0387",
+      "original_path": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-621e119f-7d88-45ac-acce-516ff2de1aa1.png",
+      "archived_path": "reports/training/2026-10-21/chute04_signal_attachment_01_case01_original.png",
+      "sha256": "86dff42a7abd08c4faed3a6f725090bc1b22e1922609b799f9a245ac338ea00d",
+      "width": 1509,
+      "height": 1111,
+      "duplicate_of_attachment": null
+    },
+    {
+      "attachment_index": 2,
+      "case_id": "01",
+      "gt_id": "gt_0387",
+      "original_path": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-975b24db-ea4b-4b82-a731-b0b8b99104a9.png",
+      "archived_path": "reports/training/2026-10-21/chute04_signal_attachment_02_case01_original.png",
+      "sha256": "86dff42a7abd08c4faed3a6f725090bc1b22e1922609b799f9a245ac338ea00d",
+      "width": 1509,
+      "height": 1111,
+      "duplicate_of_attachment": 1
+    },
+    {
+      "attachment_index": 3,
+      "case_id": "02",
+      "gt_id": "gt_0378",
+      "original_path": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-fa9ed3dd-cf6b-45bc-8432-4c7bd5350ed2.png",
+      "archived_path": "reports/training/2026-10-21/chute04_signal_attachment_03_case02_original.png",
+      "sha256": "b3aa5f39716b0f460539d6eea0b7cd28d7a1515f6b7be1d5fbd0e0eec3238f64",
+      "width": 1509,
+      "height": 1111,
+      "duplicate_of_attachment": null
+    },
+    {
+      "attachment_index": 4,
+      "case_id": "02",
+      "gt_id": "gt_0378",
+      "original_path": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-c61f4592-91e4-4b55-986a-d1f7eb9c56b6.png",
+      "archived_path": "reports/training/2026-10-21/chute04_signal_attachment_04_case02_original.png",
+      "sha256": "b3aa5f39716b0f460539d6eea0b7cd28d7a1515f6b7be1d5fbd0e0eec3238f64",
+      "width": 1509,
+      "height": 1111,
+      "duplicate_of_attachment": 3
+    },
+    {
+      "attachment_index": 5,
+      "case_id": "04",
+      "gt_id": "gt_0454",
+      "original_path": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-ab588472-8b36-4ff2-b877-96c95360d459.png",
+      "archived_path": "reports/training/2026-10-21/chute04_signal_attachment_05_case04_original.png",
+      "sha256": "c8dc20bd842042d8ce13a06b7745f8b01d061a631ce8d4ed9efdb291dc19a710",
+      "width": 1509,
+      "height": 1111,
+      "duplicate_of_attachment": null
+    },
+    {
+      "attachment_index": 6,
+      "case_id": "05",
+      "gt_id": "gt_0042",
+      "original_path": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-3b98d4eb-6d28-472e-a51e-26352c00556b.png",
+      "archived_path": "reports/training/2026-10-21/chute04_signal_attachment_06_case05_original.png",
+      "sha256": "1245ba3cca9cad2b15fd829376083209ad46467d5e16580cb9840d1d2c7f623b",
+      "width": 1509,
+      "height": 1111,
+      "duplicate_of_attachment": null
+    },
+    {
+      "attachment_index": 7,
+      "case_id": "06",
+      "gt_id": "gt_0015",
+      "original_path": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-7d9e472f-98c3-4b1d-a3c3-dd405e4014c7.png",
+      "archived_path": "reports/training/2026-10-21/chute04_signal_attachment_07_case06_original.png",
+      "sha256": "0f5c3c917635a8f2fa0d9826ce59b7455102ff441ea5f9deb32c5abe5837a00a",
+      "width": 1509,
+      "height": 1111,
+      "duplicate_of_attachment": null
+    }
+  ],
+  "unique_image_count": 5,
+  "image_capture_complete": false,
+  "missing_images": [
+    "case03_gt_0444"
+  ],
+  "all_original_attachments_preserved": true,
+  "notebook_duplicate_handling": "Byte-identical repeat attachments archived separately; each unique image embedded once.",
+  "original_csv_npz_settings_received": false,
+  "source_code_sha256": "8ea224ccb4f9f8dae21e09ed325cc631705eb7a96b4fd8ad0f6048f0282963a9",
+  "local_metadata_sha256": {
+    "streams_events.csv": "d1d336d81ae16d093eb80edf4b74307b839d1bf57eb7674cda42632cd2f298d5",
+    "streams_composition.csv": "3acbbcff0992bfeae5721753f06ca4c9275d9869893921a247fb1e0f3184fa1c"
+  },
+  "metadata_check": "Selected GT IDs, stream, intervals, evaluable flags and source segment times match local metadata.",
+  "runtime_results": "User-supplied output, not new local CIR analysis or inference.",
+  "output_reconstruction": "Transcribed tables followed by five unique original images; missing figure not recreated."
+}

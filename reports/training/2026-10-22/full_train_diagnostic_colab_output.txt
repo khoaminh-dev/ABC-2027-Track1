@@ -1,0 +1,65 @@
+Baseline epoch 12 | D08 cố định | 13 stream train | 5,569 cửa sổ grid
+Inference train: 1/697 batches
+Inference train: 100/697 batches
+Inference train: 200/697 batches
+Inference train: 300/697 batches
+Inference train: 400/697 batches
+Inference train: 500/697 batches
+Inference train: 600/697 batches
+Inference train: 697/697 batches
+
+=== TOÀN BỘ STREAM — TRAIN LÀ IN-SAMPLE, VAL LÀ DEVELOPMENT ===
+row_index split scope source mean_event_f1 f1@0.1 f1@0.3 f1@0.5 f1@0.7 tp@0.3 fp@0.3 fn@0.3 fa_per_hour@0.3 start_mae_s@0.3 start_median_abs_s@0.3 end_mae_s@0.3 ignored_predictions@0.3
+0 train in_sample_diagnostic train 0.96373 0.96373 0.96373 0.96373 0.96373 186 14 0 2.26469 0.02301 0.02 0.03484 72
+1 val validation_development val 0.75058 0.81119 0.76923 0.67133 0.44755 55 21 12 10.24974 0.43491 0.18 0.37600 13
+
+=== RECALL THEO LOẠI TÉ — CÙNG DECODER D08 ===
+row_index split tiou_threshold fall_type evaluable tp fn recall
+0 train 0.3 Chute01 42 42 0 1.0000
+1 train 0.3 Chute02 52 52 0 1.0000
+2 train 0.3 Chute03 51 51 0 1.0000
+3 train 0.3 Chute04 41 41 0 1.0000
+4 train 0.5 Chute01 42 42 0 1.0000
+5 train 0.5 Chute02 52 52 0 1.0000
+6 train 0.5 Chute03 51 51 0 1.0000
+7 train 0.5 Chute04 41 41 0 1.0000
+8 val 0.3 Chute01 14 11 3 0.7857
+9 val 0.3 Chute02 19 19 0 1.0000
+10 val 0.3 Chute03 20 19 1 0.9500
+11 val 0.3 Chute04 14 6 8 0.4286
+12 val 0.5 Chute01 14 9 5 0.6429
+13 val 0.5 Chute02 19 17 2 0.8947
+14 val 0.5 Chute03 20 17 3 0.8500
+15 val 0.5 Chute04 14 5 9 0.3571
+
+=== XÁC SUẤT TRONG GT EVALUABLE — KHÔNG PHẢI SCORE EVENT ===
+row_index split fall_type evaluable p_max_p10 p_max_median p_mean_median fraction_ge_high_median no_high_inside_gt
+0 train Chute01 42 0.99893 0.99913 0.98652 1.00000 0
+1 train Chute02 52 0.99885 0.99915 0.98249 1.00000 0
+2 train Chute03 51 0.99891 0.99912 0.98644 1.00000 0
+3 train Chute04 41 0.99882 0.99912 0.98344 1.00000 0
+4 val Chute01 14 0.99514 0.99888 0.83036 0.85052 0
+5 val Chute02 19 0.99842 0.99901 0.89448 0.93651 0
+6 val Chute03 20 0.99878 0.99900 0.93104 0.95701 0
+7 val Chute04 14 0.00022 0.97750 0.24625 0.26683 5
+
+=== PHÂN LOẠI HÌNH HỌC FN TẠI tIoU 0.3 ===
+row_index | split | fall_type | reason | events
+0 | val | Chute01 | Có prediction nhưng tIoU thấp | 3
+1 | val | Chute03 | Không có prediction chồng GT | 1
+2 | val | Chute04 | Có prediction nhưng tIoU thấp | 2
+3 | val | Chute04 | Không có prediction chồng GT | 6
+
+=== CHUTE04 BỊ BỎ SÓT — TỐI ĐA 12 EVENT MỖI SPLIT, P_MAX TĂNG DẦN ===
+row_index | split | gt_id | stream_id | dataset | t_start | t_end | reason | best_tiou | p_max | p_mean | fraction_ge_high
+389 | val | gt_0387 | val_00 | Dataset 1 | 1508.10 | 1510.10 | Không có prediction chồng GT | 0.00000 | 0.00009 | 0.00005 | 0.00000
+413 | val | gt_0429 | val_02 | Dataset 1 | 309.90 | 311.90 | Không có prediction chồng GT | 0.00000 | 0.00015 | 0.00009 | 0.00000
+383 | val | gt_0378 | val_00 | Dataset 2 | 862.48 | 864.74 | Không có prediction chồng GT | 0.00000 | 0.00037 | 0.00017 | 0.00000
+374 | val | gt_0363 | val_00 | Dataset 1 | 125.28 | 127.26 | Không có prediction chồng GT | 0.00000 | 0.00080 | 0.00019 | 0.00000
+388 | val | gt_0386 | val_00 | Dataset 2 | 1485.02 | 1487.02 | Không có prediction chồng GT | 0.00000 | 0.02422 | 0.00170 | 0.00000
+423 | val | gt_0444 | val_02 | Dataset 1 | 1302.84 | 1304.84 | Có prediction nhưng tIoU thấp | 0.08696 | 0.94503 | 0.14222 | 0.16000
+434 | val | gt_0470 | val_03 | Dataset 1 | 1575.28 | 1576.92 | Không có prediction chồng GT | 0.00000 | 0.96674 | 0.32774 | 0.35366
+373 | val | gt_0361 | val_00 | Dataset 1 | 50.52 | 52.52 | Có prediction nhưng tIoU thấp | 0.10132 | 0.99636 | 0.16477 | 0.18000
+
+Train inference: 89.3 s | mọi frame phủ đúng một lần | optimizer steps: 0
+P_max thấp trong GT không tự chứng minh thiếu tín hiệu; FN được phân loại theo hình học prediction/GT.

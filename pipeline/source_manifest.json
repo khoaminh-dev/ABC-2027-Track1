@@ -1,0 +1,16 @@
+{
+  "notebook": "notebooks/main.ipynb",
+  "notebook_sha256_at_render": "e0ef0942e7b9a0ea03ad079454c4c9c3cc1e7c473a01fe19c8fb5bf2ace0cb43",
+  "code_cells_sha256": "bbad556671a9c4892d46cd4ab74bd8c8339d2c5eebda2b102d51f7914b09f9ef",
+  "figures": [
+    "01_tong_quan.svg",
+    "02_kien_truc_cnn_tcn.svg",
+    "03_huan_luyen_va_checkpoint.svg",
+    "04_decoder_ensemble.svg"
+  ],
+  "source": "Current implemented algorithm, not proposed future architecture",
+  "train_runs": 12,
+  "decoders": 276,
+  "ensembles": 35,
+  "search_combinations": 12972
+}

@@ -1,0 +1,8 @@
+row_index,tiou,gt_id,stream_id,fall_type,t_start,t_end,transition,baseline_matched,baseline_matched_tiou,dilation_x2_matched,dilation_x2_matched_tiou,ensemble_50_50_matched,ensemble_50_50_matched_tiou
+54,0.3,gt_0420,val_01,Chute03,1452.92,1455.86,gained_TP,False,NaN,True,0.7075,True,0.6735
+55,0.3,gt_0412,val_01,Chute04,1236.76,1237.98,lost_TP,True,0.8507,False,NaN,False,NaN
+112,0.5,gt_0420,val_01,Chute03,1452.92,1455.86,gained_TP,False,NaN,True,0.7075,True,0.6735
+113,0.5,gt_0439,val_02,Chute02,906.46,910.30,gained_TP,False,NaN,True,0.5104,True,0.5104
+114,0.5,gt_0370,val_00,Chute03,549.26,550.94,lost_TP,True,0.7582,False,NaN,False,NaN
+115,0.5,gt_0412,val_01,Chute04,1236.76,1237.98,lost_TP,True,0.8507,False,NaN,False,NaN
+116,0.5,gt_0423,val_01,Chute03,1750.58,1752.08,lost_TP,True,0.9481,False,NaN,False,NaN

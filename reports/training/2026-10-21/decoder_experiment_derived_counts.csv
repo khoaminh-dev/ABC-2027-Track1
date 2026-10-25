@@ -1,0 +1,7 @@
+candidate,tiou,tp,fp,fn,ignored,total_predictions,method
+D00,0.1,59,24,8,15,98,direct prior user-displayed Cell 7 counts: error_audit_displayed_metrics.csv
+D00,0.3,55,28,12,15,98,direct prior user-displayed Cell 7 counts: error_audit_displayed_metrics.csv
+D00,0.5,48,35,19,15,98,direct prior user-displayed Cell 7 counts: error_audit_displayed_metrics.csv
+D08,0.1,58,18,9,13,89,"unique integer solution from rounded displayed F1, 67 GT and total predictions; not original JSON"
+D08,0.3,55,21,12,13,89,direct user-displayed counts
+D08,0.5,48,28,19,13,89,"unique integer solution from rounded displayed F1, 67 GT and total predictions; not original JSON"

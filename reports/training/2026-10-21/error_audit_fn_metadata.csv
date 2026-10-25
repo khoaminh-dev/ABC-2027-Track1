@@ -1,0 +1,13 @@
+row_index,gt_id,stream_id,t_start,t_end,reason,best_tiou,p_max,fraction_ge_high,event_id,fall_type,dataset,quality,needs_review,source_path
+17,gt_0387,val_00,1508.10,1510.10,Không có prediction chồng GT,0.0000,0.0001,0.0000,val_00_0124,Chute04,Dataset 1,normal,false,falls/Dataset 1/Test_P1_9/Chute04_13.json
+41,gt_0429,val_02,309.90,311.90,Không có prediction chồng GT,0.0000,0.0002,0.0000,val_02_0028,Chute04,Dataset 1,normal,false,falls/Dataset 1/Test_P1_8/Chute04_8.json
+11,gt_0378,val_00,862.48,864.74,Không có prediction chồng GT,0.0000,0.0004,0.0000,val_00_0072,Chute04,Dataset 2,normal,false,falls/Dataset 2/Test_P2_8/Chute04_220.json
+2,gt_0363,val_00,125.28,127.26,Không có prediction chồng GT,0.0000,0.0008,0.0000,val_00_0011,Chute04,Dataset 1,normal,false,falls/Dataset 1/Test_P1_9/Chute04_10.json
+16,gt_0386,val_00,1485.02,1487.02,Không có prediction chồng GT,0.0000,0.0242,0.0000,val_00_0122,Chute04,Dataset 2,normal,false,falls/Dataset 2/Test_P2_8/Chute04_221.json
+35,gt_0420,val_01,1452.92,1455.86,Không có prediction chồng GT,0.0000,0.4655,0.0272,val_01_0120,Chute03,Dataset 1,normal,false,falls/Dataset 1/Test_P1_9/Chute03_14.json
+51,gt_0444,val_02,1302.84,1304.84,Có prediction nhưng tIoU thấp,0.0870,0.9450,0.1600,val_02_0106,Chute04,Dataset 1,normal,false,falls/Dataset 1/Test_P1_9/Chute04_12.json
+65,gt_0476,val_04,153.00,155.66,Có prediction nhưng tIoU thấp,0.0872,0.9530,0.0827,val_04_0016,Chute01,Dataset 2,normal,false,falls/Dataset 2/Test_P2_9/Chute01_244.json
+62,gt_0470,val_03,1575.28,1576.92,Có prediction nhưng tIoU thấp,0.2073,0.9667,0.3537,val_03_0110,Chute04,Dataset 1,normal,false,falls/Dataset 1/Test_P1_9/Chute04_11.json
+1,gt_0361,val_00,50.52,52.52,Có prediction nhưng tIoU thấp,0.1013,0.9964,0.1800,val_00_0004,Chute04,Dataset 1,normal,false,falls/Dataset 1/Test_P1_8/Chute04_7.json
+8,gt_0375,val_00,807.72,810.46,Có prediction nhưng tIoU thấp,0.1356,0.9985,0.2336,val_00_0068,Chute01,Dataset 1,normal,false,falls/Dataset 1/Test_P1_9/Chute01_14.json
+53,gt_0448,val_02,1476.74,1477.94,Có prediction nhưng tIoU thấp,0.2135,0.9989,1.0000,val_02_0119,Chute01,Dataset 1,normal,false,falls/Dataset 1/Test_P1_8/Chute01_9.json

@@ -1,0 +1,13 @@
+{
+  "recorded_date": "2026-10-22",
+  "source": "user_message_tables",
+  "text_path": "reports/training/2026-10-22/ensemble_colab_output.txt",
+  "text_sha256": "0662b82bdab0ba24c5e114e2c30a22189cf6a57597306e5647d12afdd2e31081",
+  "capture_note": "Transcribed displayed values; whitespace normalized and row_index headings added; not original CSV/JSON bytes.",
+  "images_received": 0,
+  "plot_capture_missing": true,
+  "execution_count": null,
+  "new_training_or_inference": false,
+  "baseline_replaced": false,
+  "source_code_sha256": "63ce34d202f00514c848fee936053c5534b9be0609114a3b993741194f7516da"
+}

@@ -1,0 +1,13 @@
+row_index,gt_id,stream_id,t_start,t_end,reason,best_tiou,p_max,fraction_ge_high
+17,gt_0387,val_00,1508.10,1510.10,Không có prediction chồng GT,0.0000,0.0001,0.0000
+41,gt_0429,val_02,309.90,311.90,Không có prediction chồng GT,0.0000,0.0002,0.0000
+11,gt_0378,val_00,862.48,864.74,Không có prediction chồng GT,0.0000,0.0004,0.0000
+2,gt_0363,val_00,125.28,127.26,Không có prediction chồng GT,0.0000,0.0008,0.0000
+16,gt_0386,val_00,1485.02,1487.02,Không có prediction chồng GT,0.0000,0.0242,0.0000
+35,gt_0420,val_01,1452.92,1455.86,Không có prediction chồng GT,0.0000,0.4655,0.0272
+51,gt_0444,val_02,1302.84,1304.84,Có prediction nhưng tIoU thấp,0.0870,0.9450,0.1600
+65,gt_0476,val_04,153.00,155.66,Có prediction nhưng tIoU thấp,0.0872,0.9530,0.0827
+62,gt_0470,val_03,1575.28,1576.92,Có prediction nhưng tIoU thấp,0.2073,0.9667,0.3537
+1,gt_0361,val_00,50.52,52.52,Có prediction nhưng tIoU thấp,0.1013,0.9964,0.1800
+8,gt_0375,val_00,807.72,810.46,Có prediction nhưng tIoU thấp,0.1356,0.9985,0.2336
+53,gt_0448,val_02,1476.74,1477.94,Có prediction nhưng tIoU thấp,0.2135,0.9989,1.0000

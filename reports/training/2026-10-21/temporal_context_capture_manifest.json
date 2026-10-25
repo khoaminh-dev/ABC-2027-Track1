@@ -1,0 +1,18 @@
+{
+  "source": "user_supplied_pasted_text_file_and_png",
+  "recorded_date": "2026-10-21",
+  "execution_count": null,
+  "original_text_path": "C:\\Users\\admin\\.codex\\attachments\\895b726d-81b8-4ca5-9f10-727d0eca4ecc\\Pasted text.txt",
+  "archived_text_path": "reports/training/2026-10-21/temporal_context_colab_output.txt",
+  "text_sha256": "fedba16a67e6a74d0a67d02a600be4442055f698ee836384a0788d342878ebb2",
+  "original_image_path": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-f46e4be9-8dc6-4a17-a103-bf0126824975.png",
+  "archived_image_path": "reports/training/2026-10-21/temporal_context_colab_original.png",
+  "image_sha256": "22e9cc58f11cdfc8011a074552470abaea903386476794b8aa456bd3e8dccca1",
+  "original_files_preserved_byte_for_byte": true,
+  "width": 1711,
+  "height": 461,
+  "derived_csv_note": "Parsed displayed rounded values, added row_index heading; not original Colab CSV/JSON/checkpoints.",
+  "source_code_sha256": "efe857be52386f8263f7b298cc1305af45b45af460e4a862d7c77ae21baa368a",
+  "new_training_or_inference": false,
+  "baseline_replaced": false
+}

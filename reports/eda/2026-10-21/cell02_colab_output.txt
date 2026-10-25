@@ -1,0 +1,39 @@
+DATA_ROOT: /content/drive/MyDrive/ABC2027/data_abc
+
+=== KIỂM TRA NHÃN VÀ MỐC THỜI GIAN ===
+table	rows	duplicate_ids	invalid_intervals_or_streams
+events	478	0	0
+composition	2346	0	0
+
+=== QUY MÔ VÀ MẤT CÂN BẰNG NHÃN ===
+split	streams	frames	hours	all_falls	evaluable	ignored_eval	fall_time_pct_all_labels
+train	13	1112735	6.1819	359	186	173	2.9479
+val	5	368790	2.0488	119	67	52	3.3548
+fall_time_pct_all_labels: tỷ lệ thời gian thuộc mọi fall, bao gồm nhãn bị ignore.
+
+=== CHẤT LƯỢNG NHÃN THEO DATASET NGUỒN ===
+split	dataset	all_falls	quality_low	needs_review	explicit_ignore	ignored_eval	evaluable
+train	Dataset 1	120	0	31	0	31	89
+train	Dataset 2	119	0	38	0	38	81
+train	Dataset 3	120	102	33	0	104	16
+val	Dataset 1	40	0	7	0	7	33
+val	Dataset 2	40	0	6	0	6	34
+val	Dataset 3	39	39	11	0	39	0
+quality_low và needs_review có thể trùng nhau; không cộng hai cột để đếm ignore.
+
+=== THỜI LƯỢNG FALL (GIÂY) ===
+split	evaluable	count	mean	std	min	10%	50%	90%	max
+train	False	173.0	1.710	0.890	0.48	0.860	1.46	3.076	4.56
+train	True	186.0	1.936	0.736	1.00	1.180	1.82	2.920	5.00
+val	False	52.0	2.169	1.006	0.78	1.040	2.04	3.804	4.74
+val	True	67.0	2.010	0.680	1.02	1.252	2.00	2.848	4.40
+
+=== SỐ SEGMENT NGUỒN (KHÔNG PHẢI SỐ NGƯỜI) ===
+kind	train	val
+adl	1381	463
+fall	359	119
+other	18	6
+
+Chưa kiểm tra toàn bộ timestamp/CIR. Thời lượng dùng T/50 theo evaluator chính thức.
+Chỉ dùng composition để hiểu dữ liệu; không dùng metadata nguồn làm đầu vào suy luận test.
+Dừng tại đây. Gửi các bảng và biểu đồ để phân tích trước cell tiếp theo.

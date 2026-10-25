@@ -1,0 +1,9 @@
+dataset,fall_type,evaluable,tp,fn,recall_at_0_3
+Dataset 1,Chute01,5,3,2,0.6
+Dataset 1,Chute02,9,9,0,1.0
+Dataset 1,Chute03,10,9,1,0.9
+Dataset 1,Chute04,9,3,6,0.3333333333333333
+Dataset 2,Chute01,9,8,1,0.8888888888888888
+Dataset 2,Chute02,10,10,0,1.0
+Dataset 2,Chute03,10,10,0,1.0
+Dataset 2,Chute04,5,3,2,0.6

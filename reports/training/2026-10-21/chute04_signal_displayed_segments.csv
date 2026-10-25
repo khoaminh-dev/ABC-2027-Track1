@@ -1,0 +1,12 @@
+row_index,case_id,segment_id,kind,label,dataset,t_start,t_end,source_t0,source_t1
+0,01,val_00_0123,adl,Faire_vaisselle,NaN,1495.42,1506.58,51.881,63.030
+1,01,val_00_0124,fall,Chute04,Dataset 1,1506.38,1518.90,0.000,12.514
+2,02,val_00_0072,fall,Chute04,Dataset 2,857.82,870.82,0.000,12.996
+3,03,val_02_0105,adl,Faire_pates,NaN,1290.76,1301.68,201.859,212.770
+4,03,val_02_0106,fall,Chute04,Dataset 1,1301.48,1312.78,0.000,11.300
+5,04,val_02_0142,adl,Manger,NaN,1736.94,1751.24,0.000,14.295
+6,04,val_02_0143,fall,Chute04,Dataset 1,1751.04,1761.68,0.000,10.650
+7,05,train_01_0066,adl,Faire_vaisselle,NaN,768.92,778.34,43.400,52.812
+8,05,train_01_0067,fall,Chute04,Dataset 1,778.14,790.66,0.000,12.517
+9,06,train_00_0077,fall,Chute01,Dataset 3,844.76,855.48,0.000,10.715
+10,06,train_00_0078,fall,Chute04,Dataset 2,855.28,868.86,0.000,13.576

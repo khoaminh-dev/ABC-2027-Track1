@@ -1,0 +1,37 @@
+Nguồn: nội dung kết quả Colab người dùng gửi trong hội thoại; bảng chép lại thành CSV. Không nhận ảnh/file SVG thật, execution count hay thời điểm chạy Colab.
+
+Cache tín hiệu: khoảng 12.19 GiB | Trống: 192.6 GiB
+[01/18] train_00
+[02/18] train_01
+[03/18] train_02
+[04/18] train_03
+[05/18] train_04
+[06/18] train_05
+[07/18] train_06
+[08/18] train_07
+[09/18] train_08
+[10/18] train_09
+[11/18] train_10
+[12/18] train_11
+[13/18] train_12
+[14/18] val_00
+[15/18] val_01
+[16/18] val_02
+[17/18] val_03
+[18/18] val_04
+
+=== NHÃN THEO FRAME ===
+split,frames,negative_frames,positive_frames,masked_frames,evaluable_events,ignored_events,negative_pct,positive_pct,masked_pct
+train,1112735,1045333,18008,49394,186,173,93.9427,1.6184,4.4390
+val,368790,346018,6732,16040,67,52,93.8252,1.8254,4.3494
+
+=== RMS FIT CHỈ TRÊN TRAIN ===
+radar,ema_residual,frame_difference
+29171,2.479684e-04,3.305535e-05
+29444,2.804433e-04,1.048838e-04
+30722,2.989633e-04,1.155361e-04
+
+=== KIỂM TRA ĐẦU VÀO ===
+X: (400, 3, 2, 368), float32 | y: (400,), int8
+X: (time, radar, channel, range_bin). Nhãn: 1 = fall, 0 = ngoài fall, -1 = bỏ khỏi loss.
+Masked gồm ignored ±2 giây; positive evaluable được ưu tiên nếu chồng vùng.

@@ -1,0 +1,24 @@
+=== THỜI LƯỢNG NHÃN FALL / PHẦN NGOÀI NHÃN FALL ===
+split	total_hours	outside_fall_labels_s	evaluable_fall_s	ignored_only_fall_s	all_fall_s	outside_fall_labels_pct	evaluable_fall_pct	ignored_only_fall_pct	all_fall_pct	outside_to_all_fall_ratio
+train	6.1819	21598.66	360.16	295.88	656.04	97.0521	1.6184	1.3295	2.9479	32.9228
+val	2.0488	7128.36	134.64	112.80	247.44	96.6452	1.8254	1.5293	3.3548	28.8084
+
+=== SỐ EVENT THEO VỊ TRÍ VÀ TRẠNG THÁI NHÃN ===
+split	dataset	Evaluable	Ignored
+train	Dataset 1	89	31
+train	Dataset 2	81	38
+train	Dataset 3	16	104
+val	Dataset 1	33	7
+val	Dataset 2	34	6
+val	Dataset 3	0	39
+
+=== SỐ EVENT THEO LOẠI TÉ VÀ TRẠNG THÁI NHÃN ===
+split	fall_type	Evaluable	Ignored
+train	Chute01	42	48
+train	Chute02	52	38
+train	Chute03	51	38
+train	Chute04	41	49
+val	Chute01	14	16
+val	Chute02	19	11
+val	Chute03	20	10
+val	Chute04	14	15

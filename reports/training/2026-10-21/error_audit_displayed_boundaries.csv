@@ -1,0 +1,4 @@
+row_index,measurement,matched_events,mean_signed_s,median_signed_s,mean_absolute_s,p90_absolute_s,negative_count,positive_count
+0,start_error_s,55,-0.0996,-0.06,0.4349,1.152,34,19
+1,end_error_s,55,0.1164,0.12,0.3760,0.740,19,34
+2,duration_error_s,55,0.2160,0.16,0.6662,1.616,20,34

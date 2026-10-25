@@ -1,0 +1,24 @@
+Nguồn: kết quả Colab do người dùng gửi trong hội thoại, chép lại nội dung văn bản và bảng; không phải kết quả chạy local.
+Không nhận được ảnh/file SVG, log đầy đủ nvidia-smi, execution count hoặc thời điểm chạy từ Colab.
+
+Mounted at /content/drive
+=== RUNTIME ===
+Python 3.13.15 | PyTorch 2.11.0+cu130 | CUDA 13.0 | device=cuda
+Tesla T4
+
+=== STREAM VÀ NHÃN CHẤM ĐIỂM CHÍNH THỨC ===
+split,streams,frames,hours,evaluable,ignored
+train,13,1112735,6.1819,186,173
+val,5,368790,2.0488,67,52
+
+=== TRÙNG NGUỒN GIỮA TRAIN / VAL ===
+kind,train_paths,val_paths,shared_paths,overlapping_paths,train_union_s,val_union_s,overlap_union_s,val_source_overlap_pct
+adl,90,30,0,0,8388.741,2644.000,0.0,0.0
+fall,359,119,0,0,4384.641,1525.436,0.0,0.0
+other,18,6,0,0,2036.000,679.000,0.0,0.0
+
+Không có đường dẫn nguồn dùng chung trong metadata.
+union_s: thời gian nguồn duy nhất theo từng đường dẫn; không phải thời lượng stream.
+Chồng đường dẫn/thời gian là bằng chứng metadata, chưa xác minh CIR giống từng frame.
+Giữ nguyên split chính thức; metadata nguồn chỉ dùng audit, không làm đầu vào mô hình.
+Mục tiêu: mean event F1 tại tIoU 0.1 / 0.3 / 0.5, với ignore-flagged.

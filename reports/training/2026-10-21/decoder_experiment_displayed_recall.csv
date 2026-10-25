@@ -1,0 +1,9 @@
+row_index,candidate,fall_type,evaluable,tp,fn,recall_at_0_3
+0,D00,Chute01,14,11,3,0.7857
+1,D00,Chute02,19,19,0,1.0000
+2,D00,Chute03,20,19,1,0.9500
+3,D00,Chute04,14,6,8,0.4286
+32,D08,Chute01,14,11,3,0.7857
+33,D08,Chute02,19,19,0,1.0000
+34,D08,Chute03,20,19,1,0.9500
+35,D08,Chute04,14,6,8,0.4286

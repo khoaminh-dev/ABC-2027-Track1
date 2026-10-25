@@ -1,0 +1,420 @@
+[
+  {
+    "page": 1,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "1. Mục tiêu khảo sát dữ liệu",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "1",
+      "DỮ LIỆU ABC2027 CÓ GÌ?",
+      "Bài toán: tìm lúc bắt đầu và kết thúc của từng lần té\ntrong một chuỗi tín hiệu radar dài.",
+      "18 chuỗi dữ liệu, 3 radar và 478 lần té có nhãn",
+      "Khảo sát này giúp hiểu dữ liệu, phát hiện điểm cần lưu ý\nvà chuẩn bị cách huấn luyện, đánh giá mô hình.",
+      "Chưa huấn luyện mô hình trong giai đoạn khảo sát này."
+    ]
+  },
+  {
+    "page": 2,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "2. Cấu trúc dữ liệu: ba radar và ba vị trí té",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "2",
+      "Một lần té có ba bản ghi radar đồng thời, nhưng chỉ tính là một sự kiện té.",
+      "Ba vị trí té và ba radar là hai khái niệm riêng. Mỗi vị trí vẫn có đủ ba radar ghi lại."
+    ]
+  },
+  {
+    "page": 3,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "3. Chuỗi dữ liệu được ghép như thế nào? Nhãn có ý nghĩa gì?",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "3",
+      "Ban tổ chức ghép nhiều đoạn ghi sinh hoạt và té thành chuỗi dài. Chỗ hai đoạn gặp nhau được gọi là điểm nối. Hai đoạn chồng nhẹ trong 0,20 giây để chuyển tiếp.",
+      "Báo cáo áp dụng chế độ chấm có xét cờ chất lượng. Không tự coi vùng nhãn bị bỏ qua là ví dụ “không té” để huấn luyện."
+    ]
+  },
+  {
+    "page": 4,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "4. Quá trình khảo sát dữ liệu",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "4",
+      "Kiểm kê và kiểm tra file dùng cả tập huấn luyện (train) lẫn tập kiểm tra mô hình (val). Phân tích sâu tín hiệu chỉ dùng train."
+    ]
+  },
+  {
+    "page": 5,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "5. Quy mô dữ liệu và số lần té có nhãn",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "5",
+      "Chỉ một phần các lần té có nhãn tham gia tính điểm. Các lần còn lại vẫn nằm trong tín hiệu và cần được xử lý riêng.",
+      "478 nhãn té và 2.346 đoạn nguồn: chưa thấy mã trùng hoặc khoảng thời gian không hợp lệ."
+    ]
+  },
+  {
+    "page": 6,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "6. Té chỉ chiếm khoảng 3% tổng thời gian",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "6",
+      "Phần lớn thời gian nằm ngoài nhãn té",
+      "Train: 97,05% thời gian ngoài nhãn té.\nVal: 96,65%.\n\nRiêng train chỉ có khoảng 6 phút té dùng để chấm trong 6,18 giờ dữ liệu.",
+      "Mô hình cần tìm những lần té ngắn giữa thời gian sinh hoạt dài.",
+      "Ngoài nhãn té chưa chắc hoàn toàn là sinh hoạt đã xác minh.",
+      "Biểu đồ chỉ phóng phần 0-4%. Hai màu cộng lại là toàn bộ thời gian có nhãn té."
+    ]
+  },
+  {
+    "page": 7,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "7. Train có ít nhãn dùng để chấm ở vị trí 3",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "7",
+      "Số lần té được ghi gần bằng nhau",
+      "Ba vị trí có 120, 119 và 120 lần té.\n\nSau khi xét cờ chất lượng, số nhãn dùng để chấm còn 89, 81 và 16.",
+      "Các nhãn dùng để chấm tập trung nhiều ở vị trí 1 và 2.",
+      "Vị trí 3 có 104/120 nhãn thuộc nhóm bỏ qua khi chấm.",
+      "Đỏ: nhãn dùng để chấm. Vàng: nhãn bỏ qua. Chiều cao cả cột là tổng số lần té."
+    ]
+  },
+  {
+    "page": 8,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "8. Val chưa đo được tỷ lệ phát hiện té ở vị trí 3",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "8",
+      "Vị trí 3 không có nhãn dùng để chấm",
+      "Val có 39 nhãn té ở vị trí 3, nhưng cả 39 đều thuộc nhóm bỏ qua.\n\n67 nhãn dùng để chấm chỉ đến từ vị trí 1 và 2.",
+      "Điểm val cao chưa cho biết mô hình tìm được bao nhiêu lần té ở vị trí 3.",
+      "Vẫn giữ nguyên dữ liệu val khi đánh giá.",
+      "Khi báo cáo điểm mô hình, cần nêu rõ giới hạn này của tập kiểm tra."
+    ]
+  },
+  {
+    "page": 9,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "9. Số lần té giữa bốn loại khá đồng đều",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "9",
+      "Mỗi loại có gần 90 lần té",
+      "Chute01-04 là bốn mã loại té.\n\nSố nhãn dùng để chấm theo loại lần lượt là 42, 52, 51 và 41.",
+      "Chênh lệch giữa các loại té nhỏ hơn nhiều so với chênh lệch thời gian té và sinh hoạt.",
+      "Biểu đồ đếm số lần té, không đo thời lượng.",
+      "Ưu tiên đầu tiên là giúp mô hình học được các lần té hiếm giữa thời gian không té dài."
+    ]
+  },
+  {
+    "page": 10,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "10. Phần chuyển động té thường kéo dài khoảng 2 giây",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "10",
+      "Mỗi lần té dài ngắn khác nhau",
+      "Với nhãn dùng để chấm trong train, giá trị ở giữa phân bố là 1,82 giây.\n\nKhoảng 80% nhãn dài từ 1,18 đến 2,92 giây. Dài nhất là 5 giây.",
+      "Mô hình cần tìm cả lúc bắt đầu và kết thúc, thay vì luôn báo một đoạn dài cố định.",
+      "Thời lượng này không gồm thời gian nằm trên sàn sau té.",
+      "Giá trị ở giữa phân bố gọi là trung vị: một nửa nhãn ngắn hơn, một nửa dài hơn mốc đó."
+    ]
+  },
+  {
+    "page": 11,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "11. Các file đọc được và có mốc thời gian nhất quán",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "11",
+      "Chưa thấy lỗi file cản trở bước xử lý tín hiệu và huấn luyện.",
+      "Các kiểm tra này chưa xác nhận mọi nhãn đều chính xác. Chúng cũng chưa giải thích được các đoạn tín hiệu lặp ở phần sau."
+    ]
+  },
+  {
+    "page": 12,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "12. Một lần té có thể hiện rõ ở radar này, ít rõ ở radar khác",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "12",
+      "Ví dụ một lần té ở vị trí 1",
+      "Ta trừ phần nền ước lượng từ các khung hình trước rồi đo độ lớn phần tín hiệu còn lại.\n\nTrong ví dụ này, radar 29444 có giá trị lớn nhất.",
+      "Giữ riêng ba radar giúp tránh bỏ sót góc quan sát có tín hiệu rõ.",
+      "Một ví dụ chưa đủ để chọn cách kết hợp radar tốt nhất.",
+      "Cột cao hơn nghĩa là tín hiệu sau lọc nền lớn hơn trong nhãn té. Đây chưa phải độ chính xác."
+    ]
+  },
+  {
+    "page": 13,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "13. Cách đo mức tín hiệu thay đổi theo thời gian",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "13",
+      "Ta dùng cùng một cách đo để so sánh mức thay đổi của các đoạn tín hiệu.",
+      "Các trang tiếp theo gọi đại lượng này là “chỉ số biến động”. Chỉ số cao nghĩa là có những thời điểm tín hiệu thay đổi nhiều trong đoạn đang xét.",
+      "Chỉ số này khác độ lớn tín hiệu sau lọc nền ở ví dụ trước. Cả hai đều chưa phải điểm dự đoán té."
+    ]
+  },
+  {
+    "page": 14,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "14. Radar có chỉ số biến động lớn nhất thay đổi theo vị trí té",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "14",
+      "Mỗi vị trí nổi bật ở một radar",
+      "Trong các nhãn dùng để chấm:\nVị trí 1: radar 29444 cao nhất.\nVị trí 2: radar 30722 cao nhất.\nVị trí 3: radar 29171 cao nhất.",
+      "Có lý do để giữ đủ ba radar và thử các cách kết hợp chúng.",
+      "Giá trị lớn hơn chưa bảo đảm mô hình nhận biết té tốt hơn.",
+      "Mỗi cột tóm tắt một nhóm lần té. Vị trí 3 chỉ có 16 nhãn dùng để chấm trong train."
+    ]
+  },
+  {
+    "page": 15,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "15. Sinh hoạt cũng có thể làm tín hiệu biến động lớn",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "15",
+      "Ba nhóm đoạn 2 giây trong train",
+      "Đỏ: té dùng chấm, 186 đoạn.\nXanh: sinh hoạt xa nối, 5.224 đoạn.\nTím: sinh hoạt gần nối, 1.416 đoạn.\n\nVới radar 29171, nhóm gần nối có trung vị cao hơn nhóm té.",
+      "Mức biến động lớn có thể xuất hiện ở cả đoạn té lẫn đoạn sinh hoạt.",
+      "“Gần nối” chỉ vị trí của đoạn dữ liệu so với chỗ ghép.",
+      "Ta dùng cùng một chỉ số cho cả ba nhóm. Chưa có mô hình phát hiện té trong phép so sánh này."
+    ]
+  },
+  {
+    "page": 16,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "16. Cách đọc các đường phân bố ở hai trang tiếp theo",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "16",
+      "Chú giải màu: đỏ là té dùng để chấm, vàng là té bỏ qua khi chấm. Xanh: đoạn sinh hoạt cách chỗ ghép ít nhất 1 giây. Tím: cách không quá 0,20 giây. Xám: khoảng giữa hai nhóm trên.",
+      "Đường lệch sang phải cho thấy chỉ số có xu hướng lớn hơn. Trục ngang dùng thang phi tuyến nên các khoảng cách không biểu diễn mức tăng đều."
+    ]
+  },
+  {
+    "page": 17,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "17. Radar 29444: nhóm té thường có chỉ số biến động cao hơn",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "17",
+      "So sánh đường đỏ với đường xanh",
+      "Đường đỏ thường nằm về bên phải đường xanh.\n\nTại mốc 50% số đoạn, chỉ số của nhóm té cao gấp 3,22 lần nhóm sinh hoạt xa chỗ ghép.",
+      "Hai nhóm vẫn có nhiều giá trị giống nhau. Một ngưỡng đơn lẻ chưa tách rõ được té và sinh hoạt.",
+      "Kết quả chỉ mô tả các đoạn train đã chọn."
+    ]
+  },
+  {
+    "page": 18,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "18. Radar 29171: sinh hoạt gần chỗ ghép cũng biến động lớn",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "18",
+      "So sánh đường tím với đường đỏ",
+      "Tại mốc 50% số đoạn, chỉ số của nhóm sinh hoạt gần chỗ ghép cao gấp 2,25 lần nhóm té.\n\nĐây là so sánh chỉ số biến động, không phải độ mạnh của cú té.",
+      "Nếu chỉ dựa vào biến động lớn để báo té, mô hình có thể báo nhầm ở đoạn sinh hoạt.",
+      "Cần chạy mô hình mới biết có báo nhầm và bao nhiêu lần."
+    ]
+  },
+  {
+    "page": 19,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "19. Nhiều cặp khung hình liên tiếp có tín hiệu giống hệt nhau",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "19",
+      "Ví dụ cách đếm một cặp lặp",
+      "Nếu tín hiệu lúc 1,00 giây giống hệt lúc 1,02 giây, ta đếm một cặp lặp.\n\nTrên từng radar, khoảng 26,3% cặp trong train thuộc trường hợp này.",
+      "Cần giữ đúng mốc thời gian khi xử lý, kể cả ở những khung có giá trị lặp.",
+      "Chưa biết nguyên nhân. Chưa đủ cơ sở kết luận mất gói dữ liệu.",
+      "“Cả ba” nghĩa là từng radar đều giữ nguyên so với chính nó ở cùng cặp thời điểm."
+    ]
+  },
+  {
+    "page": 20,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "20. Ví dụ một đoạn tín hiệu giữ nguyên ở cả ba radar",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "20",
+      "Tín hiệu radar 29171 trước xử lý",
+      "Chênh lệch giữa hai khung hình liên tiếp",
+      "Vùng tím gồm 62 khung hình liên tiếp có giá trị giữ nguyên.",
+      "Vùng này phủ 1,24 giây trong một đoạn pha trà. Hình trái cho thấy các dải tín hiệu không đổi. Hình phải gần trắng vì chênh lệch bằng 0 trong phần giữ nguyên.",
+      "Kiểm tra số xác nhận hiện tượng ở cả ba radar. Hình chỉ minh họa một radar. Nguyên nhân vẫn chưa rõ."
+    ]
+  },
+  {
+    "page": 21,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "21. Tín hiệu quanh chỗ ghép biến động hơn đoạn lân cận",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "21",
+      "So sánh quanh cùng một chỗ ghép",
+      "Với mỗi chỗ ghép, lấy chỉ số gần đó chia cho chỉ số của đoạn lân cận đủ điều kiện so sánh.\n\nGiá trị ở giữa các tỷ số của radar 29171 là 4,32 lần.",
+      "Nên kiểm tra riêng các vùng này khi tìm nguyên nhân mô hình báo nhầm.",
+      "Chưa tách được ảnh hưởng của hoạt động và việc ghép đoạn.",
+      "Tỷ số 1 nghĩa là hai vùng ngang nhau. Mỗi radar có 1.645 phép so sánh hợp lệ trong train."
+    ]
+  },
+  {
+    "page": 22,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "22. Ví dụ vùng chuyển từ đoạn đọc sách sang đoạn đánh răng",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "22",
+      "Trục ngang là thời gian so với đầu chỗ ghép.\nNền cam: vùng gần ghép. Nền xanh nhạt: vùng lân cận để so sánh.\nCác vệt đỏ/xanh thể hiện mức tín hiệu thay đổi.",
+      "Không có nhãn té trong đoạn này",
+      "Hình cho thấy chênh lệch tín hiệu của radar 29171.\n\nChỉ số gần chỗ ghép cao gấp 6,65 lần vùng lân cận trong ví dụ đã chọn.",
+      "Biến động rõ vẫn xuất hiện ở đoạn sinh hoạt. Vì vậy, chỉ nhìn biến động chưa đủ để nhận biết té.",
+      "Ví dụ chọn từ nhóm tỷ số cao, không đại diện mọi chỗ ghép."
+    ]
+  },
+  {
+    "page": 23,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "23. Tỷ lệ tín hiệu lặp khác nhau giữa té và sinh hoạt",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "23",
+      "So sánh các đoạn cùng dài 2 giây",
+      "Mỗi đoạn có 100 khung hình và 99 cặp liên tiếp.\n\nGiá trị trung vị: sinh hoạt xa nối 28,28%, té dùng để chấm 18,18%.",
+      "Cần kiểm tra mô hình có học nhận biết chuyển động té hay chỉ dựa vào khác biệt về tín hiệu lặp.",
+      "Chưa biết nguyên nhân chênh lệch hoặc khả năng dùng nó để dự đoán.",
+      "Ba radar cho cùng các trung vị sau làm tròn. Tỷ lệ của từng đoạn vẫn có thể khác nhiều."
+    ]
+  },
+  {
+    "page": 24,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "24. Hai nhóm nhãn còn khác nhau về vị trí và thời lượng",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "24",
+      "Nhóm bỏ qua có nhiều nhãn ở vị trí 3 hơn. Các đoạn 2 giây của nhóm này cũng thường chứa ít thời gian thuộc nhãn té hơn.",
+      "Vì vị trí và phần thời gian té cùng khác nhau, ta chưa thể quy mọi khác biệt tín hiệu cho chất lượng nhãn."
+    ]
+  },
+  {
+    "page": 25,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "25. Các lần té xuất hiện ở đâu trong năm chuỗi val?",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "25",
+      "Mỗi hàng là một chuỗi. Đỏ: té dùng để chấm. Vàng: té bỏ qua. Xám: ngoài nhãn té.",
+      "Val_04 dài 5,19 phút. Phần trắng sau thanh là lúc file đã kết thúc, không có dữ liệu để đánh giá."
+    ]
+  },
+  {
+    "page": 26,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "26. Các lần té rất ngắn so với chiều dài chuỗi train",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "26",
+      "Mỗi hàng là một chuỗi. Đỏ: té dùng để chấm. Vàng: té bỏ qua. Xám: ngoài nhãn té.",
+      "Mỗi lần té chỉ dài vài giây. Cần đánh giá trên toàn chuỗi để kiểm tra cả những lần báo nhầm."
+    ]
+  },
+  {
+    "page": 27,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "27. Nhiều đoạn 2 giây có thể cùng đến từ một file ghi gốc",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "27",
+      "5.224 đoạn sinh hoạt xa chỗ ghép được lấy từ 90 file ghi gốc. Vì vậy, số đoạn lớn chưa có nghĩa là có nhiều lần ghi độc lập.",
+      "Muốn biết train và val có dùng lại đúng cùng tín hiệu hay không, cần đối chiếu cả file gốc lẫn khoảng thời gian trích ra. Chỉ trùng tên file chưa đủ để kết luận."
+    ]
+  },
+  {
+    "page": 28,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "28. Những điều EDA hiện tại chưa thể trả lời",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "28",
+      "EDA cho biết đặc điểm và giới hạn của dữ liệu. Kết quả mô hình cần một giai đoạn thí nghiệm riêng."
+    ]
+  },
+  {
+    "page": 29,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "29. Challenge chấm một lần phát hiện té như thế nào?",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "29",
+      "Mô hình cần trả về thời điểm bắt đầu và kết thúc. Bộ chấm so đoạn dự đoán với đoạn nhãn của cùng một lần té.",
+      "Ví dụ: nhãn từ giây 10 đến 12, dự đoán từ 10 đến 14. Phần giao dài 2 giây, phần hợp dài 4 giây, nên tIoU = 0,5.",
+      "Sau khi xét vùng bỏ qua: báo nhầm là dự đoán không ghép đúng nhãn nào. Bỏ sót là nhãn chấm không có dự đoán đúng."
+    ]
+  },
+  {
+    "page": 30,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "30. Từ kết quả khảo sát đến bước xây mô hình",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "30",
+      "Trước tiên cần kiểm tra việc dùng lại nguồn giữa train và val, sau đó chạy một mô hình đơn giản làm mốc so sánh.",
+      "Khi đánh giá, giữ nguyên toàn bộ val. Xem cả số lần té tìm đúng, lần té bỏ sót và những vị trí mô hình báo nhầm."
+    ]
+  },
+  {
+    "page": 31,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "31. Ví dụ bổ sung: đỉnh tín hiệu lớn nhất nằm ngoài nhãn té",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "31",
+      "Một ví dụ có nhãn bỏ qua khi chấm",
+      "Sau khi trừ nền, ta tìm giá trị lớn nhất trong cả đoạn dữ liệu và riêng trong nhãn té.\n\nVới radar 30722, giá trị thứ nhất cao gấp 20,5 lần giá trị thứ hai.",
+      "Trong đoạn chứa té, vẫn có thể có tín hiệu lớn hơn ở trước hoặc sau khoảng nhãn.",
+      "Một ví dụ chưa đủ để khẳng định nhãn đặt sai.",
+      "Cả đoạn dữ liệu bao gồm nhãn té. Giá trị lớn nhất của radar 30722 nằm ở phần ngoài nhãn."
+    ]
+  },
+  {
+    "page": 32,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "32. Ví dụ bổ sung: đi bộ cũng tạo tín hiệu lớn sau lọc nền",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "32",
+      "Đây là một đoạn đi bộ trong train",
+      "Ta trừ nền rồi đo phần tín hiệu còn lại, như ví dụ trước.\n\nRadar 29444 có đỉnh lớn nhất trong ba radar ở đoạn đi bộ này.",
+      "Ví dụ không té để huấn luyện cần có cả hoạt động chuyển động, thay vì chỉ có người đứng yên.",
+      "Một đoạn đi bộ chưa đại diện mọi hoạt động sinh hoạt.",
+      "Biểu đồ minh họa rằng tín hiệu lớn vẫn có thể xuất hiện trong hoạt động sinh hoạt."
+    ]
+  },
+  {
+    "page": 33,
+    "text": [
+      "KHẢO SÁT DỮ LIỆU UWB CHO PHÁT HIỆN TÉ NGÃ",
+      "33. Ví dụ bổ sung: tín hiệu đã thay đổi trước chỗ ghép",
+      "ABC2027 - Khảo sát dữ liệu ngày 21/10/2026",
+      "33",
+      "Trục ngang là thời gian so với đầu chỗ ghép đang xét.\nCác vệt đỏ/xanh cho thấy tín hiệu thay đổi trước cả mốc 0 giây.",
+      "Có hai chỗ ghép gần nhau trong ví dụ",
+      "Hình thể hiện chênh lệch giữa hai khung hình của radar 30722.\n\nChỉ số gần chỗ ghép đang xét cao gấp 4,99 lần đoạn lân cận đủ điều kiện so sánh.",
+      "Cần xem diễn biến xung quanh. Chưa thể coi mọi biến động gần chỗ ghép là do thao tác ghép gây ra.",
+      "Ví dụ chọn có chủ đích để xem kỹ, không đại diện toàn bộ dữ liệu."
+    ]
+  }
+]

@@ -1,0 +1,41 @@
+# Dataset and downloaded distribution (keep locally / on Drive)
+/data/
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.h5
+*.hdf5
+*.npy
+*.npz
+
+# Training artifacts and local dependencies
+/tmp/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+node_modules/
+*.pt
+*.pth
+*.ckpt
+*.pending
+
+# Downloaded third-party papers (not redistributed)
+/docs/**/*.pdf
+
+# Credentials and machine-local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+.DS_Store
+Thumbs.db
+
+# Local historical notebook snapshots; current notebooks retain their outputs
+/reports/**/*.ipynb

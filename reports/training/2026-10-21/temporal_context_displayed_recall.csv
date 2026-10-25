@@ -1,0 +1,17 @@
+row_index,model,candidate,fall_type,evaluable,tp,fn,recall_at_0_3
+0,baseline,D00,Chute01,14,11,3,0.7857
+1,baseline,D00,Chute02,19,19,0,1.0000
+2,baseline,D00,Chute03,20,19,1,0.9500
+3,baseline,D00,Chute04,14,6,8,0.4286
+4,baseline,D08,Chute01,14,11,3,0.7857
+5,baseline,D08,Chute02,19,19,0,1.0000
+6,baseline,D08,Chute03,20,19,1,0.9500
+7,baseline,D08,Chute04,14,6,8,0.4286
+8,dilation_x2,D00,Chute01,14,8,6,0.5714
+9,dilation_x2,D00,Chute02,19,19,0,1.0000
+10,dilation_x2,D00,Chute03,20,19,1,0.9500
+11,dilation_x2,D00,Chute04,14,5,9,0.3571
+12,dilation_x2,D08,Chute01,14,8,6,0.5714
+13,dilation_x2,D08,Chute02,19,19,0,1.0000
+14,dilation_x2,D08,Chute03,20,19,1,0.9500
+15,dilation_x2,D08,Chute04,14,5,9,0.3571

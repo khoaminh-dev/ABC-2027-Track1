@@ -1,0 +1,47 @@
+=== CHECKPOINT EPOCH 12 — ĐỐI CHIẾU ARTIFACTS: PASS ===
+Mean event F1: 0.72000 | giữ nguyên decoder | không cập nhật trọng số
+row_index	tiou	tp	fp	fn	precision	recall	f1	false_alarms_per_hour	n_ignored_predictions
+0	0.1	59	24	8	0.71084	0.88060	0.78667	11.71398	15
+1	0.3	55	28	12	0.66265	0.82090	0.73333	13.66631	15
+2	0.5	48	35	19	0.57831	0.71642	0.64000	17.08289	15
+3	0.7	32	51	35	0.38554	0.47761	0.42667	24.89222	15
+
+=== THEO STREAM — TP/FP/FN TẠI tIoU 0.3 ===
+row_index	stream_id	hours	evaluable	mean_event_f1	tp	fp	fn	precision	recall	false_alarms_per_hour	ignored_predictions
+0	val_00	0.4899	21	0.6241	15	11	6	0.5769	0.7143	22.4518	5
+1	val_01	0.4912	18	0.8376	17	4	1	0.8095	0.9444	8.1429	3
+2	val_02	0.4894	19	0.7287	16	8	3	0.6667	0.8421	16.3480	3
+3	val_03	0.4918	5	0.6667	4	4	1	0.5000	0.8000	8.1332	3
+4	val_04	0.0865	4	0.7500	3	1	1	0.7500	0.7500	11.5607	1
+
+=== PHÂN LOẠI HÌNH HỌC LỖI — CHƯA KẾT LUẬN NGUYÊN NHÂN TÍN HIỆU ===
+row_index	status	reason	count
+0	FN	Có prediction nhưng tIoU thấp	6
+1	FN	Không có prediction chồng GT	6
+2	FP	Chồng GT nhưng tIoU thấp	9
+3	FP	Không chồng nhãn evaluable	19
+
+=== SAI LỆCH BIÊN — CHỈ CÁC TP TẠI tIoU 0.3 ===
+row_index	measurement	matched_events	mean_signed_s	median_signed_s	mean_absolute_s	p90_absolute_s	negative_count	positive_count
+0	start_error_s	55	-0.0996	-0.06	0.4349	1.152	34	19
+1	end_error_s	55	0.1164	0.12	0.3760	0.740	19	34
+2	duration_error_s	55	0.2160	0.16	0.6662	1.616	20	34
+Sai lệch = dự đoán − GT. Biên âm/dương: sớm/muộn; thời lượng âm/dương: ngắn/dài hơn GT.
+
+=== CÁC FN — P_MAX ĐO TRONG KHOẢNG GT, KHÔNG PHẢI SCORE EVENT ===
+row_index	gt_id	stream_id	t_start	t_end	reason	best_tiou	p_max	fraction_ge_high
+17	gt_0387	val_00	1508.10	1510.10	Không có prediction chồng GT	0.0000	0.0001	0.0000
+41	gt_0429	val_02	309.90	311.90	Không có prediction chồng GT	0.0000	0.0002	0.0000
+11	gt_0378	val_00	862.48	864.74	Không có prediction chồng GT	0.0000	0.0004	0.0000
+2	gt_0363	val_00	125.28	127.26	Không có prediction chồng GT	0.0000	0.0008	0.0000
+16	gt_0386	val_00	1485.02	1487.02	Không có prediction chồng GT	0.0000	0.0242	0.0000
+35	gt_0420	val_01	1452.92	1455.86	Không có prediction chồng GT	0.0000	0.4655	0.0272
+51	gt_0444	val_02	1302.84	1304.84	Có prediction nhưng tIoU thấp	0.0870	0.9450	0.1600
+65	gt_0476	val_04	153.00	155.66	Có prediction nhưng tIoU thấp	0.0872	0.9530	0.0827
+62	gt_0470	val_03	1575.28	1576.92	Có prediction nhưng tIoU thấp	0.2073	0.9667	0.3537
+1	gt_0361	val_00	50.52	52.52	Có prediction nhưng tIoU thấp	0.1013	0.9964	0.1800
+8	gt_0375	val_00	807.72	810.46	Có prediction nhưng tIoU thấp	0.1356	0.9985	0.2336
+53	gt_0448	val_02	1476.74	1477.94	Có prediction nhưng tIoU thấp	0.2135	0.9989	1.0000
+
+Hình được chọn có chủ đích, không đại diện tỷ lệ lỗi. Vùng đỏ: GT evaluable; xám nhạt: ignored ±2 s; nét dọc: khoảng đang xem xét.
+Không chồng nhãn không tự chứng minh nhầm ADL; sai lệch biên không phải độ trễ cảnh báo online.

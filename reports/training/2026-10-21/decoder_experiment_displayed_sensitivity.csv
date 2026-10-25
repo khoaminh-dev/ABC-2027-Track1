@@ -1,0 +1,6 @@
+row_index,held_stream,selected_on_other_streams,selection_mean_f1_other_streams,held_f1_baseline,held_f1_selected,held_delta_f1_pp
+0,val_00,D08,0.78000,0.62411,0.68217,5.80571
+1,val_01,D08,0.71795,0.83761,0.83761,0.00000
+2,val_02,D08,0.75248,0.72868,0.74603,1.73496
+3,val_03,D08,0.75253,0.66667,0.72727,6.06061
+4,val_04,D08,0.75062,0.75000,0.75000,0.00000

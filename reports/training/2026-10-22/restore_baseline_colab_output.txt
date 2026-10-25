@@ -1,0 +1,23 @@
+Epoch 12 | config/data/RMS/weights: PASS | kiểm tra lại toàn bộ validation
+Inference val: 1/231 batches
+Inference val: 40/231 batches
+Inference val: 80/231 batches
+Inference val: 120/231 batches
+Inference val: 160/231 batches
+Inference val: 200/231 batches
+Inference val: 231/231 batches
+
+=== ĐỐI CHIẾU XÁC SUẤT VỚI LẦN TRAIN TRƯỚC ===
+stream_id  frames  max_abs_probability_error  mean_abs_probability_error
+val_00     88189   0.0                        0.0
+val_01     88421   0.0                        0.0
+val_02     88084   0.0                        0.0
+val_03     88526   0.0                        0.0
+val_04     15570   0.0                        0.0
+
+=== BASELINE EPOCH 12 ĐÃ KHÔI PHỤC ===
+source | mean_event_f1 | f1@0.1 | f1@0.3 | f1@0.5 | f1@0.7 | tp@0.3 | fp@0.3 | fn@0.3 | fa_per_hour@0.3 | start_mae_s@0.3 | start_median_abs_s@0.3 | end_mae_s@0.3 | ignored_predictions@0.3
+checkpoint_decoder | 0.72000 | 0.78667 | 0.73333 | 0.64000 | 0.42667 | 55 | 28 | 12 | 13.66631 | 0.43491 | 0.18 | 0.376 | 15
+D08 | 0.75058 | 0.81119 | 0.76923 | 0.67133 | 0.44755 | 55 | 21 | 12 | 10.24974 | 0.43491 | 0.18 | 0.376 | 13
+
+Kiểm tra: PASS | inference 27.1 s | optimizer steps: 0

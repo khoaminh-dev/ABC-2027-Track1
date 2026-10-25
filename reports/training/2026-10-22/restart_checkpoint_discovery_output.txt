@@ -1,0 +1,11 @@
+=== BASELINE CŨ ===
+/content/drive/MyDrive/ABC2027/training_reports/20261021T102934_656346Z/baseline_20261021T121809_411669Z
+OK best.pt
+OK best_val_probabilities.npz
+
+=== CÁC CHECKPOINT ===
+2.68 MiB | /content/drive/MyDrive/ABC2027/training_reports/20261021T102934_656346Z/baseline_20261021T121809_411669Z/best.pt
+2.68 MiB | /content/drive/MyDrive/ABC2027/training_reports/20261021T102934_656346Z/context10_20261021T145553_750465Z/best.pt
+
+=== BACKUP CÓ MANIFEST ===
+/content/drive/MyDrive/ABC2027/session_backups/20261021T154412_727558Z/backup_manifest.json

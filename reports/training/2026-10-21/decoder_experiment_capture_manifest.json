@@ -1,0 +1,32 @@
+{
+  "source": "user_message_tables_and_two_original_pngs",
+  "recorded_date": "2026-10-21",
+  "execution_count": null,
+  "execution_time": null,
+  "timezone": "Asia/Saigon",
+  "text_path": "reports/training/2026-10-21/decoder_experiment_colab_output.txt",
+  "text_sha256": "bea7b2c6c0d78b68853ddcb434bc84cefc20200df66381e7c2e26c4b123ea6e8",
+  "text_format": "User-message transcription; displayed rounding preserved, row_index headings added, whitespace normalized; not original stdout or CSV bytes.",
+  "images": [
+    {
+      "original_path": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-9695ad52-fa57-47e0-a915-117d5ad1ded8.png",
+      "archived_path": "reports/training/2026-10-21/decoder_experiment_candidates_original.png",
+      "sha256": "9d3922cc22f469ab245cec699c337ef567a98574b43ca6e9b72b0d590cde327c",
+      "width": 1111,
+      "height": 611
+    },
+    {
+      "original_path": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-c0552f98-cc14-478e-937b-b5b2fb703fd7.png",
+      "archived_path": "reports/training/2026-10-21/decoder_experiment_stream_tiou_original.png",
+      "sha256": "13a80b60559058751d187fe1a7e22231dcda06b9b09d73a210917b275148dd2c",
+      "width": 1311,
+      "height": 411
+    }
+  ],
+  "image_capture_complete": true,
+  "original_csv_npz_json_received": false,
+  "source_code_sha256": "9e45959193dbbee22c301c295e50afa7577bb4b024d3212bc6ed0bba772c9d78",
+  "inferred_counts": "Separate CSV marks unique integer derivation from displayed rounded F1; not received JSON counts.",
+  "deployment_status": "candidate_only_not_applied",
+  "new_training_or_inference": false
+}

@@ -1,0 +1,6 @@
+# Keep generated figures and historical logs byte-for-byte in the working tree.
+# Their whitespace is produced by renderers / captured notebook output.
+*.svg -whitespace
+reports/** -whitespace
+*.pdf binary
+*.png binary

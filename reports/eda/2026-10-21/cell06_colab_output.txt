@@ -1,0 +1,37 @@
+=== 1. BA VÍ DỤ ĐƯỢC CHỌN CÓ CHỦ ĐÍCH — KHÔNG ĐẠI DIỆN TOÀN TẬP ===
+index	case_id	kind	stream_id	anchor_s	focus_start_s	focus_end_s	selected_radar	incoming_segment_id	window_start_s	window_end_s	cell5_ratio	selection
+0	01_long_repeat	long_repeat	train_02	1355.40	1355.40	1356.64	ALL_3		1352.40	1359.64	NaN	Longest observed ALL_3 run from Cell 5; ties b...
+1	02_junction_29171	junction	train_06	1162.62	1162.62	1162.82	29171	train_06_0101	1159.60	1165.82	6.646091	Nearest ratio quantile 0.90 for radar 29171; n...
+2	03_junction_30722	junction	train_11	462.98	462.98	463.18	30722	train_11_0041	459.98	466.18	4.993072	Nearest ratio quantile 0.90 for radar 30722; n...
+
+=== 2. XÁC MINH RUN VÀ TÍNH LẠI TỶ SỐ CELL 5 ===
+index	case_id	radar	frames	focus_constant	window_repeat_pair_pct	window_delta_rms_p95	near_frames	control_frames	near_delta_p95	control_delta_p95	ratio_recomputed
+0	01_long_repeat	29171	362	True	5.0693e+01	1.5529e-05	0	0	NaN	NaN	NaN
+1	01_long_repeat	29444	362	True	5.0693e+01	2.7440e-05	0	0	NaN	NaN	NaN
+2	01_long_repeat	30722	362	True	5.0693e+01	2.1324e-05	0	0	NaN	NaN	NaN
+3	02_junction_29171	29171	311	None	3.5161e+01	1.6573e-05	30	100	1.0237e-04	1.5403e-05	6.6461e+00
+4	02_junction_29171	29444	311	None	1.8387e+01	7.1639e-05	30	100	7.9677e-05	4.8537e-05	1.6416e+00
+5	02_junction_29171	30722	311	None	3.5161e+01	1.7964e-05	30	100	5.4783e-05	1.5666e-05	3.4969e+00
+6	03_junction_30722	29171	310	None	2.2977e+01	1.8184e-05	29	50	1.6710e-05	1.4606e-05	1.1440e+00
+7	03_junction_30722	29444	310	None	2.1359e+01	1.5591e-04	29	50	1.8963e-04	2.4173e-05	7.8448e+00
+8	03_junction_30722	30722	310	None	2.2654e+01	1.4147e-04	29	50	1.0927e-04	2.1885e-05	4.9931e+00
+
+=== 3. CÁC SEGMENT NGUỒN TRONG CỬA SỔ (CHỈ METADATA AUDIT) ===
+index	case_id	stream_id	segment_id	kind	label	dataset	t_start	t_end	source_t0	source_t1	path
+0	01_long_repeat	train_02	train_02_0112	adl	Faire_the		1341.16	1360.98	106.272	126.107	activities/Faire_the_5.json
+1	02_junction_29171	train_06	train_06_0100	adl	Lire_livre		1145.84	1162.82	43.580	60.558	activities/Lire_livre_12.json
+2	02_junction_29171	train_06	train_06_0101	adl	Laver_dents		1162.62	1172.46	124.151	133.995	activities/Laver_dents_4.json
+3	03_junction_30722	train_11	train_11_0039	adl	Laver_mains		449.66	462.02	17.638	30.000	activities/Laver_mains_4.json
+4	03_junction_30722	train_11	train_11_0040	adl	Faire_menage		461.82	463.18	0.000	1.351	activities/Faire_menage_5.json
+5	03_junction_30722	train_11	train_11_0041	adl	Faire_pates		462.98	476.04	161.487	174.550	activities/Faire_pates_5.json
+
+Tím: run được chọn; cam nhạt: vùng junction hợp lệ; xanh nhạt: đối chứng cục bộ hợp lệ.
+Chấm cam: đầu/cuối overlap theo composition; đỏ: mọi nhãn fall (kể cả ignored) trong cửa sổ.
+Thanh lặp biểu diễn cặp kết thúc tại t. Frame ĐẦU của run vẫn có thể khác frame trước nó.
+Hai cột có thang màu riêng, nhưng thang mỗi cột dùng chung cho mọi ví dụ/radar; RMS chung trục y.
+Màu có thể bị bão hòa ở đỉnh >P99.5 để nhìn được cấu trúc; đây không phải clipping dữ liệu.
+Sai phân không phải EMA, SNR hay Doppler. Tín hiệu phẳng không tự chứng minh mất gói.
+Đã xác minh run ALL_3 và tỷ số selected radar ở hai junction khớp Cell 5.
+Ví dụ chọn có chủ đích để audit, không dùng để ước tính tỷ lệ lỗi hay hiệu quả detector.
+Đã lưu 3 CSV, 3 PNG và settings tại: /content/drive/MyDrive/ABC2027/eda_reports/cell06_20261021_144445_442560
+Dừng tại đây. Gửi 3 bảng và 3 hình; chưa huấn luyện/chưa viết Cell 7.

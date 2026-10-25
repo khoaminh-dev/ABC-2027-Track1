@@ -1,0 +1,88 @@
+Mounted at /content/drive
+=== BASELINE + RADAR PERMUTATION 50/50 — D08 CỐ ĐỊNH ===
+Checkpoint epochs: {'baseline': 12, 'radar_permutation': 13} | đối chiếu artifacts: PASS | optimizer steps: 0
+candidate	mean_event_f1	f1@0.1	f1@0.3	f1@0.5	f1@0.7	tp	fp	fn	precision	recall	false_alarms_per_hour	start_error_median_abs	end_error_mean_abs	n_ignored_predictions	delta_vs_baseline_pp
+0	baseline	0.75058	0.81119	0.76923	0.67133	0.44755	55	21	12	0.72368	0.82090	10.24974	0.18	0.37600	13	0.00000
+1	radar_permutation	0.66667	0.79470	0.71523	0.49007	0.31788	54	30	13	0.64286	0.80597	14.64248	0.38	0.48444	11	-8.39161
+2	ensemble_50_50	0.71368	0.83333	0.73077	0.57692	0.33333	57	32	10	0.64045	0.85075	15.61864	0.30	0.46982	14	-3.69075
+
+=== CÁC GT HAI MÔ HÌNH MATCH ĐƯỢC — KHÔNG PHẢI ĐIỂM ENSEMBLE ===
+tiou	0.3	0.5
+group
+baseline_only	6	16
+both_single_models	49	32
+neither_single_model	7	14
+radar_permutation_only	5	5
+
+=== BASELINE → ENSEMBLE: GIỮ / THÊM / MẤT MATCH ===
+tiou	0.3	0.5
+transition
+gained_TP	4	4
+kept_TP	53	41
+lost_TP	2	7
+still_FN	8	15
+
+=== RECALL THEO LOẠI TÉ ===
+candidate	tiou	fall_type	evaluable	tp	fn	recall
+0	baseline	0.3	Chute01	14	11	3	0.7857
+1	baseline	0.3	Chute02	19	19	0	1.0000
+2	baseline	0.3	Chute03	20	19	1	0.9500
+3	baseline	0.3	Chute04	14	6	8	0.4286
+4	baseline	0.5	Chute01	14	9	5	0.6429
+5	baseline	0.5	Chute02	19	17	2	0.8947
+6	baseline	0.5	Chute03	20	17	3	0.8500
+7	baseline	0.5	Chute04	14	5	9	0.3571
+8	radar_permutation	0.3	Chute01	14	12	2	0.8571
+9	radar_permutation	0.3	Chute02	19	18	1	0.9474
+10	radar_permutation	0.3	Chute03	20	16	4	0.8000
+11	radar_permutation	0.3	Chute04	14	8	6	0.5714
+12	radar_permutation	0.5	Chute01	14	7	7	0.5000
+13	radar_permutation	0.5	Chute02	19	14	5	0.7368
+14	radar_permutation	0.5	Chute03	20	10	10	0.5000
+15	radar_permutation	0.5	Chute04	14	6	8	0.4286
+16	ensemble_50_50	0.3	Chute01	14	11	3	0.7857
+17	ensemble_50_50	0.3	Chute02	19	19	0	1.0000
+18	ensemble_50_50	0.3	Chute03	20	19	1	0.9500
+19	ensemble_50_50	0.3	Chute04	14	8	6	0.5714
+20	ensemble_50_50	0.5	Chute01	14	9	5	0.6429
+21	ensemble_50_50	0.5	Chute02	19	17	2	0.8947
+22	ensemble_50_50	0.5	Chute03	20	15	5	0.7500
+23	ensemble_50_50	0.5	Chute04	14	4	10	0.2857
+
+=== THEO STREAM ===
+candidate	stream_id	mean_event_f1	tp	fp	fn	false_alarms_per_hour
+0	baseline	val_00	0.6822	15	7	6	14.2875
+1	baseline	val_01	0.8376	17	4	1	8.1429
+2	baseline	val_02	0.7460	16	7	3	14.3045
+3	baseline	val_03	0.7273	4	2	1	4.0666
+4	baseline	val_04	0.7500	3	1	1	11.5607
+5	radar_permutation	val_00	0.6512	15	7	6	14.2875
+6	radar_permutation	val_01	0.7748	16	3	2	6.1071
+7	radar_permutation	val_02	0.7480	16	6	3	12.2610
+8	radar_permutation	val_03	0.4912	5	9	0	18.2997
+9	radar_permutation	val_04	0.3636	2	5	2	57.8035
+10	ensemble_50_50	val_00	0.6963	16	8	5	16.3286
+11	ensemble_50_50	val_01	0.8167	18	4	0	8.1429
+12	ensemble_50_50	val_02	0.7460	15	8	4	16.3480
+13	ensemble_50_50	val_03	0.5185	5	8	0	16.2664
+14	ensemble_50_50	val_04	0.6061	3	4	1	46.2428
+
+=== GT ĐỔI TRẠNG THÁI GIỮA BASELINE VÀ ENSEMBLE ===
+tiou	gt_id	stream_id	fall_type	t_start	t_end	transition	baseline_matched	baseline_matched_tiou	radar_permutation_matched	radar_permutation_matched_tiou	ensemble_50_50_matched	ensemble_50_50_matched_tiou
+53	0.3	gt_0363	val_00	Chute04	125.28	127.26	gained_TP	False	NaN	True	0.5147	True	0.3235
+54	0.3	gt_0386	val_00	Chute04	1485.02	1487.02	gained_TP	False	NaN	True	0.3588	True	0.3636
+55	0.3	gt_0420	val_01	Chute03	1452.92	1455.86	gained_TP	False	NaN	True	0.7166	True	0.7374
+56	0.3	gt_0470	val_03	Chute04	1575.28	1576.92	gained_TP	False	NaN	True	0.3485	True	0.4340
+57	0.3	gt_0367	val_00	Chute03	340.12	341.14	lost_TP	True	0.3148	True	0.3290	False	NaN
+58	0.3	gt_0454	val_02	Chute04	1753.84	1754.94	lost_TP	True	0.6962	False	NaN	False	NaN
+108	0.5	gt_0391	val_00	Chute01	1683.88	1688.28	gained_TP	False	NaN	True	0.5935	True	0.5691
+109	0.5	gt_0420	val_01	Chute03	1452.92	1455.86	gained_TP	False	NaN	True	0.7166	True	0.7374
+110	0.5	gt_0439	val_02	Chute02	906.46	910.30	gained_TP	False	NaN	True	0.7083	True	0.6458
+111	0.5	gt_0451	val_02	Chute04	1606.06	1610.04	gained_TP	False	NaN	True	0.5327	True	0.7739
+112	0.5	gt_0385	val_00	Chute02	1317.84	1320.46	lost_TP	True	0.7571	False	NaN	False	NaN
+113	0.5	gt_0404	val_01	Chute04	720.24	722.42	lost_TP	True	0.7704	True	0.6646	False	NaN
+114	0.5	gt_0411	val_01	Chute01	1214.90	1216.20	lost_TP	True	0.5462	False	NaN	False	NaN
+115	0.5	gt_0423	val_01	Chute03	1750.58	1752.08	lost_TP	True	0.9481	False	NaN	False	NaN
+116	0.5	gt_0433	val_02	Chute03	457.24	459.24	lost_TP	True	0.5650	False	NaN	False	NaN
+117	0.5	gt_0450	val_02	Chute03	1582.04	1583.52	lost_TP	True	0.5286	False	NaN	False	NaN
+118	0.5	gt_0454	val_02	Chute04	1753.84	1754.94	lost_TP	True	0.6962	False	NaN	False	NaN

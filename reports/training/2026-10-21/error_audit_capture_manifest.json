@@ -1,0 +1,64 @@
+{
+  "source": "user_message_tables_and_five_original_pngs",
+  "recorded_date": "2026-10-21",
+  "timezone": "Asia/Saigon",
+  "execution_count": null,
+  "execution_time": null,
+  "text_path": "reports/training/2026-10-21/error_audit_colab_output.txt",
+  "text_sha256": "94de3585458be1ebed8a9acc9b2fea7beeb0fa5cd1f54e471f4dbd1b313e7c0f",
+  "text_format": "Transcribed from user message; displayed values retained, explicit row_index header added, whitespace normalized; not original stdout bytes or CSV exports.",
+  "images": [
+    {
+      "source": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-f6e352c2-3348-4722-9b6c-02f9f15e21e2.png",
+      "archived_path": "reports/training/2026-10-21/error_audit_overview_original.png",
+      "sha256": "970c1c891cae361cdd80ac7744954444028a5994ce23d7f77bfa4909bed0f9f7",
+      "width": 1311,
+      "height": 411,
+      "caption": "Per-stream counts and F1 versus tIoU"
+    },
+    {
+      "source": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-74d27e68-52c1-46eb-8547-e90f8aabe05a.png",
+      "archived_path": "reports/training/2026-10-21/error_audit_case01_original.png",
+      "sha256": "0a7518bf208162e7a69d9d74679987baf5c94df994bc2ac869ee41a3eeefc94b",
+      "width": 1311,
+      "height": 431,
+      "caption": "Case 01: val_01 pred_0037"
+    },
+    {
+      "source": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-30cee414-040a-4938-853c-3fe34a7ab4e2.png",
+      "archived_path": "reports/training/2026-10-21/error_audit_case03_original.png",
+      "sha256": "f3224aa4e054096df7e9a1bfe12dc18a8f917919ed05a0b219537de709e04b14",
+      "width": 1311,
+      "height": 431,
+      "caption": "Case 03: val_00 gt_0387"
+    },
+    {
+      "source": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-e3598ba4-ed2c-42c8-b8c4-41a294b9973a.png",
+      "archived_path": "reports/training/2026-10-21/error_audit_case06_original.png",
+      "sha256": "c9f0d276606361da893fe92f95c244dbe83fb27bee136aa482c9328baf1c819c",
+      "width": 1311,
+      "height": 431,
+      "caption": "Case 06: val_02 gt_0429"
+    },
+    {
+      "source": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-7e74df2f-d730-4952-a0be-6801e7d0d889.png",
+      "archived_path": "reports/training/2026-10-21/error_audit_case04_original.png",
+      "sha256": "a9388b1981589727e7d54c2175f1c6bf741663dd9fe7efe212055d7cea6b260b",
+      "width": 1311,
+      "height": 431,
+      "caption": "Case 04: val_02 gt_0444"
+    }
+  ],
+  "image_capture_complete": false,
+  "missing_images": [
+    "boundary_errors",
+    "case02",
+    "case05"
+  ],
+  "original_csv_npz_checkpoint_settings_received": false,
+  "source_code_sha256": "bf1c3ae6d90c27ca8b8180731231d16eaf38cda26e2f48845e94abd6fb0199c5",
+  "local_metadata_sha256": "d1d336d81ae16d093eb80edf4b74307b839d1bf57eb7674cda42632cd2f298d5",
+  "metadata_join": "Displayed FN gt_id checked against zero-based local CSV row, stream_id, t_start, t_end and evaluable flags; denominator is all 67 evaluable val events.",
+  "subgroup_recall": "Derived from complete displayed FN list and local metadata; not per-type classification precision or new inference.",
+  "output_reconstruction": "Transcribed text then five original images in user attachment order; no missing plots recreated."
+}

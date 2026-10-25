@@ -1,0 +1,7 @@
+row_index,case_id,gt_id,stream_id,dataset,status,t_start,t_end,p_max,selection,event_id,fall_type,source_path
+0,01,gt_0387,val_00,Dataset 1,FN,1508.10,1510.10,0.0001,Val FN không chồng GT: p_max thấp nhất,val_00_0124,Chute04,falls/Dataset 1/Test_P1_9/Chute04_13.json
+1,02,gt_0378,val_00,Dataset 2,FN,862.48,864.74,0.0004,"Val FN không chồng GT: vị trí khác, p_max thấp...",val_00_0072,Chute04,falls/Dataset 2/Test_P2_8/Chute04_220.json
+2,03,gt_0444,val_02,Dataset 1,FN,1302.84,1304.84,0.9450,Val FN có chồng GT: best tIoU thấp nhất,val_02_0106,Chute04,falls/Dataset 1/Test_P1_9/Chute04_12.json
+3,04,gt_0454,val_02,Dataset 1,TP,1753.84,1754.94,0.9983,Val TP: matched tIoU gần trung vị; ưu tiên cùn...,val_02_0143,Chute04,falls/Dataset 1/Test_P1_8/Chute04_6.json
+4,05,gt_0042,train_01,Dataset 1,TRAIN_NO_PRED,780.22,782.22,NaN,Train evaluable: thời lượng gần trung vị; khôn...,train_01_0067,Chute04,falls/Dataset 1/Test_P1_7/Chute04_233.json
+5,06,gt_0015,train_00,Dataset 2,TRAIN_NO_PRED,857.32,859.32,NaN,Train evaluable: thời lượng gần trung vị; khôn...,train_00_0078,Chute04,falls/Dataset 2/Test_P2_7/Chute04_211.json

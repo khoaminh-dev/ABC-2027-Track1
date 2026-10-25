@@ -1,0 +1,70 @@
+Epoch 12 | 13 cấu hình chốt trước | giữ nguyên probability và trọng số
+D00 | mean F1=0.72000 | TP/FP/FN=55/28/12
+D01 | mean F1=0.71491 | TP/FP/FN=56/29/11
+D02 | mean F1=0.71082 | TP/FP/FN=55/29/12
+D03 | mean F1=0.71082 | TP/FP/FN=55/29/12
+D04 | mean F1=0.72000 | TP/FP/FN=55/28/12
+D05 | mean F1=0.71556 | TP/FP/FN=55/28/12
+D06 | mean F1=0.70130 | TP/FP/FN=55/32/12
+D07 | mean F1=0.73469 | TP/FP/FN=55/25/12
+D08 | mean F1=0.75058 | TP/FP/FN=55/21/12
+D09 | mean F1=0.65409 | TP/FP/FN=54/38/13
+D10 | mean F1=0.73423 | TP/FP/FN=55/26/12
+D11 | mean F1=0.71111 | TP/FP/FN=55/28/12
+D12 | mean F1=0.74429 | TP/FP/FN=55/24/12
+
+=== XẾP HẠNG 13 CẤU HÌNH — pp LÀ ĐIỂM PHẦN TRĂM F1 ===
+row_index	rank	candidate	label	high_threshold	low_threshold	merge_gap_s	min_duration_s	mean_event_f1	delta_mean_f1_pp	f1@0.1	f1@0.3	f1@0.5	tp	fp	fn	n_ignored_predictions
+0	1	D08	Min 0.60 s	0.35	0.2	0.2	0.6	0.75058	3.05828	0.81119	0.76923	0.67133	55	21	12	13
+1	2	D12	Min 0.40 + gap 0.40 s	0.35	0.2	0.4	0.4	0.74429	2.42922	0.82192	0.75342	0.65753	55	24	12	15
+2	3	D07	Min 0.40 s	0.35	0.2	0.2	0.4	0.73469	1.46939	0.80272	0.74830	0.65306	55	25	12	14
+3	4	D10	Gap 0.40 s	0.35	0.2	0.4	0.2	0.73423	1.42342	0.81081	0.74324	0.64865	55	26	12	15
+4	5	D00	Baseline	0.35	0.2	0.2	0.2	0.72000	0.00000	0.78667	0.73333	0.64000	55	28	12	15
+5	6	D04	Low 0.10	0.35	0.1	0.2	0.2	0.72000	0.00000	0.78667	0.73333	0.64000	55	28	12	16
+6	7	D05	Low 0.30	0.35	0.3	0.2	0.2	0.71556	-0.44444	0.78667	0.73333	0.62667	55	28	12	15
+7	8	D01	High 0.25	0.25	0.2	0.2	0.2	0.71491	-0.50877	0.77632	0.73684	0.63158	56	29	11	15
+8	9	D11	High 0.50 + low 0.30	0.50	0.3	0.2	0.2	0.71111	-0.88889	0.78667	0.73333	0.61333	55	28	12	15
+9	10	D02	High 0.50	0.50	0.2	0.2	0.2	0.71082	-0.91832	0.78146	0.72848	0.62252	55	29	12	15
+10	11	D03	High 0.65	0.65	0.2	0.2	0.2	0.71082	-0.91832	0.78146	0.72848	0.62252	55	29	12	15
+11	12	D06	Min 0.10 s	0.35	0.2	0.2	0.1	0.70130	-1.87013	0.76623	0.71429	0.62338	55	32	12	16
+12	13	D09	Gap 0.00 s	0.35	0.2	0.0	0.2	0.65409	-6.59119	0.72956	0.67925	0.55346	54	38	13	17
+
+=== BASELINE D00 → ỨNG VIÊN D08, CHƯA ÁP DỤNG ===
+row_index	candidate	mean_event_f1	precision	recall	false_alarms_per_hour	start_error_median_abs	end_error_mean_abs	n_ignored_predictions
+0	D08	0.75058	0.72368	0.8209	10.24974	0.18	0.376	13
+4	D00	0.72000	0.66265	0.8209	13.66631	0.18	0.376	15
+
+row_index	stream_id	mean_event_f1_baseline	tp_baseline	fp_baseline	fn_baseline	mean_event_f1_candidate	tp_candidate	fp_candidate	fn_candidate	delta_f1_pp
+0	val_00	0.6241	15	11	6	0.6822	15	7	6	5.8057
+1	val_01	0.8376	17	4	1	0.8376	17	4	1	0.0000
+2	val_02	0.7287	16	8	3	0.7460	16	7	3	1.7350
+3	val_03	0.6667	4	4	1	0.7273	4	2	1	6.0606
+4	val_04	0.7500	3	1	1	0.7500	3	1	1	0.0000
+
+=== RECALL THEO LOẠI GT — KHÔNG PHẢI ACCURACY PHÂN LOẠI ===
+row_index	candidate	fall_type	evaluable	tp	fn	recall_at_0_3
+0	D00	Chute01	14	11	3	0.7857
+1	D00	Chute02	19	19	0	1.0000
+2	D00	Chute03	20	19	1	0.9500
+3	D00	Chute04	14	6	8	0.4286
+32	D08	Chute01	14	11	3	0.7857
+33	D08	Chute02	19	19	0	1.0000
+34	D08	Chute03	20	19	1	0.9500
+35	D08	Chute04	14	6	8	0.4286
+
+=== EVENT ĐỔI TRẠNG THÁI TẠI tIoU 0.3 ===
+row_index	transition	events
+0	kept_TP	55
+1	still_FN	12
+gt_id	stream_id	fall_type	t_start	t_end	transition	baseline_tiou	candidate_tiou
+
+=== ĐỘ NHẠY KHI CHỌN DECODER KHÔNG DÙNG MỘT STREAM ===
+row_index	held_stream	selected_on_other_streams	selection_mean_f1_other_streams	held_f1_baseline	held_f1_selected	held_delta_f1_pp
+0	val_00	D08	0.78000	0.62411	0.68217	5.80571
+1	val_01	D08	0.71795	0.83761	0.83761	0.00000
+2	val_02	D08	0.75248	0.72868	0.74603	1.73496
+3	val_03	D08	0.75253	0.66667	0.72727	6.06061
+4	val_04	D08	0.75062	0.75000	0.75000	0.00000
+Trọng số đã được chọn bằng toàn bộ val: bảng trên chỉ kiểm tra độ nhạy của decoder, không phải cross-validation độc lập.
+
+Điểm gộp do evaluator tính từ toàn bộ event, không lấy trung bình F1 từng stream. Không đổi weights, decoder baseline hay file submission gốc.

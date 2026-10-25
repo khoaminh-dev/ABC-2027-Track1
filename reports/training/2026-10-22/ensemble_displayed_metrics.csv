@@ -1,0 +1,4 @@
+row_index,candidate,mean_event_f1,f1@0.1,f1@0.3,f1@0.5,f1@0.7,tp,fp,fn,precision,recall,false_alarms_per_hour,start_error_median_abs,end_error_mean_abs,n_ignored_predictions,delta_vs_baseline_pp
+0,baseline,0.75058,0.81119,0.76923,0.67133,0.44755,55,21,12,0.72368,0.82090,10.24974,0.18,0.37600,13,0.00000
+1,dilation_x2,0.74510,0.85294,0.75000,0.63235,0.42647,51,18,16,0.73913,0.76119,8.78549,0.32,0.35451,14,-0.54847
+2,ensemble_50_50,0.75524,0.83916,0.76923,0.65734,0.36364,55,21,12,0.72368,0.82090,10.24974,0.20,0.42255,14,0.46620

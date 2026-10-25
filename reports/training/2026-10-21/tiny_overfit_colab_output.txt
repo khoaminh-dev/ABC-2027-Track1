@@ -1,0 +1,25 @@
+Nguồn: output Colab và hai ảnh người dùng gửi, ghi nhận ngày 2026-10-21 (Asia/Saigon). Bảng được chép lại với độ chính xác hiển thị; bỏ cột index hiển thị trùng cột window. Không nhận file JSON/NPZ/checkpoint gốc hoặc execution count/thời điểm chạy chính xác. Không phải kết quả local.
+
+=== CỬA SỔ TRAIN CỐ ĐỊNH — CHỈ KIỂM TRA KHẢ NĂNG HỌC ===
+window | kind | stream_id | core_start_frame | core_start_s | core_end_s | gt_start_s | gt_end_s | positive_frames | negative_frames | masked_frames
+0 | fall | train_07 | 64629 | 1292.58 | 1296.58 | 1293.38 | 1295.76 | 119 | 81 | 0
+1 | fall | train_08 | 85342 | 1706.84 | 1710.84 | 1708.04 | 1709.66 | 81 | 119 | 0
+2 | fall | train_10 | 62628 | 1252.56 | 1256.56 | 1254.00 | 1255.10 | 55 | 145 | 0
+3 | fall | train_02 | 74980 | 1499.60 | 1503.60 | 1500.90 | 1502.32 | 71 | 129 | 0
+4 | background | train_02 | 17175 | 343.50 | 347.50 | NaN | NaN | 0 | 200 | 0
+5 | background | train_11 | 60698 | 1213.96 | 1217.96 | NaN | NaN | 0 | 200 | 0
+6 | background | train_03 | 43066 | 861.32 | 865.32 | NaN | NaN | 0 | 200 | 0
+7 | background | train_03 | 329 | 6.58 | 10.58 | NaN | NaN | 0 | 200 | 0
+
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+Step 020/200 | train loss=0.4640 | frame F1=0.0000 | negative FPR=0.0000
+Step 040/200 | train loss=0.1341 | frame F1=0.8994 | negative FPR=0.0361
+Step 060/200 | train loss=0.0307 | frame F1=0.9800 | negative FPR=0.0047
+Step 080/200 | train loss=0.0139 | frame F1=0.9923 | negative FPR=0.0008
+
+=== TRƯỚC / SAU — ĐO TRÊN CHÍNH CÁC CỬA SỔ TRAIN ĐÃ HỌC ===
+stage | loss | frame_precision | frame_recall | frame_f1 | negative_frame_fpr | positive_probability_mean | negative_probability_mean | tp_frames | fp_frames | fn_frames | valid_frames
+before | 0.60150 | 0.0000 | 0.00000 | 0.0000 | 0.00000 | 0.07311 | 0.07925 | 0 | 0 | 326 | 1600
+after | 0.01391 | 0.9969 | 0.98773 | 0.9923 | 0.00078 | 0.96031 | 0.00431 | 322 | 1 | 4 | 1600
+Status: memorization_targets_met | updates trên bản sao: 80 | model gốc: 0 updates | 5.2 s

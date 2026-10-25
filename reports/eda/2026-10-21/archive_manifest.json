@@ -1,0 +1,464 @@
+{
+  "archive_id": "2026-10-21-user-colab-cells01-02",
+  "recorded_date": "2026-10-21",
+  "timezone": "Asia/Saigon",
+  "provenance": "Human-supplied Colab output and original PNG attachment; not an agent-run Colab session.",
+  "notebook_sources_sha256": {
+    "eda-01-environment": "1f22c5289bdb36cf5682166c85e3084231157e6df54386fe7a1226b7daffa936",
+    "eda-02-label-overview": "3adf012eb4f894802fc0cd03a124adf99037f31a08f5c45fb460ea1396e238de",
+    "eda-03-signal-examples": "4b5bf85de38a843d660b8fb8dcf51c7412ce9c38360f61ef0526dbd89019841d",
+    "eda-04-stream-integrity": "b611cfef7e0a9cc6de2c3d70d1451437ff6b6fa2c0d723f90017faf6abd7888b",
+    "eda-05-repeats-and-junctions": "523ad5391393e4d144dac8fec00301d2153a9bc93460c4ee2f6f588b4400026d",
+    "eda-06-inspect-artifacts": "1c692f2cdb5aced8a158470ca8b063cadd6cbbfd9bb5f6216095667901124a07",
+    "eda-07-fall-adl-distributions": "2c5b46f076a4e159ecec871b899e401114235524f694befb674d025ff615c32b",
+    "eda-08-class-imbalance": "05543653f0330cb8387db6e0b93326eb074b06df798ac2f3c48483167d7e9678"
+  },
+  "original_attachment_name": "codex-clipboard-c8eb4bb1-ede8-4031-a3c9-72f87eefec28.png",
+  "original_attachment_sha256": "3fb5b549119ff4cf3fccf7c6089d36f56ebc157148e2ceadab8e9700268b30e6",
+  "image_pixels": {
+    "width": 1690,
+    "height": 440
+  },
+  "files": {
+    "cell01_colab_output.txt": {
+      "sha256": "6d4d0679e6b739ba16af1953931d3854cfff88e33318c3c46619b131d309d6c1",
+      "bytes": 683
+    },
+    "cell02_colab_output.txt": {
+      "sha256": "3ffb0c83bbc3caa14742f16b401dde3766bb7fbf99c54d80d7208aa90b41cf9a",
+      "bytes": 1657
+    },
+    "cell02_plots_original.png": {
+      "sha256": "3fb5b549119ff4cf3fccf7c6089d36f56ebc157148e2ceadab8e9700268b30e6",
+      "bytes": 45309
+    },
+    "setup_initial_missing_streams.txt": {
+      "sha256": "964f357fd91c488381f78797dd7d7379d3f29d6f1df98f8e1df42bd24884ec27",
+      "bytes": 1483
+    },
+    "setup_zip_extraction_output.txt": {
+      "sha256": "f7e266cbaf4ec1c1e70f19ce759d08f811a9cc5992a85300a0d3739d6b355830",
+      "bytes": 620
+    },
+    "cell02_analysis.md": {
+      "sha256": "aa190c52c3d815fd8b0b88bfd6ad1b577d4908e47e92efc4104c8ff49700e4e3",
+      "bytes": 7689
+    },
+    "README.md": {
+      "sha256": "4abf846dcbbb6e3f3e409268e9a209d8ab70d07648915508202698449540056e",
+      "bytes": 6008
+    },
+    "notebook_before_output_import.ipynb": {
+      "sha256": "eac48e032cc29c3a8845a2961cf2be064a86af2b7ea4fc3d743b438e72608d69",
+      "bytes": 12769
+    },
+    "cell03_colab_output.txt": {
+      "sha256": "e7dd3b09542a6bf5a3100d10301f32003bcfc111f49028f7f82f249e822a003c",
+      "bytes": 2559
+    },
+    "cell03_analysis.md": {
+      "sha256": "a1593fde3975823f8b9a7aef807591054e6421965a536adf1dd2eb1075372cae",
+      "bytes": 9084
+    },
+    "cell03_01_train_01_0055.png": {
+      "sha256": "eaf32b52c9d50d54ab51aa62b46c231411c8944829c5fc771f502ccf3658404b",
+      "bytes": 488495
+    },
+    "cell03_02_train_00_0021.png": {
+      "sha256": "160886d9801eeae0dd7cf58549d5144a02d7b90cec4ccbb65ccf532ec5b31c73",
+      "bytes": 584856
+    },
+    "cell03_03_train_01_0124.png": {
+      "sha256": "cfb19b5b951a45a0367d7a95a7cc7593440a5f2376f5a2c0c3fe3f1f667aa5bd",
+      "bytes": 397830
+    },
+    "cell03_04_train_05_0105.png": {
+      "sha256": "e600853c7fa1a6c9d2b20e84894c0ddd97a89aeb228ee1eaf552aac881cc7ad5",
+      "bytes": 432909
+    },
+    "cell03_05_train_03_0091.png": {
+      "sha256": "95ddb84d045cee1b79404883f829023a39c77804187c73ed46a0602616c6cee1",
+      "bytes": 533950
+    },
+    "cell04_colab_output.txt": {
+      "sha256": "55aa5cec8dc12c6a082702a9d670b695638e211b443922b8d885c16e595b95fc",
+      "bytes": 8806
+    },
+    "cell04_plot_original.png": {
+      "sha256": "525639ead0d330ff9addbad16c0bd36bcb4d28d863f0188043ec096c15853968",
+      "bytes": 114836
+    },
+    "cell04_analysis.md": {
+      "sha256": "a4727d2790ae320f0536cba9361c290b41769b048f4fcaf96cdd0d5699c93070",
+      "bytes": 6140
+    },
+    "cell05_colab_output.txt": {
+      "sha256": "0c976ab31a12ff2b533ff9466b4cb968804a4de074c3223dc080d5446236ad4e",
+      "bytes": 9223
+    },
+    "cell05_plot_original.png": {
+      "sha256": "39f6fd767e4bbe58c7200594017b6e181be985fee3c331a4d5e7b912fa4d8e6a",
+      "bytes": 95210
+    },
+    "cell05_analysis.md": {
+      "sha256": "e4770d076277f35c76dec7e534b41e77ea6910235ba4f438efd3102dffedd796",
+      "bytes": 7355
+    },
+    "cell06_01_long_repeat.png": {
+      "sha256": "45e8922cd412f7ec741752357d5c98121daab7e37995b1a641e05ca4996ddc5f",
+      "bytes": 465057
+    },
+    "cell06_colab_output.txt": {
+      "sha256": "9bf5452782ba0bac047d722b3b0eb6e74b6f6cecdc55c992eb0b9af0a396d2e8",
+      "bytes": 3686
+    },
+    "cell06_analysis.md": {
+      "sha256": "77148c94e0b45c408c2e0c5bbf67ba9064e17931f7ebe33c83db1e0d31183c5d",
+      "bytes": 7000
+    },
+    "cell06_02_junction_29171.png": {
+      "sha256": "2a33e3e500ed15708919f8cb045489732662f000df9ef32dd791f2a95f3f9236",
+      "bytes": 622608
+    },
+    "cell06_03_junction_30722.png": {
+      "sha256": "fe4494b4645a484775cd4f43d9d45200e6e134b96d1b30c481d82581175d9935",
+      "bytes": 733181
+    },
+    "cell07_colab_output.txt": {
+      "sha256": "0413d94ba51e2783fa315b98b2bfe860d73a406ce86bdaaf82668e6b7b605cb9",
+      "bytes": 6707
+    },
+    "cell07_window_distributions_original.png": {
+      "sha256": "28d09287e51c5abe56ddd7ee0c450229d8eff706c40a7e2ea683c00bcd78c6d7",
+      "bytes": 144363
+    },
+    "cell07_analysis.md": {
+      "sha256": "d11f79b33f686a823bb9380e716395e22a1e7e613e727f9c87f442f5eaf51694",
+      "bytes": 11298
+    },
+    "cell07_fall_position_distributions_original.png": {
+      "sha256": "1634170029eccdd8266cb9d5be0b183bd41dcc276e1b799f3bc6627e62b9ab6f",
+      "bytes": 92699
+    },
+    "notebook_sources_before_comment_cleanup.json": {
+      "sha256": "011cf23be0d4c49a463aaefa79e06bce005fb709524c3b93745805ac2950bcd2",
+      "bytes": 87071
+    },
+    "cell08_imbalance_overview_original.png": {
+      "sha256": "cfe88deae19136533fdd1c9ef0b70ef1fb1702335b941032338d12d9bbe36ab9",
+      "bytes": 112129
+    },
+    "cell08_fall_timeline_original.png": {
+      "sha256": "bd74ae20062e01c63937d0f852fc5f5e0ab92ce2d00887908f0c35bcaeabe8aa",
+      "bytes": 63330
+    },
+    "cell08_colab_output.txt": {
+      "sha256": "7ce5ea83e33eddd996d1cf8a78f9a1b9d3bb25271e39b3d08282ee3ec4249b99",
+      "bytes": 872
+    },
+    "cell08_analysis.md": {
+      "sha256": "80d75b980ea78de16527ade36482dd1fb3e2029e28e19596c65435c1681cf667",
+      "bytes": 5816
+    }
+  },
+  "notebook_presentation": {
+    "long_analysis": "external file only, removed from notebook at user request",
+    "retained": "user-supplied text and original image outputs",
+    "next_code_cell": null,
+    "latest_capture": "Cell 8 supplied tables and both original PNGs; CSV/settings/ipynb not received"
+  },
+  "additional_captures": {
+    "eda-03-signal-examples": {
+      "capture_kind": "user_provided_colab_capture",
+      "archive_id": "2026-10-21-user-colab-cell03",
+      "recorded_date": "2026-10-21",
+      "timezone": "Asia/Saigon",
+      "execution_time": null,
+      "execution_count_known": false,
+      "capture_complete": false,
+      "figures_received": true,
+      "text_source": "reports/eda/2026-10-21/cell03_colab_output.txt",
+      "text_sha256": "e7dd3b09542a6bf5a3100d10301f32003bcfc111f49028f7f82f249e822a003c",
+      "table_format": "user-pasted tables, normalized tab-separated text, supplied rounding",
+      "source_code_sha256_at_import": "60633071bd91d70e87984e5086e2161b3fca5a438dcbe20f1607f27809a0c462",
+      "figure_count": 5,
+      "images": [
+        {
+          "source_attachment": "codex-clipboard-bdc67414-9e18-4e7b-8b2e-7c65ec44496b.png",
+          "archive_path": "reports/eda/2026-10-21/cell03_01_train_01_0055.png",
+          "sha256": "eaf32b52c9d50d54ab51aa62b46c231411c8944829c5fc771f502ccf3658404b",
+          "bytes": 488495,
+          "width": 1409,
+          "height": 811,
+          "sample_id": "train_01_0055",
+          "provenance": "user-supplied PNG attachment; byte-for-byte copy"
+        },
+        {
+          "source_attachment": "codex-clipboard-7c5279c0-0618-4cf9-9394-733ddbeb1a72.png",
+          "archive_path": "reports/eda/2026-10-21/cell03_02_train_00_0021.png",
+          "sha256": "160886d9801eeae0dd7cf58549d5144a02d7b90cec4ccbb65ccf532ec5b31c73",
+          "bytes": 584856,
+          "width": 1409,
+          "height": 811,
+          "sample_id": "train_00_0021",
+          "provenance": "user-supplied PNG attachment; byte-for-byte copy"
+        },
+        {
+          "source_attachment": "codex-clipboard-23cf64d3-a4eb-4575-a5b4-d97bc4dccd6c.png",
+          "archive_path": "reports/eda/2026-10-21/cell03_03_train_01_0124.png",
+          "sha256": "cfb19b5b951a45a0367d7a95a7cc7593440a5f2376f5a2c0c3fe3f1f667aa5bd",
+          "bytes": 397830,
+          "width": 1409,
+          "height": 811,
+          "sample_id": "train_01_0124",
+          "provenance": "user-supplied PNG attachment; byte-for-byte copy"
+        },
+        {
+          "source_attachment": "codex-clipboard-a2ff5e7d-a15d-4981-bcdb-e66bd122790d.png",
+          "archive_path": "reports/eda/2026-10-21/cell03_04_train_05_0105.png",
+          "sha256": "e600853c7fa1a6c9d2b20e84894c0ddd97a89aeb228ee1eaf552aac881cc7ad5",
+          "bytes": 432909,
+          "width": 1409,
+          "height": 811,
+          "sample_id": "train_05_0105",
+          "provenance": "user-supplied PNG attachment; byte-for-byte copy"
+        },
+        {
+          "source_attachment": "codex-clipboard-dd9b1f32-0993-46ff-84e7-31b3dcf233e0.png",
+          "archive_path": "reports/eda/2026-10-21/cell03_05_train_03_0091.png",
+          "sha256": "95ddb84d045cee1b79404883f829023a39c77804187c73ed46a0602616c6cee1",
+          "bytes": 533950,
+          "width": 1409,
+          "height": 811,
+          "sample_id": "train_03_0091",
+          "provenance": "user-supplied PNG attachment; byte-for-byte copy"
+        }
+      ],
+      "trailing_completion_message_received": false,
+      "source_revision_after_capture": {
+        "recorded_date": "2026-10-21",
+        "reason": "User requested removal of code comments and narrative prints; computation unchanged",
+        "current_source_sha256": "4b5bf85de38a843d660b8fb8dcf51c7412ce9c38360f61ef0526dbd89019841d",
+        "recorded_outputs_preserved": true,
+        "original_source_archive": "reports/eda/2026-10-21/notebook_sources_before_comment_cleanup.json"
+      }
+    },
+    "eda-04-stream-integrity": {
+      "capture_kind": "user_provided_colab_capture",
+      "archive_id": "2026-10-21-user-colab-cell04",
+      "recorded_date": "2026-10-21",
+      "timezone": "Asia/Saigon",
+      "execution_time": null,
+      "execution_count_known": false,
+      "capture_complete": true,
+      "raw_csv_settings_received": false,
+      "text_source": "reports/eda/2026-10-21/cell04_colab_output.txt",
+      "text_sha256": "55aa5cec8dc12c6a082702a9d670b695638e211b443922b8d885c16e595b95fc",
+      "original_text_attachment": "C:\\Users\\admin\\.codex\\attachments\\3f6596f6-8445-4f76-b9f7-39471c187cc6\\Pasted text.txt",
+      "table_format": "Original user-pasted text attachment; displayed rounding",
+      "image_source": "reports/eda/2026-10-21/cell04_plot_original.png",
+      "image_sha256": "525639ead0d330ff9addbad16c0bd36bcb4d28d863f0188043ec096c15853968",
+      "original_image_attachment": "codex-clipboard-27fc531f-e06b-49e6-adac-e7b2d73d32ec.png",
+      "image_pixels": {
+        "width": 1611,
+        "height": 511
+      },
+      "reported_colab_save_path": "/content/drive/MyDrive/ABC2027/eda_reports/cell04_20261021_140005_132726",
+      "source_code_sha256_at_import": "a072533acbce6636b51fce4d7223592a5237317c2653c3b8edd08772732ec614",
+      "output_reconstruction": "Pasted tables retained as text; original PNG inserted before final status block; not original notebook HTML.",
+      "source_revision_after_capture": {
+        "recorded_date": "2026-10-21",
+        "reason": "User requested removal of code comments and narrative prints; computation unchanged",
+        "current_source_sha256": "b611cfef7e0a9cc6de2c3d70d1451437ff6b6fa2c0d723f90017faf6abd7888b",
+        "recorded_outputs_preserved": true,
+        "original_source_archive": "reports/eda/2026-10-21/notebook_sources_before_comment_cleanup.json"
+      }
+    },
+    "eda-05-repeats-and-junctions": {
+      "capture_kind": "user_provided_colab_capture",
+      "archive_id": "2026-10-21-user-colab-cell05",
+      "recorded_date": "2026-10-21",
+      "timezone": "Asia/Saigon",
+      "execution_time": null,
+      "execution_count_known": false,
+      "capture_complete": true,
+      "raw_csv_settings_received": false,
+      "text_source": "reports/eda/2026-10-21/cell05_colab_output.txt",
+      "text_sha256": "0c976ab31a12ff2b533ff9466b4cb968804a4de074c3223dc080d5446236ad4e",
+      "original_text_attachment": "C:\\Users\\admin\\.codex\\attachments\\fc8e965c-c99b-4d61-9ab0-9ed58771b45e\\Pasted text.txt",
+      "table_format": "Original pasted text attachment; displayed rounding; no original HTML",
+      "image_source": "reports/eda/2026-10-21/cell05_plot_original.png",
+      "image_sha256": "39f6fd767e4bbe58c7200594017b6e181be985fee3c331a4d5e7b912fa4d8e6a",
+      "original_image_attachment": "codex-clipboard-72bb9d24-7bdc-4022-87f3-c6197bcc8285.png",
+      "image_pixels": {
+        "width": 1611,
+        "height": 511
+      },
+      "reported_colab_save_path": "/content/drive/MyDrive/ABC2027/eda_reports/cell05_20261021_141952_689158",
+      "source_code_sha256_at_import": "66ad38b2f0744bd4094e272aab1024b4bbdb1ee2aaafdb21c442b69d188104a0",
+      "output_reconstruction": "Original pasted text split before final status; PNG embedded there; not agent-run Colab.",
+      "source_revision_after_capture": {
+        "recorded_date": "2026-10-21",
+        "reason": "User requested removal of code comments and narrative prints; computation unchanged",
+        "current_source_sha256": "523ad5391393e4d144dac8fec00301d2153a9bc93460c4ee2f6f588b4400026d",
+        "recorded_outputs_preserved": true,
+        "original_source_archive": "reports/eda/2026-10-21/notebook_sources_before_comment_cleanup.json"
+      }
+    },
+    "eda-06-inspect-artifacts": {
+      "capture_kind": "user_provided_colab_capture",
+      "archive_id": "2026-10-21-user-colab-cell06",
+      "recorded_date": "2026-10-21",
+      "timezone": "Asia/Saigon",
+      "execution_time": null,
+      "execution_count_known": false,
+      "capture_complete": true,
+      "raw_csv_settings_received": false,
+      "text_source": "reports/eda/2026-10-21/cell06_colab_output.txt",
+      "text_sha256": "9bf5452782ba0bac047d722b3b0eb6e74b6f6cecdc55c992eb0b9af0a396d2e8",
+      "text_origin": "inline user message; no text attachment",
+      "table_format": "Normalized whitespace/tab-separated tables; supplied rounding/truncated selection strings preserved; no HTML",
+      "figure_count": 3,
+      "images": [
+        {
+          "source_attachment": "codex-clipboard-76f6fca3-f55a-4f6b-9974-076ed405dcd8.png",
+          "case_id": "01_long_repeat",
+          "archive_path": "reports/eda/2026-10-21/cell06_01_long_repeat.png",
+          "sha256": "45e8922cd412f7ec741752357d5c98121daab7e37995b1a641e05ca4996ddc5f",
+          "bytes": 465057,
+          "width": 1609,
+          "height": 1211,
+          "provenance": "user-supplied PNG attachment; byte-for-byte copy"
+        },
+        {
+          "source_attachment": "codex-clipboard-59982fb1-a26a-4763-885f-b869b9889c98.png",
+          "case_id": "02_junction_29171",
+          "archive_path": "reports/eda/2026-10-21/cell06_02_junction_29171.png",
+          "sha256": "2a33e3e500ed15708919f8cb045489732662f000df9ef32dd791f2a95f3f9236",
+          "bytes": 622608,
+          "width": 1609,
+          "height": 1211,
+          "provenance": "user-supplied PNG attachment; byte-for-byte copy"
+        },
+        {
+          "source_attachment": "codex-clipboard-916faa5d-283b-4d15-9656-4eff5b1be7f6.png",
+          "case_id": "03_junction_30722",
+          "archive_path": "reports/eda/2026-10-21/cell06_03_junction_30722.png",
+          "sha256": "fe4494b4645a484775cd4f43d9d45200e6e134b96d1b30c481d82581175d9935",
+          "bytes": 733181,
+          "width": 1609,
+          "height": 1211,
+          "provenance": "user-supplied PNG attachment; byte-for-byte copy"
+        }
+      ],
+      "attachment_received_case_order": [
+        "03",
+        "01",
+        "02"
+      ],
+      "reported_colab_save_path": "/content/drive/MyDrive/ABC2027/eda_reports/cell06_20261021_144445_442560",
+      "source_code_sha256_at_import": "0961c44599c44c247821dc635874fe0aa159a585156dc752629be8b0759cd9e4",
+      "output_reconstruction": "Pasted tables as text, original PNGs in case order, then supplied final status; not agent-run Colab.",
+      "source_revision_after_capture": {
+        "recorded_date": "2026-10-21",
+        "reason": "User requested removal of code comments and narrative prints; computation unchanged",
+        "current_source_sha256": "1c692f2cdb5aced8a158470ca8b063cadd6cbbfd9bb5f6216095667901124a07",
+        "recorded_outputs_preserved": true,
+        "original_source_archive": "reports/eda/2026-10-21/notebook_sources_before_comment_cleanup.json"
+      }
+    },
+    "eda-07-fall-adl-distributions": {
+      "capture_kind": "user_provided_colab_capture",
+      "archive_id": "2026-10-21-user-colab-cell07",
+      "recorded_date": "2026-10-21",
+      "timezone": "Asia/Saigon",
+      "execution_time": null,
+      "execution_count_known": false,
+      "capture_complete": true,
+      "text_tables_received": true,
+      "expected_figure_count": 2,
+      "received_figure_count": 2,
+      "initially_received_figure_count": 1,
+      "second_figure_received_in_followup": true,
+      "missing_capture": "Original CSV/settings/ipynb not received; supplied text and both figures captured.",
+      "raw_csv_settings_received": false,
+      "text_source": "reports/eda/2026-10-21/cell07_colab_output.txt",
+      "text_sha256": "0413d94ba51e2783fa315b98b2bfe860d73a406ce86bdaaf82668e6b7b605cb9",
+      "original_text_attachment": "C:\\Users\\admin\\.codex\\attachments\\a5f3f34a-af5d-4dfc-8722-c1b593fc1233\\Pasted text.txt",
+      "table_format": "Original pasted text attachment; supplied rounding; no HTML",
+      "image_source": "reports/eda/2026-10-21/cell07_window_distributions_original.png",
+      "image_sha256": "28d09287e51c5abe56ddd7ee0c450229d8eff706c40a7e2ea683c00bcd78c6d7",
+      "original_image_attachment": "codex-clipboard-76cbbbc2-6787-4d51-9bb2-9211192898cd.png",
+      "image_pixels": {
+        "width": 1611,
+        "height": 811
+      },
+      "supplementary_image": {
+        "source_attachment": "codex-clipboard-fd30f429-0bde-4d18-8e1c-57e5e1e83512.png",
+        "archive_path": "reports/eda/2026-10-21/cell07_fall_position_distributions_original.png",
+        "sha256": "1634170029eccdd8266cb9d5be0b183bd41dcc276e1b799f3bc6627e62b9ab6f",
+        "bytes": 92699,
+        "width": 1611,
+        "height": 461,
+        "provenance": "Original user-supplied PNG; byte-for-byte copy; follow-up attachment"
+      },
+      "reported_colab_save_path": null,
+      "source_code_sha256_at_import": "5c0ad77466f22034af7bc621a058b3f1e5128e352252e7b9f87d1a62aabaa455",
+      "output_reconstruction": "Supplied text and both original PNGs, received in two turns; no local test output substituted.",
+      "source_revision_after_capture": {
+        "recorded_date": "2026-10-21",
+        "reason": "User requested removal of code comments and narrative prints; computation unchanged",
+        "current_source_sha256": "2c5b46f076a4e159ecec871b899e401114235524f694befb674d025ff615c32b",
+        "recorded_outputs_preserved": true,
+        "original_source_archive": "reports/eda/2026-10-21/notebook_sources_before_comment_cleanup.json"
+      }
+    },
+    "eda-08-class-imbalance": {
+      "capture_kind": "user_provided_colab_capture",
+      "archive_id": "2026-10-21-user-colab-cell08",
+      "recorded_date": "2026-10-21",
+      "timezone": "Asia/Saigon",
+      "execution_time": null,
+      "execution_count_known": false,
+      "capture_complete": true,
+      "text_origin": "Inline user message; no text attachment; normalized tabs and repeated split indices",
+      "text_source": "reports/eda/2026-10-21/cell08_colab_output.txt",
+      "text_sha256": "7ce5ea83e33eddd996d1cf8a78f9a1b9d3bb25271e39b3d08282ee3ec4249b99",
+      "table_format": "Pasted displayed values, supplied rounding, no original HTML",
+      "raw_csv_settings_received": false,
+      "received_figure_count": 2,
+      "images": [
+        {
+          "source_attachment": "codex-clipboard-70d4bd46-901e-4838-878e-f7689b85ff06.png",
+          "archive_path": "reports/eda/2026-10-21/cell08_imbalance_overview_original.png",
+          "sha256": "cfe88deae19136533fdd1c9ef0b70ef1fb1702335b941032338d12d9bbe36ab9",
+          "bytes": 112129,
+          "width": 1511,
+          "height": 1011,
+          "provenance": "Original user-supplied PNG attachment; byte-for-byte copy, not local preview"
+        },
+        {
+          "source_attachment": "codex-clipboard-528c17c1-9076-4b53-8095-300856140154.png",
+          "archive_path": "reports/eda/2026-10-21/cell08_fall_timeline_original.png",
+          "sha256": "bd74ae20062e01c63937d0f852fc5f5e0ab92ce2d00887908f0c35bcaeabe8aa",
+          "bytes": 63330,
+          "width": 1511,
+          "height": 731,
+          "provenance": "Original user-supplied PNG attachment; byte-for-byte copy, not local preview"
+        }
+      ],
+      "reported_colab_save_path": null,
+      "source_code_sha256_at_import": "05543653f0330cb8387db6e0b93326eb074b06df798ac2f3c48483167d7e9678",
+      "output_reconstruction": "Three supplied tables as text, followed by both original PNGs; no local preview substituted."
+    }
+  },
+  "source_cleanup": {
+    "recorded_date": "2026-10-21",
+    "cells": 7,
+    "comments_removed": true,
+    "narrative_prints_removed": true,
+    "recorded_outputs_preserved": true,
+    "original_source_archive": "reports/eda/2026-10-21/notebook_sources_before_comment_cleanup.json",
+    "verification": "All computation AST nodes preserved except removed narrative print statements and their empty guards"
+  }
+}

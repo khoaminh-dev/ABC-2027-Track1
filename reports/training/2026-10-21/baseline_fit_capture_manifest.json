@@ -1,0 +1,21 @@
+{
+  "source": "user_colab_text_attachment_and_original_png",
+  "recorded_date": "2026-10-21",
+  "timezone": "Asia/Saigon",
+  "execution_count": "not_provided",
+  "execution_time": null,
+  "text_source_attachment": "C:\\Users\\admin\\.codex\\attachments\\0f36553a-0ec8-427f-94a4-b358c65a6a63\\Pasted text.txt",
+  "text_path": "reports/training/2026-10-21/baseline_fit_colab_output.txt",
+  "text_sha256": "a5a9f442a7d7cd20a0a108af3a5a9afef52b388f5ff60e7425781932195fe3e8",
+  "image_source_attachment": "C:\\Users\\admin\\AppData\\Local\\Temp\\codex-clipboard-28a15d13-c8f0-4d2e-a2d7-48923a8d296c.png",
+  "image_path": "reports/training/2026-10-21/baseline_fit_training_curves_original.png",
+  "image_sha256": "bb5f5af4dc37609cf9e008db70d2317476730ca49fa5bb2ef7d95593f807a3a4",
+  "image_dimensions": [
+    1611,
+    411
+  ],
+  "source_code_sha256": "2f2c41b6f5969f6a9f0a37abc084ef3bff6765d1e39c272aa46b0a854bf0f173",
+  "reported_run_directory": "/content/drive/MyDrive/ABC2027/training_reports/20261021T102934_656346Z/baseline_20261021T121809_411669Z",
+  "original_checkpoint_npz_prediction_csv_received": false,
+  "derived_csv_precision": "displayed rounded values; not the original history.csv"
+}

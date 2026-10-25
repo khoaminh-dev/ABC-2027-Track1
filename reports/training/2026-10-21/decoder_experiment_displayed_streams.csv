@@ -1,0 +1,6 @@
+row_index,stream_id,mean_event_f1_baseline,tp_baseline,fp_baseline,fn_baseline,mean_event_f1_candidate,tp_candidate,fp_candidate,fn_candidate,delta_f1_pp
+0,val_00,0.6241,15,11,6,0.6822,15,7,6,5.8057
+1,val_01,0.8376,17,4,1,0.8376,17,4,1,0.0000
+2,val_02,0.7287,16,8,3,0.7460,16,7,3,1.7350
+3,val_03,0.6667,4,4,1,0.7273,4,2,1,6.0606
+4,val_04,0.7500,3,1,1,0.7500,3,1,1,0.0000

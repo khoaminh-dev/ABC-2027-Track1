@@ -1,0 +1,7 @@
+case_id,gt_id,segment_id,gt_onset_minus_source_segment_start_s,gt_duration_s
+01,gt_0387,val_00_0124,1.72,2.0
+02,gt_0378,val_00_0072,4.66,2.26
+03,gt_0444,val_02_0106,1.36,2.0
+04,gt_0454,val_02_0143,2.8,1.1
+05,gt_0042,train_01_0067,2.08,2.0
+06,gt_0015,train_00_0078,2.04,2.0

@@ -1,0 +1,52 @@
+{
+  "stream_id": "val_02",
+  "event_id": "val_02_0106",
+  "audit_gt_id": "gt_0444",
+  "fall_type": "Chute04",
+  "source_hdf5": "C:\\workspace\\project\\ABC2027\\data\\streams\\val\\stream_02.h5",
+  "hdf5_shape": [
+    3,
+    88084,
+    368
+  ],
+  "source_size_bytes": 398155364,
+  "window_seconds": [
+    1299.84,
+    1307.84
+  ],
+  "frame_interval_half_open": [
+    64992,
+    65392
+  ],
+  "rate_hz": 50,
+  "ground_truth_seconds": [
+    1302.84,
+    1304.84
+  ],
+  "radar_serials": [
+    29171,
+    29444,
+    30722
+  ],
+  "raw_crop_sha256": "8ca2bb3b8d5871c1ed9cf6bbbfceb6be852dd7a242dc0cbc2216e82eb3370c9f",
+  "events_csv_sha256": "d1d336d81ae16d093eb80edf4b74307b839d1bf57eb7674cda42632cd2f298d5",
+  "feature_definition": "EMA residual tau3s and first difference; state carried from frame0, not window0",
+  "feature_check": "array-exact match to existing feature_chunk with different chunk size3071",
+  "notebook_feature_function_check": "AST identical to current main.ipynb feature_chunk",
+  "normalization": "Displayed fields are native CIR/feature units, NOT normalized model input and NOT SNR",
+  "audit_image": "C:\\workspace\\project\\ABC2027\\reports\\training\\2026-10-21\\error_audit_case04_original.png",
+  "audit_image_sha256": "a9388b1981589727e7d54c2175f1c6bf741663dd9fe7efe212055d7cea6b260b",
+  "audit_origin": "Original user-supplied archived Colab output; no plot digitization or new inference",
+  "checkpoint_epoch": 12,
+  "audit_decoder": {
+    "high": 0.35,
+    "low": 0.2,
+    "merge_gap_s": 0.2,
+    "min_duration_s": 0.2
+  },
+  "audit_mean_event_f1": 0.72,
+  "audit_case_status": "FN at tIoU0.3; prediction overlaps GT with insufficient IoU",
+  "not_claimed": "Not the current sweep winner; not D08; not independently re-inferred locally",
+  "selection": "Same archived error-audit example deliberately chosen for traceability; not representative performance",
+  "probability_arrays_available": false
+}

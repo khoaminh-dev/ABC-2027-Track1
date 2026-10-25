@@ -1,0 +1,53 @@
+Nguồn: output Colab người dùng gửi, ghi nhận ngày 2026-10-21 (Asia/Saigon). Bảng được chép sang văn bản; không phải kết quả chạy local. Không có execution count hoặc thời điểm chạy chính xác. Tin nhắn có chữ svg nhưng không có ảnh/file SVG thực tế.
+
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)
+  return Variable._execution_engine.run_backward(
+
+=== DATALOADER ===
+split | windows | batches | sampling
+train | 1024 | 128 | 50% event + 50% uniform
+val | 1846 | 231 | grid; toàn bộ stream
+
+=== BATCH TRAIN: CHỈ 4 GIÂY TRUNG TÂM TÍNH LOSS ===
+event_windows | uniform_windows | negative_frames | positive_frames | masked_frames | positive_pct_of_valid
+4 | 4 | 1290 | 310 | 0 | 19.375
+
+=== FORWARD / BACKWARD ===
+{
+  "device": "cuda",
+  "x_shape": [
+    8,
+    3,
+    2,
+    400,
+    368
+  ],
+  "y_shape": [
+    8,
+    200
+  ],
+  "logits_shape": [
+    8,
+    400
+  ],
+  "parameters": 327213,
+  "initial_loss": 0.5701709985733032,
+  "gradient_norm": 3.2967842503736855,
+  "forward_backward_s": 4.77988973499987,
+  "cuda_peak_allocated_mib": 233.7744140625,
+  "train_windows_per_epoch": 1024,
+  "train_batches_per_epoch": 128,
+  "val_windows": 1846,
+  "val_batches": 231,
+  "optimizer_steps": 0,
+  "batch": {
+    "event_windows": 4,
+    "uniform_windows": 4,
+    "negative_frames": 1290,
+    "positive_frames": 310,
+    "masked_frames": 0,
+    "positive_pct_of_valid": 19.375
+  }
+}
+Chưa cập nhật trọng số. Batch loss này không phải điểm validation.
+

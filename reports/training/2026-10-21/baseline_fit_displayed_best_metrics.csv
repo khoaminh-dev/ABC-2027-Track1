@@ -1,0 +1,2 @@
+best_epoch,source,mean_event_f1,f1@0.1,f1@0.3,f1@0.5,f1@0.7,tp@0.3,fp@0.3,fn@0.3,fa_per_hour@0.3,start_mae_s@0.3,start_median_abs_s@0.3,end_mae_s@0.3,ignored_predictions@0.3
+12,trained_baseline,0.72,0.78667,0.73333,0.64,0.42667,55,28,12,13.66631,0.43491,0.18,0.376,15

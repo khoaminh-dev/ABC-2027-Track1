@@ -1,0 +1,141 @@
+=== THÍ NGHIỆM NGỮ CẢNH THỜI GIAN ===
+model	dilations	conv_rf_s	input_s	context_each_side_s	core_s	parameters
+0	baseline	[1, 2, 4, 8, 16]	2.58	8.0	2.0	4.0	327213
+1	dilation_x2	[2, 4, 8, 16, 32]	5.06	10.0	3.0	4.0	327213
+
+Training run: /content/drive/MyDrive/ABC2027/training_reports/20261021T102934_656346Z/context10_20261021T145553_750465Z
+Train: 2,048 windows / 256 batches mỗi epoch | val: 231 batches | tối đa 30 epochs
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+Epoch 01/30 | train 128/256 | loss=0.3994
+Epoch 01/30 | train 256/256 | loss=0.3301
+Epoch 01 | validation toàn bộ stream...
+Epoch 01 | mean F1=0.4893 | F1@0.5=0.4206 | FA/h=51.74 | best=0.4893 (epoch 1) | 83.3 s *
+Epoch 02/30 | train 128/256 | loss=0.2238
+Epoch 02/30 | train 256/256 | loss=0.2116
+Epoch 02 | validation toàn bộ stream...
+Epoch 02 | mean F1=0.5353 | F1@0.5=0.4231 | FA/h=40.51 | best=0.5353 (epoch 2) | 76.6 s *
+Epoch 03/30 | train 128/256 | loss=0.1755
+Epoch 03/30 | train 256/256 | loss=0.1604
+Epoch 03 | validation toàn bộ stream...
+Epoch 03 | mean F1=0.5974 | F1@0.5=0.5149 | FA/h=35.63 | best=0.5974 (epoch 3) | 74.8 s *
+Epoch 04/30 | train 128/256 | loss=0.1343
+Epoch 04/30 | train 256/256 | loss=0.1318
+Epoch 04 | validation toàn bộ stream...
+Epoch 04 | mean F1=0.6510 | F1@0.5=0.5882 | FA/h=23.92 | best=0.6510 (epoch 4) | 74.7 s *
+Epoch 05/30 | train 128/256 | loss=0.1110
+Epoch 05/30 | train 256/256 | loss=0.0943
+Epoch 05 | validation toàn bộ stream...
+Epoch 05 | mean F1=0.6667 | F1@0.5=0.5625 | FA/h=18.55 | best=0.6667 (epoch 5) | 75.6 s *
+Epoch 06/30 | train 128/256 | loss=0.0739
+Epoch 06/30 | train 256/256 | loss=0.0700
+Epoch 06 | validation toàn bộ stream...
+Epoch 06 | mean F1=0.6706 | F1@0.5=0.5680 | FA/h=21.48 | best=0.6706 (epoch 6) | 73.3 s *
+Epoch 07/30 | train 128/256 | loss=0.0578
+Epoch 07/30 | train 256/256 | loss=0.0539
+Epoch 07 | validation toàn bộ stream...
+Epoch 07 | mean F1=0.6792 | F1@0.5=0.5786 | FA/h=18.06 | best=0.6792 (epoch 7) | 73.4 s *
+Epoch 08/30 | train 128/256 | loss=0.0484
+Epoch 08/30 | train 256/256 | loss=0.0441
+Epoch 08 | validation toàn bộ stream...
+Epoch 08 | mean F1=0.6452 | F1@0.5=0.4903 | FA/h=17.57 | best=0.6792 (epoch 7) | 72.7 s
+Epoch 09/30 | train 128/256 | loss=0.0364
+Epoch 09/30 | train 256/256 | loss=0.0366
+Epoch 09 | validation toàn bộ stream...
+Epoch 09 | mean F1=0.6954 | F1@0.5=0.6043 | FA/h=11.23 | best=0.6954 (epoch 9) | 73.6 s *
+Epoch 10/30 | train 128/256 | loss=0.0386
+Epoch 10/30 | train 256/256 | loss=0.0351
+Epoch 10 | validation toàn bộ stream...
+Epoch 10 | mean F1=0.7039 | F1@0.5=0.6335 | FA/h=18.06 | best=0.7039 (epoch 10) | 73.9 s *
+Epoch 11/30 | train 128/256 | loss=0.0258
+Epoch 11/30 | train 256/256 | loss=0.0258
+Epoch 11 | validation toàn bộ stream...
+Epoch 11 | mean F1=0.6972 | F1@0.5=0.5882 | FA/h=15.13 | best=0.7039 (epoch 10) | 74.6 s
+Epoch 12/30 | train 128/256 | loss=0.0198
+Epoch 12/30 | train 256/256 | loss=0.0211
+Epoch 12 | validation toàn bộ stream...
+Epoch 12 | mean F1=0.6710 | F1@0.5=0.5621 | FA/h=16.59 | best=0.7039 (epoch 10) | 74.8 s
+Epoch 13/30 | train 128/256 | loss=0.0134
+Epoch 13/30 | train 256/256 | loss=0.0152
+Epoch 13 | validation toàn bộ stream...
+Epoch 13 | mean F1=0.6528 | F1@0.5=0.5000 | FA/h=13.67 | best=0.7039 (epoch 10) | 74.0 s
+Epoch 14/30 | train 128/256 | loss=0.0123
+Epoch 14/30 | train 256/256 | loss=0.0132
+Epoch 14 | validation toàn bộ stream...
+Epoch 14 | mean F1=0.7037 | F1@0.5=0.6250 | FA/h=13.18 | best=0.7039 (epoch 10) | 76.2 s
+Epoch 15/30 | train 128/256 | loss=0.0120
+Epoch 15/30 | train 256/256 | loss=0.0113
+Epoch 15 | validation toàn bộ stream...
+Epoch 15 | mean F1=0.7386 | F1@0.5=0.6331 | FA/h=9.76 | best=0.7386 (epoch 15) | 73.2 s *
+Epoch 16/30 | train 128/256 | loss=0.0116
+Epoch 16/30 | train 256/256 | loss=0.0122
+Epoch 16 | validation toàn bộ stream...
+Epoch 16 | mean F1=0.6709 | F1@0.5=0.5478 | FA/h=17.57 | best=0.7386 (epoch 15) | 74.8 s
+Epoch 17/30 | train 128/256 | loss=0.0092
+Epoch 17/30 | train 256/256 | loss=0.0091
+Epoch 17 | validation toàn bộ stream...
+Epoch 17 | mean F1=0.6948 | F1@0.5=0.6197 | FA/h=12.69 | best=0.7386 (epoch 15) | 73.8 s
+Epoch 18/30 | train 128/256 | loss=0.0072
+Epoch 18/30 | train 256/256 | loss=0.0080
+Epoch 18 | validation toàn bộ stream...
+Epoch 18 | mean F1=0.6991 | F1@0.5=0.6111 | FA/h=13.18 | best=0.7386 (epoch 15) | 75.7 s
+Epoch 19/30 | train 128/256 | loss=0.0065
+Epoch 19/30 | train 256/256 | loss=0.0060
+Epoch 19 | validation toàn bộ stream...
+Epoch 19 | mean F1=0.6713 | F1@0.5=0.5417 | FA/h=13.67 | best=0.7386 (epoch 15) | 76.5 s
+Epoch 20/30 | train 128/256 | loss=0.0052
+Epoch 20/30 | train 256/256 | loss=0.0050
+Epoch 20 | validation toàn bộ stream...
+Epoch 20 | mean F1=0.7198 | F1@0.5=0.5942 | FA/h=9.76 | best=0.7386 (epoch 15) | 76.4 s
+Epoch 21/30 | train 128/256 | loss=0.0040
+Epoch 21/30 | train 256/256 | loss=0.0042
+Epoch 21 | validation toàn bộ stream...
+Epoch 21 | mean F1=0.7299 | F1@0.5=0.6277 | FA/h=9.27 | best=0.7386 (epoch 15) | 76.8 s
+Epoch 22/30 | train 128/256 | loss=0.0039
+Epoch 22/30 | train 256/256 | loss=0.0042
+Epoch 22 | validation toàn bộ stream...
+Epoch 22 | mean F1=0.7000 | F1@0.5=0.6000 | FA/h=11.23 | best=0.7386 (epoch 15) | 77.3 s
+Epoch 23/30 | train 128/256 | loss=0.0038
+Epoch 23/30 | train 256/256 | loss=0.0037
+Epoch 23 | validation toàn bộ stream...
+Epoch 23 | mean F1=0.6854 | F1@0.5=0.5915 | FA/h=12.69 | best=0.7386 (epoch 15) | 75.0 s
+
+=== CÙNG DECODER — CHECKPOINT TỐT NHẤT CỦA MỖI MÔ HÌNH ===
+Baseline epoch 12 | dilation x2 epoch 15 | completed 23 | early_stopping
+model	candidate	mean_event_f1	f1@0.1	f1@0.3	f1@0.5	f1@0.7	tp	fp	fn	precision	recall	false_alarms_per_hour	start_error_median_abs	end_error_mean_abs	n_ignored_predictions	delta_vs_baseline_same_decoder_pp
+0	baseline	D00	0.72000	0.78667	0.73333	0.64000	0.42667	55	28	12	0.66265	0.82090	13.66631	0.18	0.37600	15	0.00000
+1	baseline	D08	0.75058	0.81119	0.76923	0.67133	0.44755	55	21	12	0.72368	0.82090	10.24974	0.18	0.37600	13	0.00000
+2	dilation_x2	D00	0.70345	0.81379	0.70345	0.59310	0.40000	51	27	16	0.65385	0.76119	13.17823	0.32	0.35451	17	-1.65517
+3	dilation_x2	D08	0.74510	0.85294	0.75000	0.63235	0.42647	51	18	16	0.73913	0.76119	8.78549	0.32	0.35451	14	-0.54847
+
+=== RECALL THEO LOẠI TÉ — tIoU 0.3 ===
+model	candidate	fall_type	evaluable	tp	fn	recall_at_0_3
+0	baseline	D00	Chute01	14	11	3	0.7857
+1	baseline	D00	Chute02	19	19	0	1.0000
+2	baseline	D00	Chute03	20	19	1	0.9500
+3	baseline	D00	Chute04	14	6	8	0.4286
+4	baseline	D08	Chute01	14	11	3	0.7857
+5	baseline	D08	Chute02	19	19	0	1.0000
+6	baseline	D08	Chute03	20	19	1	0.9500
+7	baseline	D08	Chute04	14	6	8	0.4286
+8	dilation_x2	D00	Chute01	14	8	6	0.5714
+9	dilation_x2	D00	Chute02	19	19	0	1.0000
+10	dilation_x2	D00	Chute03	20	19	1	0.9500
+11	dilation_x2	D00	Chute04	14	5	9	0.3571
+12	dilation_x2	D08	Chute01	14	8	6	0.5714
+13	dilation_x2	D08	Chute02	19	19	0	1.0000
+14	dilation_x2	D08	Chute03	20	19	1	0.9500
+15	dilation_x2	D08	Chute04	14	5	9	0.3571
+
+=== THEO STREAM — DECODER D08 CỐ ĐỊNH ===
+model	stream_id	mean_event_f1	tp	fp	fn	false_alarms_per_hour
+5	baseline	val_00	0.6822	15	7	6	14.2875
+6	baseline	val_01	0.8376	17	4	1	8.1429
+7	baseline	val_02	0.7460	16	7	3	14.3045
+8	baseline	val_03	0.7273	4	2	1	4.0666
+9	baseline	val_04	0.7500	3	1	1	11.5607
+15	dilation_x2	val_00	0.6491	12	5	9	10.2054
+16	dilation_x2	val_01	0.8829	17	2	1	4.0714
+17	dilation_x2	val_02	0.7667	15	6	4	12.2610
+18	dilation_x2	val_03	0.6154	4	4	1	8.1332
+19	dilation_x2	val_04	0.6667	3	1	1	11.5607

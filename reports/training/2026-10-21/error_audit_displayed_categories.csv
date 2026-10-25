@@ -1,0 +1,5 @@
+row_index,status,reason,count
+0,FN,Có prediction nhưng tIoU thấp,6
+1,FN,Không có prediction chồng GT,6
+2,FP,Chồng GT nhưng tIoU thấp,9
+3,FP,Không chồng nhãn evaluable,19

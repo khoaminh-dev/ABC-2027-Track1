@@ -1,0 +1,75 @@
+=== ENSEMBLE 50/50 — D08 CỐ ĐỊNH ===
+Checkpoint epochs: {'baseline': 12, 'dilation_x2': 15} | đối chiếu artifacts: PASS
+row_index	candidate	mean_event_f1	f1@0.1	f1@0.3	f1@0.5	f1@0.7	tp	fp	fn	precision	recall	false_alarms_per_hour	start_error_median_abs	end_error_mean_abs	n_ignored_predictions	delta_vs_baseline_pp
+0	baseline	0.75058	0.81119	0.76923	0.67133	0.44755	55	21	12	0.72368	0.82090	10.24974	0.18	0.37600	13	0.00000
+1	dilation_x2	0.74510	0.85294	0.75000	0.63235	0.42647	51	18	16	0.73913	0.76119	8.78549	0.32	0.35451	14	-0.54847
+2	ensemble_50_50	0.75524	0.83916	0.76923	0.65734	0.36364	55	21	12	0.72368	0.82090	10.24974	0.20	0.42255	14	0.46620
+
+=== CÁC GT HAI MÔ HÌNH MATCH ĐƯỢC — KHÔNG PHẢI ĐIỂM ENSEMBLE ===
+group	0.3	0.5
+baseline_only	5	8
+both_single_models	50	40
+dilation_x2_only	1	3
+neither_single_model	11	16
+
+=== BASELINE → ENSEMBLE: GIỮ / THÊM / MẤT MATCH ===
+transition	0.3	0.5
+gained_TP	1	2
+kept_TP	54	45
+lost_TP	1	3
+still_FN	11	17
+
+=== RECALL THEO LOẠI TÉ ===
+row_index	candidate	tiou	fall_type	evaluable	tp	fn	recall
+0	baseline	0.3	Chute01	14	11	3	0.7857
+1	baseline	0.3	Chute02	19	19	0	1.0000
+2	baseline	0.3	Chute03	20	19	1	0.9500
+3	baseline	0.3	Chute04	14	6	8	0.4286
+4	baseline	0.5	Chute01	14	9	5	0.6429
+5	baseline	0.5	Chute02	19	17	2	0.8947
+6	baseline	0.5	Chute03	20	17	3	0.8500
+7	baseline	0.5	Chute04	14	5	9	0.3571
+8	dilation_x2	0.3	Chute01	14	8	6	0.5714
+9	dilation_x2	0.3	Chute02	19	19	0	1.0000
+10	dilation_x2	0.3	Chute03	20	19	1	0.9500
+11	dilation_x2	0.3	Chute04	14	5	9	0.3571
+12	dilation_x2	0.5	Chute01	14	7	7	0.5000
+13	dilation_x2	0.5	Chute02	19	18	1	0.9474
+14	dilation_x2	0.5	Chute03	20	14	6	0.7000
+15	dilation_x2	0.5	Chute04	14	4	10	0.2857
+16	ensemble_50_50	0.3	Chute01	14	11	3	0.7857
+17	ensemble_50_50	0.3	Chute02	19	19	0	1.0000
+18	ensemble_50_50	0.3	Chute03	20	20	0	1.0000
+19	ensemble_50_50	0.3	Chute04	14	5	9	0.3571
+20	ensemble_50_50	0.5	Chute01	14	9	5	0.6429
+21	ensemble_50_50	0.5	Chute02	19	18	1	0.9474
+22	ensemble_50_50	0.5	Chute03	20	16	4	0.8000
+23	ensemble_50_50	0.5	Chute04	14	4	10	0.2857
+
+=== THEO STREAM ===
+row_index	candidate	stream_id	mean_event_f1	tp	fp	fn	false_alarms_per_hour
+0	baseline	val_00	0.6822	15	7	6	14.2875
+1	baseline	val_01	0.8376	17	4	1	8.1429
+2	baseline	val_02	0.7460	16	7	3	14.3045
+3	baseline	val_03	0.7273	4	2	1	4.0666
+4	baseline	val_04	0.7500	3	1	1	11.5607
+5	dilation_x2	val_00	0.6491	12	5	9	10.2054
+6	dilation_x2	val_01	0.8829	17	2	1	4.0714
+7	dilation_x2	val_02	0.7667	15	6	4	12.2610
+8	dilation_x2	val_03	0.6154	4	4	1	8.1332
+9	dilation_x2	val_04	0.6667	3	1	1	11.5607
+10	ensemble_50_50	val_00	0.6822	15	7	6	14.2875
+11	ensemble_50_50	val_01	0.8596	17	3	1	6.1071
+12	ensemble_50_50	val_02	0.7805	16	6	3	12.2610
+13	ensemble_50_50	val_03	0.6154	4	4	1	8.1332
+14	ensemble_50_50	val_04	0.7500	3	1	1	11.5607
+
+=== GT ĐỔI TRẠNG THÁI GIỮA BASELINE VÀ ENSEMBLE ===
+row_index	tiou	gt_id	stream_id	fall_type	t_start	t_end	transition	baseline_matched	baseline_matched_tiou	dilation_x2_matched	dilation_x2_matched_tiou	ensemble_50_50_matched	ensemble_50_50_matched_tiou
+54	0.3	gt_0420	val_01	Chute03	1452.92	1455.86	gained_TP	False	NaN	True	0.7075	True	0.6735
+55	0.3	gt_0412	val_01	Chute04	1236.76	1237.98	lost_TP	True	0.8507	False	NaN	False	NaN
+112	0.5	gt_0420	val_01	Chute03	1452.92	1455.86	gained_TP	False	NaN	True	0.7075	True	0.6735
+113	0.5	gt_0439	val_02	Chute02	906.46	910.30	gained_TP	False	NaN	True	0.5104	True	0.5104
+114	0.5	gt_0370	val_00	Chute03	549.26	550.94	lost_TP	True	0.7582	False	NaN	False	NaN
+115	0.5	gt_0412	val_01	Chute04	1236.76	1237.98	lost_TP	True	0.8507	False	NaN	False	NaN
+116	0.5	gt_0423	val_01	Chute03	1750.58	1752.08	lost_TP	True	0.9481	False	NaN	False	NaN

@@ -1,0 +1,36 @@
+Nguồn: output Colab người dùng cung cấp, ghi nhận ngày 2026-10-21 (Asia/Saigon). Bảng chép sang văn bản, giữ độ chính xác hiển thị. Không có execution count hoặc thời điểm chạy chính xác; các token svg không phải ảnh đính kèm. Không xác minh trực tiếp file trên Drive.
+
+=== KIỂM TRA DECODER VÀ EVALUATOR BẰNG DỮ LIỆU TỔNG HỢP ===
+test | status
+frame-to-time; stream edges; event across core... | PASS
+empty CSV and one-to-one matching | PASS
+evaluable first; ignore ±2 s; false alarm outside | PASS
+hysteresis; merge; minimum duration; score | PASS
+invalid probabilities rejected | PASS
+
+=== SAMPLE SUBMISSION CHÍNH THỨC — VALIDATION ===
+source | mean_event_f1 | f1@0.1 | f1@0.3 | f1@0.5 | f1@0.7 | tp@0.3 | fp@0.3 | fn@0.3 | fa_per_hour@0.3 | start_mae_s@0.3 | start_median_abs_s@0.3 | end_mae_s@0.3 | ignored_predictions@0.3
+official_energy_sample | 0.31509 | 0.35821 | 0.33831 | 0.24876 | 0.0597 | 34 | 100 | 33 | 48.80826 | 0.51647 | 0.32 | 0.39765 | 6
+
+Inference val: 1/231 batches
+Inference val: 40/231 batches
+Inference val: 80/231 batches
+Inference val: 120/231 batches
+Inference val: 160/231 batches
+Inference val: 200/231 batches
+Inference val: 231/231 batches
+
+=== XÁC SUẤT TOÀN BỘ VALIDATION — MÔ HÌNH HIỆN TẠI ===
+stream_id | frames | p_min | p50 | p95 | p_max | frames_ge_high | events
+val_00 | 88189 | 0.03175 | 0.07331 | 0.09603 | 0.16641 | 0 | 0
+val_01 | 88421 | 0.03496 | 0.07329 | 0.09604 | 0.20569 | 0 | 0
+val_02 | 88084 | 0.03091 | 0.07339 | 0.09359 | 0.17830 | 0 | 0
+val_03 | 88526 | 0.03200 | 0.07329 | 0.09343 | 0.15419 | 0 | 0
+val_04 | 15570 | 0.03390 | 0.07349 | 0.09185 | 0.16015 | 0 | 0
+
+=== ĐIỂM KIỂM TRA PIPELINE — DECODER CỐ ĐỊNH, CHƯA TUNING ===
+source | mean_event_f1 | f1@0.1 | f1@0.3 | f1@0.5 | f1@0.7 | tp@0.3 | fp@0.3 | fn@0.3 | fa_per_hour@0.3 | start_mae_s@0.3 | start_median_abs_s@0.3 | end_mae_s@0.3 | ignored_predictions@0.3
+current_model_pipeline_check | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0 | 67 | 0.0 | None | None | None | 0
+
+Inference: 26.8 s | 368,790 frames | optimizer steps trong cell: 0
+

@@ -1,0 +1,23 @@
+[0] /content/drive/MyDrive/ABC2027/abc2027_uwb_train_v1.zip
+
+ZIP: /content/drive/MyDrive/ABC2027/abc2027_uwb_train_v1.zip
+Giải nén vào: /content/drive/MyDrive/ABC2027
+Sẽ giải nén 662 mục; bỏ qua 0 file có sẵn.
+  100/662
+  200/662
+  300/662
+  400/662
+  500/662
+  600/662
+  662/662
+
+=== NỘI DUNG THƯ MỤC CHỨA ZIP ===
+[DIR]  abc2027_uwb_train_v1
+[FILE] abc2027_uwb_train_v1.zip
+
+Data root có metadata: /content/drive/MyDrive/ABC2027/abc2027_uwb_train_v1
+  train: 13 HDF5 files
+  val: 5 HDF5 files
+  test: 0 HDF5 files
+
+Hoàn tất. File có sẵn được giữ nguyên, chưa xác minh nội dung.

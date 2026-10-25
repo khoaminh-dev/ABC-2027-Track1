@@ -1,0 +1,67 @@
+[01/06] val_00 | gt_0387 | FN | timestamp/cache/nhãn: PASS
+[02/06] val_00 | gt_0378 | FN | timestamp/cache/nhãn: PASS
+[03/06] val_02 | gt_0444 | FN | timestamp/cache/nhãn: PASS
+[04/06] val_02 | gt_0454 | TP | timestamp/cache/nhãn: PASS
+[05/06] train_01 | gt_0042 | TRAIN_NO_PRED | timestamp/cache/nhãn: PASS
+[06/06] train_00 | gt_0015 | TRAIN_NO_PRED | timestamp/cache/nhãn: PASS
+
+=== RECALL THEO LOẠI TÉ — VALIDATION, tIoU 0.3 ===
+row_index	fall_type	evaluable	tp	fn	recall_at_0_3
+0	Chute01	14	11	3	0.7857
+1	Chute02	19	19	0	1.0000
+2	Chute03	20	19	1	0.9500
+3	Chute04	14	6	8	0.4286
+
+=== VÍ DỤ CHỌN CÓ CHỦ ĐÍCH — TRAIN KHÔNG CÓ PREDICTION ===
+row_index	case_id	gt_id	stream_id	dataset	status	t_start	t_end	p_max	selection
+0	01	gt_0387	val_00	Dataset 1	FN	1508.10	1510.10	0.0001	Val FN không chồng GT: p_max thấp nhất
+1	02	gt_0378	val_00	Dataset 2	FN	862.48	864.74	0.0004	Val FN không chồng GT: vị trí khác, p_max thấp...
+2	03	gt_0444	val_02	Dataset 1	FN	1302.84	1304.84	0.9450	Val FN có chồng GT: best tIoU thấp nhất
+3	04	gt_0454	val_02	Dataset 1	TP	1753.84	1754.94	0.9983	Val TP: matched tIoU gần trung vị; ưu tiên cùn...
+4	05	gt_0042	train_01	Dataset 1	TRAIN_NO_PRED	780.22	782.22	NaN	Train evaluable: thời lượng gần trung vị; khôn...
+5	06	gt_0015	train_00	Dataset 2	TRAIN_NO_PRED	857.32	859.32	NaN	Train evaluable: thời lượng gần trung vị; khôn...
+
+=== ĐỐI CHIẾU TIMESTAMP / CACHE / NHÃN ===
+row_index	case_id	gt_id	frames	window_start_s	window_end_s	timestamp_ok	target_matches	cache_delta_max_abs_error	context_other_evaluable_frames	context_ignored_zone_frames
+0	01	gt_0387	550	1504.10	1515.10	True	True	0.0	0	0
+1	02	gt_0378	563	858.48	869.74	True	True	0.0	0	0
+2	03	gt_0444	551	1298.82	1309.84	True	True	0.0	0	0
+3	04	gt_0454	505	1749.84	1759.94	True	True	0.0	0	0
+4	05	gt_0042	550	776.22	787.22	True	True	0.0	0	0
+5	06	gt_0015	550	853.32	864.32	True	True	0.0	0	0
+
+=== TÍN HIỆU THEO RADAR — RMS CHIA CHO TRAIN RMS, KHÔNG PHẢI SNR ===
+row_index	case_id	radar	delta_rms_pre	delta_rms_gt	delta_rms_post	ema_rms_gt	gt_repeat_pair_pct	window_delta_peak_offset_s
+0	01	29171	1.0224	0.4779	0.4311	2.3751	3.0000	-1.64
+1	01	29444	0.2896	2.9744	2.1020	1.9220	3.0000	2.84
+2	01	30722	0.2457	0.3165	0.3425	1.3067	0.0000	-1.68
+3	02	29171	0.6230	0.4215	0.3370	0.1048	36.2832	-1.88
+4	02	29444	0.5589	0.5475	0.2291	0.3150	21.2389	-1.80
+5	02	30722	2.1136	2.1916	0.1285	1.4728	36.2832	-0.30
+6	03	29171	0.8696	0.4884	0.4228	2.1981	5.0000	-1.22
+7	03	29444	0.3055	2.5296	2.3154	1.7867	5.0000	2.70
+8	03	30722	0.3287	0.2356	0.2479	0.7276	5.0000	-1.76
+9	04	29171	0.8921	0.4341	0.3762	1.5229	5.4545	-2.62
+10	04	29444	0.3541	3.2100	1.9032	1.7754	5.4545	0.22
+11	04	30722	0.2119	0.3219	0.2508	0.4654	5.4545	4.34
+12	05	29171	0.7751	0.3859	0.3103	1.5545	5.0000	-1.96
+13	05	29444	0.4918	4.1181	1.3705	2.7752	1.0000	1.98
+14	05	30722	0.2023	0.1610	0.0994	0.8634	5.0000	-1.96
+15	06	29171	0.3405	0.4226	0.4162	0.3294	4.0000	3.90
+16	06	29444	0.2468	0.3945	0.2737	1.2994	4.0000	1.88
+17	06	30722	0.2858	1.1342	0.8418	1.8738	4.0000	2.90
+Pre/post là ngữ cảnh trước/sau GT, không mặc định là nền sạch. Repeat là cặp frame bằng nhau, không tự chứng minh mất gói.
+
+=== SEGMENT NGUỒN TRONG CỬA SỔ — CHỈ AUDIT ===
+row_index	case_id	segment_id	kind	label	dataset	t_start	t_end	source_t0	source_t1
+0	01	val_00_0123	adl	Faire_vaisselle	NaN	1495.42	1506.58	51.881	63.030
+1	01	val_00_0124	fall	Chute04	Dataset 1	1506.38	1518.90	0.000	12.514
+2	02	val_00_0072	fall	Chute04	Dataset 2	857.82	870.82	0.000	12.996
+3	03	val_02_0105	adl	Faire_pates	NaN	1290.76	1301.68	201.859	212.770
+4	03	val_02_0106	fall	Chute04	Dataset 1	1301.48	1312.78	0.000	11.300
+5	04	val_02_0142	adl	Manger	NaN	1736.94	1751.24	0.000	14.295
+6	04	val_02_0143	fall	Chute04	Dataset 1	1751.04	1761.68	0.000	10.650
+7	05	train_01_0066	adl	Faire_vaisselle	NaN	768.92	778.34	43.400	52.812
+8	05	train_01_0067	fall	Chute04	Dataset 1	778.14	790.66	0.000	12.517
+9	06	train_00_0077	fall	Chute01	Dataset 3	844.76	855.48	0.000	10.715
+10	06	train_00_0078	fall	Chute04	Dataset 2	855.28	868.86	0.000	13.576

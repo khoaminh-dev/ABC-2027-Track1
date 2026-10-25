@@ -1,0 +1,34 @@
+USER-SUPPLIED COLAB CAPTURE — Cell 3
+Tables normalized to tab-separated text; values retain supplied rounding.
+Execution time and execution count unknown. No figure files received.
+The pasted message contains two literal "svg" placeholders, not viewable images.
+Trailing Cell 3 status/save-path messages were not included in the supplied capture.
+
+=== CÁC VÍ DỤ ĐƯỢC CHỌN (CHỈ TRAIN) ===
+name	stream_id	sample_id	start	end	anchor	gt_start	gt_end
+Dataset 1 | evaluable | Chute03	train_01	train_01_0055	628.22	636.78	631.22	631.22	632.78
+Dataset 2 | evaluable | Chute01	train_00	train_00_0021	238.36	247.36	241.36	241.36	243.36
+Dataset 3 | evaluable | Chute01	train_01	train_01_0124	1538.40	1547.06	1541.40	1541.40	1543.06
+Dataset 3 | low quality, ignored | Chute04	train_05	train_05_0105	1120.62	1128.94	1123.62	1123.62	1124.94
+ADL | Marcher	train_03	train_03_0091	1366.46	1374.46	1370.46	NaN	NaN
+
+svg
+svg
+
+=== BIÊN ĐỘ THEO RADAR (ĐƠN VỊ CIR GỐC, KHÔNG PHẢI SNR) ===
+sample_id	case	radar	raw_abs_p99	window_rms_mean	window_rms_peak	fall_rms_mean	fall_rms_peak
+train_01_0055	Dataset 1 | evaluable | Chute03	29171	3.593e-03	7.858e-05	6.290e-04	1.918e-05	3.385e-05
+train_01_0055	Dataset 1 | evaluable | Chute03	29444	7.269e-03	3.016e-04	1.594e-03	7.256e-04	1.594e-03
+train_01_0055	Dataset 1 | evaluable | Chute03	30722	3.092e-03	7.511e-05	4.654e-04	4.904e-05	8.417e-05
+train_00_0021	Dataset 2 | evaluable | Chute01	29171	4.693e-03	1.417e-04	1.011e-03	5.684e-05	1.000e-04
+train_00_0021	Dataset 2 | evaluable | Chute01	29444	6.074e-03	1.230e-04	8.935e-04	4.835e-05	1.313e-04
+train_00_0021	Dataset 2 | evaluable | Chute01	30722	5.916e-03	5.659e-04	2.095e-03	1.079e-03	2.095e-03
+train_01_0124	Dataset 3 | evaluable | Chute01	29171	3.645e-03	8.638e-05	3.472e-04	1.595e-04	2.818e-04
+train_01_0124	Dataset 3 | evaluable | Chute01	29444	4.906e-03	2.832e-05	1.655e-04	1.354e-05	7.690e-05
+train_01_0124	Dataset 3 | evaluable | Chute01	30722	4.739e-03	3.407e-05	2.200e-04	1.818e-05	2.423e-05
+train_05_0105	Dataset 3 | low quality, ignored | Chute04	29171	2.464e-03	5.849e-05	2.083e-04	8.127e-05	1.163e-04
+train_05_0105	Dataset 3 | low quality, ignored | Chute04	29444	4.614e-03	5.801e-05	4.275e-04	1.668e-05	4.716e-05
+train_05_0105	Dataset 3 | low quality, ignored | Chute04	30722	1.749e-02	2.861e-04	2.282e-03	6.568e-05	1.115e-04
+train_03_0091	ADL | Marcher	29171	3.069e-03	2.456e-05	1.417e-04	NaN	NaN
+train_03_0091	ADL | Marcher	29444	5.297e-03	3.959e-04	1.335e-03	NaN	NaN
+train_03_0091	ADL | Marcher	30722	3.579e-03	4.754e-05	1.542e-04	NaN	NaN

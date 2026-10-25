@@ -1,0 +1,85 @@
+{
+  "model_source_sha256": "335d8c8bd14d13dad5647d8d16bc02b63e415184456943b440cccc9cf7ca369f",
+  "verified_forward_shapes": {
+    "encoder.0": [
+      3,
+      12,
+      400,
+      92
+    ],
+    "encoder.1": [
+      3,
+      12,
+      400,
+      92
+    ],
+    "encoder.2": [
+      3,
+      24,
+      400,
+      23
+    ],
+    "encoder.3": [
+      3,
+      24,
+      400,
+      23
+    ],
+    "encoder.4": [
+      3,
+      32,
+      400,
+      12
+    ],
+    "encoder.5": [
+      3,
+      32,
+      400,
+      12
+    ],
+    "encoder.6": [
+      3,
+      32,
+      400,
+      4
+    ],
+    "fusion": [
+      1,
+      96,
+      400
+    ],
+    "temporal": [
+      1,
+      96,
+      400
+    ],
+    "head": [
+      1,
+      1,
+      400
+    ]
+  },
+  "parameters": 327213,
+  "notebook_modified": false,
+  "outputs": [
+    "fig00_complete_pipeline.svg",
+    "fig00_complete_pipeline.png",
+    "fig00_main_flow.svg",
+    "fig00_main_flow.png",
+    "fig00_complete_pipeline_vi.svg",
+    "fig00_complete_pipeline_vi.png",
+    "fig00_main_flow_vi.svg",
+    "fig00_main_flow_vi.png"
+  ],
+  "figure_type": "three graphical inference bands, actual branches and separate reference/training insets",
+  "traces": "genuine CIR from real_example.npz; full unchanged historical audit screenshot, no new inference",
+  "audit_source": "reports/training/2026-10-21/error_audit_case04_original.png",
+  "audit_sha256": "a9388b1981589727e7d54c2175f1c6bf741663dd9fe7efe212055d7cea6b260b",
+  "real_data_sha256": "8ce2886691d9a406ea69b795e76e8b5c50ba13a13dce50c073a4163c49fa50f9",
+  "output_directory": "pipeline/paper/figures",
+  "display": "abs CIR with shared LogNorm color scale P1\u2013P99.5 and turbo colormap; display-only, original values unchanged; geometry remains schematic",
+  "languages": [
+    "en",
+    "vi"
+  ]
+}

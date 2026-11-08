@@ -4,3 +4,6 @@
 reports/** -whitespace
 *.pdf binary
 *.png binary
+# Preserve sealed checksums across Windows/Linux checkouts.
+supplementary/** -text
+releases/** -text

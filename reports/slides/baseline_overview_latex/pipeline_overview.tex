@@ -1,0 +1,176 @@
+% Overview: old pipeline blocks at 50% of their previous linear size.
+% Only the RMS/asinh process is expanded; all mathematical labels stay in TeX.
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\node[anchor=west,text=Navy,inner sep=.6mm,font=\fontsize{8}{9.5}\selectfont\bfseries]
+ at ([xshift=5mm,yshift=-6mm]current page.north west)
+ {CNN--TCN Pipeline for UWB Fall Event Detection};
+% Enlarge the complete diagram uniformly; title and footer retain their size.
+\begin{scope}[transform canvas={yshift=10mm,scale around={.88:(current page.center)}}]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={text=Navy,align=center,inner sep=.6mm,font=\fontsize{3.6}{4.4}\selectfont},
+ flow/.style={-{Latex[length=.8mm,width=.55mm]},draw=black!70,line width=.3pt},
+ oldproc/.style={scale=.39,rectangle,draw=black!70,line width=.4pt,fill=PaleBlue,minimum height=6mm,font=\fontsize{5.3}{6.4}\selectfont,inner sep=.8mm},
+ olddata/.style={oldproc,cylinder,shape border rotate=90,aspect=.22,fill=black!3},
+ box/.style={rectangle,draw=Blue!75,line width=.3pt,fill=white},
+ data/.style={cylinder,shape border rotate=90,aspect=.16,draw=Blue!75,line width=.3pt,fill=white},
+ fitflow/.style={flow,draw=Blue!65,dashed}]
+\draw[black!30,line width=.3pt] (16,16) rectangle (140,44);
+\node[anchor=west,font=\fontsize{2.5}{3}\selectfont\bfseries] at (18,18)
+ {(A) SIGNAL PREPARATION};
+\node[anchor=east,font=\fontsize{1.8}{2.2}\selectfont] at (138,18)
+ {Continuous features; no reset at window boundaries};
+\node[olddata,text width=23mm] (raw) at (24,30)
+ {Raw CIR\\$[3\times T\times368]$\\3 radars / 50 Hz};
+\node[oldproc,text width=24mm] (ema) at (37,26.5)
+ {EMA residual\\$X_t-B_t$, $\tau=3$ s};
+\node[oldproc,text width=24mm] (diff) at (37,34)
+ {Frame difference\\$X_t-X_{t-1}$};
+\node[olddata,text width=23mm] (stack) at (50,30)
+ {Stack channels\\$[3\times2\times T\times368]$};
+\node[oldproc,text width=25mm] (win) at (126,35.65)
+ {Window 8 s / stride 4 s\\$[3\times2\times400\times368]$};
+\draw[flow] (raw.east) -- (30,30) |- (ema.west);
+\draw[flow] (30,30) |- (diff.west);
+\draw[flow] (ema.east) -- (43,26.5) |- (stack.west);
+\draw[flow] (diff.east) -- (43,34) |- (stack.west);
+
+% Expanded replacement for the former "Train RMS + asinh" node.
+\begin{scope}[shift={(38,12)},scale=.55,transform shape]
+\filldraw[fill=PaleBlue,draw=Blue,line width=.45pt] (42,17) rectangle (138,52.5);
+\node[font=\fontsize{4.1}{5}\selectfont\bfseries] at (90,19.5)
+ {TRAIN-SET RMS NORMALIZATION AND AMPLITUDE COMPRESSION};
+\draw[Blue!50,dashed,line width=.3pt] (43.5,22) rectangle (136.5,35);
+\node[anchor=west,font=\fontsize{3}{3.6}\selectfont\bfseries,text=Blue] at (44,23.3)
+ {FIT NORMALIZATION STATISTICS ONCE};
+\node[data,text width=9mm,font=\fontsize{3.7}{4.5}\selectfont] (trainonly) at (49.5,29)
+ {Training\\features only\\$F_{\mathrm{train}}$};
+\node[box,text width=25mm,minimum height=8.5mm,font=\fontsize{3.7}{4.5}\selectfont] (compute) at (69,29)
+ {Compute RMS separately\\for each radar and motion channel\\
+ \resizebox{24mm}{!}{$\mathrm{RMS}_{r,c}=\sqrt{\operatorname{mean}_{s,t,b}\!\left(F_{s,r,c,t,b}^{\,2}\right)}$}};
+\node[data,text width=17mm,font=\fontsize{3.7}{4.5}\selectfont] (fixed) at (94,29)
+ {6 fixed RMS values\\3 radars $\times$ 2 channels};
+\node[anchor=west,align=left,text width=29mm,font=\fontsize{3.5}{4.3}\selectfont] at (106,29)
+ {\textbf{RMS estimated from the training set}\\
+ Estimated once from train only\\
+ Frozen for validation and test\\
+ No RMS fitting on each window};
+\draw[fitflow] (trainonly.east) -- (compute.west);
+\draw[fitflow] (compute.east) -- (fixed.west);
+
+\node[anchor=west,font=\fontsize{3}{3.6}\selectfont\bfseries,text=Blue] at (44,36.7)
+ {APPLY TO THE CONTINUOUS FEATURE STREAM};
+\node[anchor=east,font=\fontsize{3}{3.6}\selectfont,text=Blue] at (136,36.7)
+ {TRAIN / VALIDATION / TEST};
+\node[box,text width=18mm,minimum height=8.5mm,font=\fontsize{4.2}{5}\selectfont] (inputF) at (54,43)
+ {Stacked motion features\\$F\in\mathbb{R}^{3\times2\times T\times368}$};
+\node[box,text width=24mm,minimum height=8.5mm,font=\fontsize{4.2}{5}\selectfont] (divide) at (79,43)
+ {Per-channel RMS scaling\\
+ \resizebox{16mm}{!}{$Z_{r,c,t,b}=\dfrac{F_{r,c,t,b}}{\mathrm{RMS}_{r,c}}$}};
+\node[box,text width=24mm,minimum height=8.5mm,font=\fontsize{4.2}{5}\selectfont] (asinh) at (106,43)
+ {Signed amplitude compression\\
+ \resizebox{23mm}{!}{$\widetilde F_{r,c,t,b}=\operatorname{asinh}(Z_{r,c,t,b})$}};
+\node[box,text width=15mm,minimum height=8.5mm,font=\fontsize{3.7}{4.5}\selectfont] (normalized) at (128.5,43)
+ {Normalized\\continuous features\\
+ \resizebox{14.5mm}{!}{$\widetilde F\in\mathbb{R}^{3\times2\times T\times368}$}};
+\draw[flow] (inputF.east) -- (divide.west);
+\draw[flow,draw=Blue] (fixed.south) -- (94,37.5) -- (79,37.5) -- (divide.north);
+\draw[flow] (divide.east) -- (asinh.west);
+\draw[flow] (asinh.east) -- (normalized.west);
+\node[font=\fontsize{3.6}{4.3}\selectfont,align=center] at (79,50)
+ {Balances the scale of the six\\radar--channel combinations};
+\node[font=\fontsize{3.6}{4.3}\selectfont,align=center] at (115,50)
+ {Compresses extreme values\\Preserves positive and negative signs};
+\end{scope}
+\draw[flow] (stack.east) -- (58.5,30) |- (inputF.west);
+\draw[flow] (normalized.east) -- (win.west);
+\end{scope}
+
+\input{shared_cnn_detail.tex}
+% Downstream B/C blocks retain their contents and relative dimensions.
+% Their original 0.94-mm grid and 0.78 node scale are preserved inside this scope.
+\begin{scope}[shift={([xshift=42.4mm,yshift=-59mm]current page.north west)},
+ x=.94mm,y=-.94mm,scale=.5,transform shape,
+every node/.style={scale=.78,text=Navy,align=center,font=\fontsize{5.3}{6.4}\selectfont,inner sep=.8mm},
+ proc/.style={rectangle,draw=black!70,line width=.4pt,fill=PaleBlue,minimum height=6mm},
+ net/.style={proc,rounded corners=1mm,fill=PaleBlue},
+ tensor/.style={cylinder,shape border rotate=90,aspect=.22,draw=black!70,line width=.4pt,fill=black!3,minimum height=6mm},
+ arr/.style={-{Latex[length=1.15mm,width=.8mm]},draw=black!75,line width=.5pt},
+ ctx/.style={arr,draw=Purple,dashed},
+ small/.style={font=\fontsize{4.5}{5.5}\selectfont},
+ panel/.style={draw=black!30,line width=.4pt,fill=white}]
+% B: same CNN for each radar; batch axis omitted throughout.
+\node[proc,text width=47mm,fill=white,font=\fontsize{4.5}{5.5}\selectfont] (cat) at (60,46)
+ {Concat along feature-channel axis\\$3\times32\times4=384$ features per frame\\$H_{\mathrm{cat}}\in\mathbb{R}^{384\times400}$};
+\node[net,text width=19mm,fill=PaleCyan] (rf) at (104,46) {$1\times1$ radar fusion\\$Z_{\mathrm{CNN}}:[96\times400]$};
+\node[circle,draw=black!70,fill=white,inner sep=0,minimum size=4mm,font=\fontsize{9}{10}\selectfont] (add) at (121,46) {$+$};
+\node[net,text width=23mm,fill=PaleOrange] (tcn) at (140,46) {TCN + head + sigmoid\\$p_m(t):[400]$};
+\draw[arr] (cat.east) -- (rf.west);
+\draw[arr] (rf.east) -- (add.west);
+\draw[arr] (add.east) -- (tcn.west);
+\node[proc,text width=33mm,fill=PalePurple,draw=Purple,dashed] (features) at (26,58)
+ {Label-free context features\\$[129\times400]$, from CIR + motion};
+\node[net,text width=28mm,fill=PalePurple,draw=Purple,dashed] (enc) at (67,58)
+ {Context encoder\\$Z_{\mathrm{ctx}}:[96\times400]$};
+\node[proc,text width=16mm,fill=PalePurple,draw=Purple,dashed] (gain) at (102,58)
+ {Learned gain\\$\times\,g$};
+\draw[ctx] (features.east) -- (enc.west);
+\draw[ctx] (enc.east) -- (gain.west);
+\draw[ctx] (gain.east) -| (add.south);
+\node[small,text=Purple,align=left,anchor=west] at (125,57)
+ {Context branch only:\\2 context models;\\4 base models omit it.};
+
+% C: branch from the context models BEFORE blending, not after the blend.
+\draw[panel] (4,65) rectangle (156,87);
+\node[anchor=west,font=\fontsize{6.3}{7.4}\selectfont\bfseries] at (6,67.5)
+ {(C) ENSEMBLE AND EVENT DECODING};
+\node[proc,fill=PaleGreen,text width=27mm,minimum height=5mm] (base) at (21,73)
+ {4 base probabilities};
+\node[proc,fill=PalePurple,draw=Purple,text width=27mm,minimum height=5mm] (context) at (21,81)
+ {2 context probabilities};
+\node[proc,fill=PaleGreen,text width=20mm,minimum height=5mm] (blend) at (60,73)
+ {75/25 blend\\base / context means};
+\node[proc,fill=PalePurple,text width=20mm,minimum height=5mm] (mean) at (60,81)
+ {Context mean};
+\node[proc,fill=Orange!12,text width=21mm,minimum height=5mm] (anchor) at (88,73)
+ {Anchor decoder E35};
+\node[proc,fill=Orange!12,text width=21mm,minimum height=5mm] (proposal) at (88,81)
+ {Proposal decoder D08};
+\node[proc,fill=Orange!12,text width=16mm,minimum height=5mm] (agree) at (114,81)
+ {Dual-context\\agreement};
+\node[proc,fill=Orange!12,text width=24mm,minimum height=5mm] (fusion) at (139,73)
+ {Event fusion\\keep anchors + rescue};
+\node[trapezium,trapezium left angle=75,trapezium right angle=105,
+ draw=black!70,fill=Green!15,line width=.4pt,text width=25mm,small] (out) at (139,82.5)
+ {Detected fall events\\$t_{\mathrm{start}},t_{\mathrm{end}},\mathrm{score},t_{\mathrm{alarm}}$};
+\draw[arr] (base.east) -- (blend.west);
+\draw[ctx] (context.east) -- (40,81) -- (40,74.5) -- ([yshift=-1.5mm]blend.west);
+\draw[ctx] (40,81) -- (mean.west);
+\draw[arr] (blend.east) -- (anchor.west);
+\draw[ctx] (mean.east) -- (proposal.west);
+\draw[ctx] (proposal.east) -- (agree.west);
+\draw[arr] (anchor.east) -- (fusion.west);
+\draw[ctx] (agree.east) -- (125,81) -- (125,74.5) -- ([yshift=-1.5mm]fusion.west);
+\draw[arr] (fusion.south) -- (out.north);
+\draw[arr] (tcn.east) -- (158,46) -- (158,64) -- (2,64) -- (2,73) -- (base.west);
+\draw[ctx] (2,73) -- (2,81) -- (context.west);
+
+\end{scope}
+% Preserve the preparation -> encoder -> concatenation data path.
+\draw[-{Latex[length=.6mm,width=.4mm]},black!70,line width=.25pt]
+ (win.south) -- ([xshift=126mm,yshift=-45mm]current page.north west)
+ -- ([xshift=3mm,yshift=-45mm]current page.north west)
+ |- (cnninput.west);
+\foreach \r in {1,2,3}{
+ \draw[-{Latex[length=.6mm,width=.4mm]},black!70,line width=.25pt]
+ (hout\r.east) -- ([xshift=153mm]hout\r.east -| current page.north west)
+ -- ([xshift=153mm,yshift=-77mm]current page.north west)
+ -- ([xshift=61mm,yshift=-77mm]current page.north west) |- (cat.west);
+}
+\end{scope}
+\node[anchor=south west,text=Navy,font=\fontsize{3.2}{4}\selectfont]
+ at ([xshift=5mm,yshift=2mm]current page.south west)
+ {Offline inference / retain and stitch only the 4-s cores / RMS and context scaler fitted on train only};
+\end{tikzpicture}
+\end{frame}

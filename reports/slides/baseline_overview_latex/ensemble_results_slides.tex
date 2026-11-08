@@ -1,0 +1,121 @@
+% Verified against event_fusion_core.py, the saved notebook outputs and
+% data/src/abc2027/evaluate.py. All diagrams are editable TikZ vectors.
+\newcommand{\fusionstagetitle}[2]{%
+\fill[white] (current page.south west) rectangle (current page.north east);
+\node[anchor=north west,text=black,inner sep=0,font=\fontsize{12}{14.5}\selectfont\bfseries]
+ at ([xshift=10mm,yshift=-7mm]current page.north west) {#1};
+\draw[black!45,line width=.5pt] ([xshift=10mm,yshift=-16mm]current page.north west) -- ([xshift=150mm,yshift=-16mm]current page.north west);
+\node[anchor=north west,text=black,inner sep=0,font=\fontsize{10}{12}\selectfont\bfseries]
+ at ([xshift=10mm,yshift=-20mm]current page.north west) {#2};}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fusionstagetitle{IV. Kết hợp mô hình và xác định sự kiện}{1. Sáu mô hình tạo hai nhóm xác suất}
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={text=black,align=center,font=\fontsize{8.5}{11}\selectfont,inner sep=1mm},
+ bx/.style={draw=black!70,line width=.5pt,fill=white},
+ ar/.style={-{Latex[length=1.5mm]},draw=black!75,line width=.6pt}]
+\node[anchor=north west,align=left,text width=140mm,inner sep=0] at (10,28)
+ {Cùng dữ liệu, nạp \textbf{6 bộ trọng số đã train riêng}; chỉ chạy dự đoán.
+ $p_m(t)$: xác suất té của mô hình $m$ tại frame $t$.};
+\node[bx,text width=60mm,minimum height=18mm] (base) at (43,48)
+ {\textbf{4 CNN--TCN cơ bản}\\[1.5mm]
+ $\displaystyle\bar p_B(t)=\frac{p_1(t)+p_2(t)+p_3(t)+p_4(t)}{4}$};
+\node[bx,text width=60mm,minimum height=18mm] (ctx) at (117,48)
+ {\textbf{2 CNN--TCN có context}\\[1.5mm]
+ $\displaystyle\bar p_C(t)=\frac{p_5(t)+p_6(t)}{2}$};
+\node[bx,fill=black!5,text width=102mm,minimum height=12mm] (blend) at (80,69)
+ {\textbf{Xác suất nhánh chính}\\[1mm]
+ $p(t)=0{,}75\,\bar p_B(t)+0{,}25\,\bar p_C(t)$};
+\draw[ar] (base.south) -- (43,60) -- (60,60) -- (60,60 |- blend.north);
+\draw[ar] (ctx.south) -- (117,60) -- (100,60) -- (100,60 |- blend.north);
+\node[anchor=north west,align=left,text width=140mm,inner sep=0,font=\fontsize{7.5}{9.5}\selectfont] at (10,79)
+ {Trong nhánh chính: mỗi mô hình cơ bản góp \textbf{18,75\%}, mỗi mô hình context góp \textbf{12,5\%}.
+ Trung bình context còn đi riêng tới bộ tạo ứng viên; không chỉ tham gia phép trộn này.};
+\end{scope}
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fusionstagetitle{IV. Kết hợp mô hình và xác định sự kiện}{2. Decoder: đổi đường xác suất thành các đoạn té}
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={text=black,anchor=north west,align=left,inner sep=0,font=\fontsize{8.5}{11}\selectfont}]
+\node[text width=140mm] at (10,28)
+ {\textbf{Nhánh chính:} $p(t)\rightarrow$ E35 $\rightarrow$ sự kiện chính (anchor).\\[1mm]
+ \textbf{Nhánh bổ sung:} $\bar p_C(t)\rightarrow$ D08 $\rightarrow$ ứng viên cần kiểm tra (proposal).};
+\node at (10,42) {\renewcommand{\arraystretch}{1.38}
+ \begin{tabular}{@{}p{72mm}p{30mm}p{30mm}@{}}
+ \textbf{Quy tắc} & \textbf{E35: chính} & \textbf{D08: bổ sung}\\\hline
+ 1. Tìm đoạn liên tục có xác suất $\ge$ ngưỡng thấp & $0{,}30$ & $0{,}20$\\
+ 2. Giữ đoạn nếu đỉnh đạt ngưỡng cao & $0{,}80$ & $0{,}35$\\
+ 3. Ghép các đoạn đạt bước 2 nếu khoảng hở $\le$ & $0{,}4$ giây & $0{,}2$ giây\\
+ 4. Chỉ giữ đoạn sau ghép có độ dài $\ge$ & $0{,}2$ giây & $0{,}6$ giây\\\hline
+ \end{tabular}};
+\node[text width=140mm,font=\fontsize{8}{10}\selectfont] at (10,73)
+ {\textbf{Vì sao có hai nhánh?} Một đoạn có thể được context nhận ra nhưng bị giảm xác suất
+ khi trộn với nhóm cơ bản. D08 cho đoạn đó cơ hội được xét bổ sung.};
+\node[text width=140mm,font=\fontsize{7}{9}\selectfont] at (10,84)
+ {E35 và D08 là mã cấu hình hậu xử lý, không phải hai mạng neural mới. Anchor không có nghĩa là chắc chắn đúng.};
+\end{scope}
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fusionstagetitle{IV. Kết hợp mô hình và xác định sự kiện}{3. Giữ sự kiện chính, bổ sung ứng viên có kiểm soát}
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={text=black,align=left,font=\fontsize{8}{10}\selectfont,inner sep=0}]
+\node[anchor=north west,text width=140mm] at (10,28)
+ {\textbf{Đồng thuận context:} với ứng viên $I$ gồm $N_I$ frame, kiểm tra riêng từng mô hình:};
+\node[anchor=north west,font=\fontsize{10}{13}\selectfont] at (18,36)
+ {$\displaystyle q_m(I)=\frac{1}{N_I}\sum_{t\in I}\mathbf{1}[p_m(t)\ge0{,}35],
+ \qquad \min\{q_5(I),q_6(I)\}\ge0{,}20.$};
+\node[anchor=north west,text width=140mm,font=\fontsize{7.5}{9.5}\selectfont] at (10,48)
+ {Ví dụ: ứng viên 1 giây = 50 frame; \textbf{mỗi mô hình} cần ít nhất 10 frame đạt ngưỡng.
+ Không bắt buộc hai mô hình đạt ngưỡng tại cùng những frame.};
+\node[anchor=north west,text width=140mm] at (10,59)
+ {\textbf{Hợp nhất sự kiện:} giữ nguyên biên của mọi anchor. Xét ứng viên theo điểm giảm dần;
+ chỉ thêm nếu vượt kiểm tra trên và \textbf{không chồng lấn} anchor hoặc ứng viên đã nhận.};
+\node[anchor=north west,text width=140mm] at (10,70)
+ {\textbf{Một dòng kết quả:} \texttt{stream\_id, t\_start, t\_end, score, t\_alarm}.};
+\node[anchor=north west,text width=140mm,font=\fontsize{7.2}{9}\selectfont] at (10,77)
+ {\texttt{score}: điểm xếp hạng, anchor được ưu tiên trên ứng viên bổ sung; không phải xác suất đã hiệu chuẩn.\\[1mm]
+ \texttt{t\_alarm = t\_start}: quy ước xuất offline hiện tại, không phải thời gian báo động online đo thực tế.};
+\end{scope}
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fusionstagetitle{V. Kết quả và cách chấm điểm}{Mean event F1 theo bộ chấm của ban tổ chức}
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={text=black,anchor=north west,align=left,inner sep=0,font=\fontsize{8}{10}\selectfont}]
+\node[text width=140mm] at (10,28)
+ {$\mathrm{tIoU}(P,G)=\dfrac{|P\cap G|}{|P\cup G|}$: độ trùng thời gian giữa đoạn dự đoán $P$ và nhãn thật $G$.};
+\node[text width=140mm,font=\fontsize{7.3}{9}\selectfont] at (10,39)
+ {Ghép 1--1 theo score giảm dần, yêu cầu tIoU $\ge\theta$; cộng TP/FP/FN của cả 5 stream.
+ Xử lý vùng ignored theo bộ chấm BTC trước khi đếm FP.};
+\node[text width=69mm] at (10,49)
+ {$\displaystyle F1_\theta=\frac{2TP_\theta}{2TP_\theta+FP_\theta+FN_\theta}$};
+\node[text width=69mm] at (10,59)
+ {Tại $\theta=0{,}3$: TP = 55, FP = 7, FN = 12.};
+\node[text width=69mm] at (10,64)
+ {$F1_{0{,}3}=\frac{2\times55}{110+7+12}=0{,}85271\ldots$};
+\node at (89,49) {\renewcommand{\arraystretch}{1.18}
+ \begin{tabular}{@{}lr@{}}
+ \textbf{Ngưỡng tIoU} & \textbf{Event F1}\\\hline
+ $0{,}1$ & $0{,}89922$\\
+ $0{,}3$ & $0{,}85271$\\
+ $0{,}5$ & $0{,}74419$\\\hline
+ \end{tabular}};
+\node[draw=black!70,line width=.5pt,fill=black!4,anchor=center,align=center,
+ minimum width=140mm,minimum height=11mm,font=\fontsize{10}{12}\selectfont] at (80,75)
+ {$\displaystyle \overline{F1}=\frac{F1_{0{,}1}+F1_{0{,}3}+F1_{0{,}5}}{3}
+ \approx\frac{0{,}89922+0{,}85271+0{,}74419}{3}=\boxed{0{,}83204}$};
+\node[text width=140mm,font=\fontsize{6.8}{8}\selectfont] at (10,82)
+ {\textbf{Validation/development sau chọn cấu hình; không phải accuracy hay điểm test độc lập.}
+ tIoU $0{,}7$ không nằm trong mean. Nguồn: bộ chấm BTC \texttt{evaluate.py}; output notebook event fusion và validation replay.};
+\end{scope}
+\end{tikzpicture}
+\end{frame}

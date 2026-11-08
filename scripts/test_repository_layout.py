@@ -21,6 +21,12 @@ def main():
                     continue
                 ast.parse(source, filename=new)
                 total += 1
+    for new_notebook in [ROOT / "notebooks/experiments/03_context_state_fusion.ipynb",
+                         ROOT / "notebooks/baselines/03_ensemble_08177_train.ipynb"]:
+        for cell in json.loads(new_notebook.read_text(encoding="utf-8"))["cells"]:
+            if cell["cell_type"] == "code":
+                ast.parse(''.join(cell["source"]), filename=str(new_notebook))
+                total += 1
     for file in (ROOT / "scripts").glob("*.py"):
         source = file.read_text(encoding="utf-8")
         ast.parse(source, filename=str(file))
@@ -30,7 +36,7 @@ def main():
     for target in re.findall(r'\]\(([^)]+)\)', (ROOT / "README.md").read_text(encoding="utf-8")):
         if not target.startswith(("http:", "https:")):
             assert (ROOT / target.split('#')[0]).exists(), target
-    print(f"PASS: 7 renamed notebooks, {total} Python cells, script syntax and README links")
+    print(f"PASS: 7 renamed notebooks + 2 new training notebooks, {total} Python cells, script syntax and README links")
 
 
 if __name__ == "__main__":

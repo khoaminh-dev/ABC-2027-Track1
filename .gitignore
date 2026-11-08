@@ -22,6 +22,13 @@ node_modules/
 *.pth
 *.ckpt
 *.pending
+.venv-supplementary/
+/artifacts/
+/archive/cleanup_20261108/
+/releases/
+/supplementary/results/
+/supplementary/checkpoints/
+/supplementary/reference/local_verification/
 
 # Downloaded third-party papers (not redistributed)
 /docs/**/*.pdf
@@ -39,3 +46,24 @@ Thumbs.db
 
 # Local historical notebook snapshots; current notebooks retain their outputs
 /reports/**/*.ipynb
+
+# Published reproducibility bundle (intentionally includes six frozen checkpoints).
+!/supplementary/checkpoints/
+!/supplementary/checkpoints/**
+!/supplementary/reference/local_verification/
+!/supplementary/reference/local_verification/**
+!/releases/
+/releases/*
+!/releases/ABC2027_Supplementary_083204.zip
+!/releases/ABC2027_Supplementary_083204.zip.sha256
+
+# TeX compiler intermediates; retain source and rendered deliverables.
+*.aux
+*.log
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb

@@ -1,0 +1,17 @@
+{
+  "source_manifest_sha256": "98ada2d6698dffeb9f3fc6ce453064375221fb153e5a91806c327ff07f7fda92",
+  "implementation_sha256": "95e6ed5b1f92df4be7320982a0c2a076a160f910aa4cc1237c866b2b80a04681",
+  "runtime": {
+    "python": "3.13.7",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "cuda": "13.0",
+    "cudnn": 91900,
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "batch_size": 8,
+    "tf32": false
+  }
+}

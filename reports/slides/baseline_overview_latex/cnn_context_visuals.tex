@@ -1,0 +1,149 @@
+% Vector-only explanatory figures: grids are schematic, not measured CIR.
+\newcommand{\iiititle}[1]{%
+\fill[white] (current page.south west) rectangle (current page.north east);
+\node[anchor=north west,text=black,inner sep=0,font=\fontsize{12}{14.5}\selectfont\bfseries]
+ at ([xshift=10mm,yshift=-7mm]current page.north west) {III. Trích xuất đặc trưng và dự đoán té ngã};
+\draw[black!45,line width=.5pt] ([xshift=10mm,yshift=-16mm]current page.north west) -- ([xshift=150mm,yshift=-16mm]current page.north west);
+\node[anchor=north west,text=black,inner sep=0,font=\fontsize{10}{12}\selectfont\bfseries]
+ at ([xshift=10mm,yshift=-20mm]current page.north west) {#1};}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\iiititle{1. Minh họa bộ lọc Conv2D đầu tiên}
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={text=black,align=left,font=\fontsize{8}{10}\selectfont,inner sep=.5mm}]
+\node[anchor=west,font=\fontsize{8.5}{10}\selectfont\bfseries] at (10,29) {Một bộ lọc nhìn đồng thời cả hai kênh};
+% Oblique projection: back plane is channel 2, front plane is channel 1.
+\begin{scope}[shift={(18,41)},x={(2.5mm,0mm)},y={(0mm,-2.5mm)}]
+ \filldraw[fill=black!3,draw=black!65,line width=.4pt] (3,-3) rectangle (17,4);
+ \foreach \xx in {4,...,16} {\draw[black!18,line width=.2pt] (\xx,-3) -- (\xx,4);}
+ \foreach \yy in {-2,...,3} {\draw[black!18,line width=.2pt] (3,\yy) -- (17,\yy);}
+ \filldraw[fill=black!28,draw=black,line width=.65pt] (5,-1) rectangle (14,2);
+ \foreach \xx in {6,...,13} {\draw[black!45,line width=.25pt] (\xx,-1) -- (\xx,2);}
+ \foreach \yy in {0,1} {\draw[black!45,line width=.25pt] (5,\yy) -- (14,\yy);}
+ \filldraw[fill=white,draw=black!65,line width=.4pt] (0,0) rectangle (14,7);
+ \foreach \xx in {1,...,13} {\draw[black!18,line width=.2pt] (\xx,0) -- (\xx,7);}
+ \foreach \yy in {1,...,6} {\draw[black!18,line width=.2pt] (0,\yy) -- (14,\yy);}
+ \filldraw[fill=black!22,draw=black,line width=.75pt] (2,2) rectangle (11,5);
+ \foreach \xx in {3,...,10} {\draw[black!45,line width=.3pt] (\xx,2) -- (\xx,5);}
+ \foreach \yy in {3,4} {\draw[black!45,line width=.3pt] (2,\yy) -- (11,\yy);}
+ \foreach \a/\b/\c/\d in {2/2/5/-1,11/2/14/-1,2/5/5/2,11/5/14/2}{
+  \draw[black,dashed,line width=.5pt] (\a,\b) -- (\c,\d);
+ }
+ \draw[<->,black,line width=.45pt] (2,8) -- (11,8);
+ \node[anchor=north,font=\fontsize{7}{8.5}\selectfont] at (6.5,8.1) {9 vị trí tín hiệu};
+ \draw[<->,black,line width=.45pt] (1,2) -- (1,5);
+ \node[anchor=east,align=right,font=\fontsize{7}{8.5}\selectfont] at (.7,3.5) {3\\frame};
+\end{scope}
+\node[anchor=west,font=\fontsize{7}{9}\selectfont] at (62,35) {Kênh 2: frame difference};
+\draw[black!60,line width=.4pt] (61,36) -- (58,36);
+\node[anchor=west,font=\fontsize{7}{9}\selectfont] at (56,58) {Kênh 1: EMA residual};
+\draw[black!60,line width=.4pt] (55,58) -- (53,58);
+\draw[-{Latex[length=1.4mm]},line width=.6pt] (65,45) -- (82,45);
+\node[anchor=north,align=center,font=\fontsize{7}{9}\selectfont] at (73.5,46) {Nhân + cộng\\+ bias + GELU};
+\node[draw=black,minimum width=5mm,minimum height=5mm,fill=black!12] at (91,45) {};
+\node[anchor=west,text width=46mm,font=\fontsize{7.5}{9.5}\selectfont] at (97,44.5)
+ {Một giá trị trên\textbf{ một bản đồ đặc trưng}.};
+\node[anchor=north west,text width=61mm,font=\fontsize{8}{10}\selectfont] at (88,55)
+ {\textbf{Một bộ lọc:} $2\times3\times9=54$ trọng số, cộng 1 bias.\\[1.5mm]
+ \textbf{Trượt:} 1 frame theo thời gian; 4 vị trí theo trục tín hiệu.};
+\node[anchor=north west,text width=73mm,font=\fontsize{7.5}{9.5}\selectfont] at (10,68)
+ {Vùng tô đậm: $3\times9$ trên \textbf{mỗi kênh}.\\
+ Chiều sâu của khối là 2 kênh, không phải không gian 3D quanh người.};
+\node[anchor=north west,text width=63mm,font=\fontsize{8}{10}\selectfont] at (88,71)
+ {\textbf{12 bộ lọc khác nhau} tạo 12 bản đồ:\\$[2,400,368]\ \longrightarrow\ [12,400,92]$.};
+\node[anchor=west,font=\fontsize{6.5}{8}\selectfont] at (10,85)
+ {Minh họa cấu trúc, không phải dữ liệu đo thật; chỉ vẽ một phần lưới đầu vào.};
+\end{scope}
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\iiititle{2. Kết hợp đặc trưng của ba radar}
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={text=black,align=center,font=\fontsize{8}{10}\selectfont,inner sep=1mm},
+ bx/.style={draw=black!70,line width=.5pt,fill=white,minimum height=9mm},
+ ar/.style={-{Latex[length=1.4mm,width=1mm]},draw=black!75,line width=.6pt}]
+\node[anchor=north west,align=left,text width=140mm,inner sep=0] at (10,29)
+ {Tại mỗi frame, CNN tạo $32\times4=128$ đặc trưng cho mỗi radar.
+ Ghép ba radar thành $3\times128=384$ đặc trưng, vẫn giữ nguyên 400 frame.};
+\foreach \r/\xx in {1/31,2/80,3/129}{
+ \node[bx,text width=34mm] (hh\r) at (\xx,45) {$H_{\r}:[32,400,4]$\\128 đặc trưng/frame};
+}
+\node[bx,text width=48mm,fill=black!5] (cc) at (80,60) {Ghép đặc trưng (Concat)\\$H_{\mathrm{cat}}:[384,400]$};
+\draw[ar] (hh1.south) -- (31,53) -- (62,53) -- (62,53 |- cc.north);
+\draw[ar] (hh2.south) -- (cc.north);
+\draw[ar] (hh3.south) -- (129,53) -- (98,53) -- (98,53 |- cc.north);
+\node[bx,text width=58mm] (ff) at (80,75) {Conv1D $1\times1$: kết hợp radar\\$Z_{\mathrm{CNN}}:[96,400]$};
+\draw[ar] (cc.south) -- (ff.north);
+\node[anchor=west,font=\fontsize{7.2}{9}\selectfont] at (10,85)
+ {Concat chỉ ghép dữ liệu; lớp $1\times1$ học cách kết hợp 384 đặc trưng thành 96 đặc trưng tại mỗi frame.};
+\end{scope}
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\iiititle{3. Nhánh context / 129 đặc trưng được tính từ đâu?}
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={text=black,anchor=north west,align=left,inner sep=0,font=\fontsize{8}{10}\selectfont}]
+\node[text width=140mm] at (10,28)
+ {Từ CIR, EMA residual và frame difference, tính thống kê \textbf{không dùng nhãn té}.
+ Mỗi frame nhận một bản tóm tắt chuyển động hiện tại và diễn biến trước--sau.};
+\filldraw[fill=black!5,draw=black!60,line width=.4pt] (16,41) rectangle (80,48);
+\filldraw[fill=black!12,draw=black!60,line width=.4pt] (80,41) rectangle (144,48);
+\node[anchor=center,font=\fontsize{8}{10}\selectfont] at (48,44.5) {Trước: $[t-h,t)$};
+\node[anchor=center,font=\fontsize{8}{10}\selectfont] at (112,44.5) {Sau: $[t,t+h)$};
+\draw[black,line width=.7pt] (80,39.5) -- (80,49.5);
+\node[anchor=south] at (80,40) {$t$};
+\node[anchor=north,font=\fontsize{7.3}{9}\selectfont] at (80,50) {Lặp với $h=1,2,4$ giây; không dựa vào vị trí cú té.};
+\node at (10,57) {
+ \renewcommand{\arraystretch}{1.2}
+ \begin{tabular}{@{}p{31mm}p{88mm}r@{}}
+ \textbf{Nhóm} & \textbf{Thông tin mô tả} & \textbf{Số chiều}\\\hline
+ Hiện tại & Năng lượng, độ phân tán, tỷ trọng chuyển động từng radar & 33\\
+ Trước--sau 1 giây & Chuyển động, đổi profile, độ biến thiên, tương quan radar & 32\\
+ Trước--sau 2 giây & Cùng loại thống kê, trên khoảng thời gian dài hơn & 32\\
+ Trước--sau 4 giây & Cùng loại thống kê, trên khoảng thời gian dài hơn & 32\\\hline
+ \textbf{Tổng} & \textbf{129 số/frame; cửa sổ 400 frame: $[129,400]$} & \textbf{129}
+ \end{tabular}};
+\node[text width=140mm,font=\fontsize{6.7}{8}\selectfont] at (10,83)
+ {Mỗi nhóm trước--sau gồm cả tỷ lệ dữ liệu có sẵn ở mép stream. Context tính trên stream trước khi cắt cửa sổ.
+ Có sử dụng tương lai: \textbf{pipeline offline}, không phải cảnh báo tức thời.};
+\end{scope}
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\iiititle{3. Nhánh context / Chuẩn hóa, mã hóa và cộng với CNN}
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={text=black,align=center,font=\fontsize{8}{10}\selectfont,inner sep=1mm},
+ bx/.style={draw=black!70,line width=.5pt,fill=white,minimum height=9mm},
+ ar/.style={-{Latex[length=1.4mm,width=1mm]},draw=black!75,line width=.6pt}]
+\node[anchor=north west,align=left,text width=140mm,inner sep=0] at (10,28)
+ {Chuẩn hóa từng đặc trưng bằng mean/std \textbf{chỉ fit trên train}, rồi giữ cố định:\\[1mm]
+ $C=\operatorname{clip}\!\left((D-\mu_{\mathrm{train}})/\sigma_{\mathrm{train}},-8,8\right)$,
+ với $D$ là 129 đặc trưng trước chuẩn hóa.};
+\node[bx,text width=22mm] (inctx) at (23,49) {Context đầu vào\\$[129,400]$};
+\node[bx,text width=27mm] (projctx) at (61,49) {Conv1D $1\times1$\\$129\to32$ + GELU};
+\node[bx,text width=27mm] (tctx) at (99,49) {Hai khối TCN\\$d=1,2$ / $[32,400]$};
+\node[bx,text width=23mm] (outctx) at (137,49) {LN + Conv $1\times1$\\$32\to96$};
+\draw[ar] (inctx.east) -- (projctx.west);
+\draw[ar] (projctx.east) -- (tctx.west);
+\draw[ar] (tctx.east) -- (outctx.west);
+\node[bx,text width=26mm] (cnnfeat) at (27,68) {Đặc trưng CNN\\$Z_{\mathrm{CNN}}:[96,400]$};
+\node[bx,text width=30mm] (gainctx) at (102,64) {$gZ_{\mathrm{ctx}}:[96,400]$};
+\draw[ar] (outctx.south) -- (137,64) -- (gainctx.east);
+\node[circle,draw=black,minimum size=5mm,inner sep=0] (sumctx) at (65,68) {$+$};
+\draw[ar] (cnnfeat.east) -- (sumctx.west);
+\draw[ar] (gainctx.west) -- (65,64) -- (sumctx.north);
+\node[bx,text width=45mm] (mainctx) at (115,75) {TCN chính + head + sigmoid\\Xác suất té theo frame $p(t)$};
+\draw[ar] (sumctx.south) -- (65,75) -- (mainctx.west);
+\node[anchor=north west,align=left,text width=140mm,inner sep=0,font=\fontsize{7.2}{9}\selectfont] at (10,83)
+ {$g$ là hệ số học được, khởi tạo 0,1; \textbf{không phải trọng số ensemble 25\%}.
+ Nhánh này chỉ có trong 2/6 mô hình. LN: chuẩn hóa theo kênh; $d$: độ giãn tích chập.};
+\end{scope}
+\end{tikzpicture}
+\end{frame}

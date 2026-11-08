@@ -1,0 +1,822 @@
+{
+  "source": "notebooks\\experiments\\02_ignored_supervision.ipynb",
+  "source_sha256": "446cd2fbc63aaee301eca434eca3aa02966de31c1c6522c7de5b9869d5c1d87a",
+  "tables": [
+    {
+      "cell_index": 2,
+      "output_index": 1,
+      "rows": [
+        [
+          "",
+          "streams",
+          "frames",
+          "hours",
+          "evaluable",
+          "ignored"
+        ],
+        [
+          "split",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "train",
+          "13",
+          "1112735",
+          "6.1819",
+          "186",
+          "173"
+        ],
+        [
+          "val",
+          "5",
+          "368790",
+          "2.0488",
+          "67",
+          "52"
+        ]
+      ]
+    },
+    {
+      "cell_index": 2,
+      "output_index": 3,
+      "rows": [
+        [
+          "",
+          "train_paths",
+          "val_paths",
+          "shared_paths",
+          "overlapping_paths",
+          "train_union_s",
+          "val_union_s",
+          "overlap_union_s",
+          "val_source_overlap_pct"
+        ],
+        [
+          "kind",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "adl",
+          "90",
+          "30",
+          "0",
+          "0",
+          "8388.741",
+          "2644.000",
+          "0.0",
+          "0.0"
+        ],
+        [
+          "fall",
+          "359",
+          "119",
+          "0",
+          "0",
+          "4384.641",
+          "1525.436",
+          "0.0",
+          "0.0"
+        ],
+        [
+          "other",
+          "18",
+          "6",
+          "0",
+          "0",
+          "2036.000",
+          "679.000",
+          "0.0",
+          "0.0"
+        ]
+      ]
+    },
+    {
+      "cell_index": 4,
+      "output_index": 1,
+      "rows": [
+        [
+          "",
+          "ema_residual",
+          "frame_difference"
+        ],
+        [
+          "29171",
+          "0.000248",
+          "0.000033"
+        ],
+        [
+          "29444",
+          "0.000280",
+          "0.000105"
+        ],
+        [
+          "30722",
+          "0.000299",
+          "0.000116"
+        ]
+      ]
+    },
+    {
+      "cell_index": 8,
+      "output_index": 1,
+      "rows": [
+        [
+          "",
+          "test",
+          "status"
+        ],
+        [
+          "0",
+          "frame-to-time; stream edges; event across core...",
+          "PASS"
+        ],
+        [
+          "1",
+          "empty CSV and one-to-one matching",
+          "PASS"
+        ],
+        [
+          "2",
+          "evaluable first; ignore ±2 s; false alarm outside",
+          "PASS"
+        ],
+        [
+          "3",
+          "hysteresis; merge; minimum duration; score",
+          "PASS"
+        ],
+        [
+          "4",
+          "invalid probabilities rejected",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "cell_index": 8,
+      "output_index": 3,
+      "rows": [
+        [
+          "",
+          "source",
+          "mean_event_f1",
+          "f1@0.1",
+          "f1@0.3",
+          "f1@0.5",
+          "f1@0.7",
+          "tp@0.3",
+          "fp@0.3",
+          "fn@0.3",
+          "fa_per_hour@0.3",
+          "start_mae_s@0.3",
+          "start_median_abs_s@0.3",
+          "end_mae_s@0.3",
+          "ignored_predictions@0.3"
+        ],
+        [
+          "0",
+          "official_energy_sample",
+          "0.31509",
+          "0.35821",
+          "0.33831",
+          "0.24876",
+          "0.0597",
+          "34",
+          "100",
+          "33",
+          "48.80826",
+          "0.51647",
+          "0.32",
+          "0.39765",
+          "6"
+        ]
+      ]
+    },
+    {
+      "cell_index": 10,
+      "output_index": 1,
+      "rows": [
+        [
+          "effective_ignore",
+          "False",
+          "True"
+        ],
+        [
+          "fall_type",
+          "",
+          ""
+        ],
+        [
+          "Chute01",
+          "42",
+          "48"
+        ],
+        [
+          "Chute02",
+          "52",
+          "38"
+        ],
+        [
+          "Chute03",
+          "51",
+          "38"
+        ],
+        [
+          "Chute04",
+          "41",
+          "49"
+        ]
+      ]
+    },
+    {
+      "cell_index": 10,
+      "output_index": 2,
+      "rows": [
+        [
+          "",
+          "dataset",
+          "effective_ignore",
+          "quality",
+          "needs_review",
+          "events"
+        ],
+        [
+          "0",
+          "Dataset 1",
+          "False",
+          "normal",
+          "False",
+          "89"
+        ],
+        [
+          "1",
+          "Dataset 1",
+          "True",
+          "normal",
+          "True",
+          "31"
+        ],
+        [
+          "2",
+          "Dataset 2",
+          "False",
+          "normal",
+          "False",
+          "81"
+        ],
+        [
+          "3",
+          "Dataset 2",
+          "True",
+          "normal",
+          "True",
+          "38"
+        ],
+        [
+          "4",
+          "Dataset 3",
+          "False",
+          "normal",
+          "False",
+          "16"
+        ],
+        [
+          "5",
+          "Dataset 3",
+          "True",
+          "low",
+          "False",
+          "71"
+        ],
+        [
+          "6",
+          "Dataset 3",
+          "True",
+          "low",
+          "True",
+          "31"
+        ],
+        [
+          "7",
+          "Dataset 3",
+          "True",
+          "normal",
+          "True",
+          "2"
+        ]
+      ]
+    },
+    {
+      "cell_index": 10,
+      "output_index": 3,
+      "rows": [
+        [
+          "",
+          "frames"
+        ],
+        [
+          "frames",
+          "1112735"
+        ],
+        [
+          "original_positive_frames",
+          "18008"
+        ],
+        [
+          "original_negative_frames",
+          "1045333"
+        ],
+        [
+          "additional_ignored_only_positive_frames",
+          "14794"
+        ],
+        [
+          "overlap_evaluable_priority_frames",
+          "0"
+        ],
+        [
+          "padding_still_masked_frames",
+          "34600"
+        ]
+      ]
+    },
+    {
+      "cell_index": 10,
+      "output_index": 5,
+      "rows": [
+        [
+          "",
+          "",
+          "ignored_events",
+          "events_seen",
+          "mean_frame_coverage"
+        ],
+        [
+          "seed",
+          "fall_type",
+          "",
+          "",
+          ""
+        ],
+        [
+          "2027",
+          "Chute01",
+          "48",
+          "48",
+          "0.944257"
+        ],
+        [
+          "Chute02",
+          "38",
+          "38",
+          "0.941498"
+        ],
+        [
+          "Chute03",
+          "38",
+          "38",
+          "0.883838"
+        ],
+        [
+          "Chute04",
+          "49",
+          "49",
+          "0.918285"
+        ],
+        [
+          "3407",
+          "Chute01",
+          "48",
+          "48",
+          "0.962142"
+        ],
+        [
+          "Chute02",
+          "38",
+          "38",
+          "0.957752"
+        ],
+        [
+          "Chute03",
+          "38",
+          "38",
+          "0.911871"
+        ],
+        [
+          "Chute04",
+          "49",
+          "49",
+          "0.931213"
+        ]
+      ]
+    },
+    {
+      "cell_index": 10,
+      "output_index": 6,
+      "rows": [
+        [
+          "",
+          "test",
+          "status"
+        ],
+        [
+          "0",
+          "weight 0: same windows/input, label priority, ...",
+          "PASS"
+        ],
+        [
+          "1",
+          "weight 0.25: same windows/input, label priorit...",
+          "PASS"
+        ],
+        [
+          "2",
+          "weight 0.5: same windows/input, label priority...",
+          "PASS"
+        ],
+        [
+          "3",
+          "weight 1: same windows/input, label priority, ...",
+          "PASS"
+        ],
+        [
+          "4",
+          "train dataset rejects validation input",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "cell_index": 14,
+      "output_index": 1,
+      "rows": [
+        [
+          "",
+          "seed",
+          "ignored_weight",
+          "best_epoch",
+          "mean_event_f1",
+          "delta_mean_f1_pp",
+          "f1@0.5",
+          "tp@0.3",
+          "fp@0.3",
+          "fn@0.3",
+          "fa_per_hour@0.3"
+        ],
+        [
+          "0",
+          "2027",
+          "0.00",
+          "12",
+          "0.75058",
+          "0.00000",
+          "0.67133",
+          "55",
+          "21",
+          "12",
+          "10.24974"
+        ],
+        [
+          "1",
+          "2027",
+          "0.25",
+          "24",
+          "0.74341",
+          "-0.71775",
+          "0.63309",
+          "53",
+          "19",
+          "14",
+          "9.27357"
+        ],
+        [
+          "2",
+          "2027",
+          "0.50",
+          "14",
+          "0.73563",
+          "-1.49506",
+          "0.66207",
+          "55",
+          "23",
+          "12",
+          "11.22590"
+        ],
+        [
+          "3",
+          "2027",
+          "1.00",
+          "11",
+          "0.76259",
+          "1.20072",
+          "0.67626",
+          "54",
+          "18",
+          "13",
+          "8.78549"
+        ],
+        [
+          "4",
+          "3407",
+          "0.00",
+          "19",
+          "0.78431",
+          "0.00000",
+          "0.67647",
+          "56",
+          "13",
+          "11",
+          "6.34507"
+        ],
+        [
+          "5",
+          "3407",
+          "0.25",
+          "27",
+          "0.74023",
+          "-4.40838",
+          "0.64828",
+          "55",
+          "23",
+          "12",
+          "11.22590"
+        ],
+        [
+          "6",
+          "3407",
+          "0.50",
+          "30",
+          "0.74126",
+          "-4.30550",
+          "0.61538",
+          "56",
+          "20",
+          "11",
+          "9.76165"
+        ],
+        [
+          "7",
+          "3407",
+          "1.00",
+          "30",
+          "0.77295",
+          "-1.13669",
+          "0.63768",
+          "57",
+          "14",
+          "10",
+          "6.83316"
+        ]
+      ]
+    },
+    {
+      "cell_index": 14,
+      "output_index": 2,
+      "rows": [
+        [
+          "",
+          "ignored_weight",
+          "seeds",
+          "mean_event_f1",
+          "sd_across_seeds",
+          "mean_delta_f1_pp",
+          "min_delta_f1_pp",
+          "max_delta_f1_pp",
+          "mean_f1_at_05",
+          "mean_fa_per_hour"
+        ],
+        [
+          "0",
+          "0.00",
+          "2",
+          "0.76745",
+          "0.02385",
+          "0.00000",
+          "0.00000",
+          "0.00000",
+          "0.67390",
+          "8.29741"
+        ],
+        [
+          "1",
+          "0.25",
+          "2",
+          "0.74182",
+          "0.00225",
+          "-2.56307",
+          "-4.40838",
+          "-0.71775",
+          "0.64068",
+          "10.24974"
+        ],
+        [
+          "2",
+          "0.50",
+          "2",
+          "0.73845",
+          "0.00398",
+          "-2.90028",
+          "-4.30550",
+          "-1.49506",
+          "0.63873",
+          "10.49378"
+        ],
+        [
+          "3",
+          "1.00",
+          "2",
+          "0.76777",
+          "0.00732",
+          "0.03202",
+          "-1.13669",
+          "1.20072",
+          "0.65697",
+          "7.80932"
+        ]
+      ]
+    },
+    {
+      "cell_index": 14,
+      "output_index": 3,
+      "rows": [
+        [
+          "",
+          "seed",
+          "ignored_weight",
+          "tiou",
+          "fall_type",
+          "evaluable",
+          "tp",
+          "fn",
+          "recall"
+        ],
+        [
+          "0",
+          "2027",
+          "0.0",
+          "0.3",
+          "Chute01",
+          "14",
+          "11",
+          "3",
+          "0.7857"
+        ],
+        [
+          "1",
+          "2027",
+          "0.0",
+          "0.3",
+          "Chute02",
+          "19",
+          "19",
+          "0",
+          "1.0000"
+        ],
+        [
+          "2",
+          "2027",
+          "0.0",
+          "0.3",
+          "Chute03",
+          "20",
+          "19",
+          "1",
+          "0.9500"
+        ],
+        [
+          "3",
+          "2027",
+          "0.0",
+          "0.3",
+          "Chute04",
+          "14",
+          "6",
+          "8",
+          "0.4286"
+        ],
+        [
+          "4",
+          "2027",
+          "0.0",
+          "0.5",
+          "Chute01",
+          "14",
+          "9",
+          "5",
+          "0.6429"
+        ],
+        [
+          "...",
+          "...",
+          "...",
+          "...",
+          "...",
+          "...",
+          "...",
+          "...",
+          "..."
+        ],
+        [
+          "59",
+          "3407",
+          "1.0",
+          "0.3",
+          "Chute04",
+          "14",
+          "6",
+          "8",
+          "0.4286"
+        ],
+        [
+          "60",
+          "3407",
+          "1.0",
+          "0.5",
+          "Chute01",
+          "14",
+          "11",
+          "3",
+          "0.7857"
+        ],
+        [
+          "61",
+          "3407",
+          "1.0",
+          "0.5",
+          "Chute02",
+          "19",
+          "16",
+          "3",
+          "0.8421"
+        ],
+        [
+          "62",
+          "3407",
+          "1.0",
+          "0.5",
+          "Chute03",
+          "20",
+          "13",
+          "7",
+          "0.6500"
+        ],
+        [
+          "63",
+          "3407",
+          "1.0",
+          "0.5",
+          "Chute04",
+          "14",
+          "4",
+          "10",
+          "0.2857"
+        ]
+      ]
+    }
+  ],
+  "logs": [
+    "=== RUNTIME ===\nPython 3.13.16 | PyTorch 2.11.0+cu130 | CUDA 13.0 | device=cuda\nTesla T4\n\n=== STREAM VÀ NHÃN CHẤM ĐIỂM CHÍNH THỨC ===\n",
+    "\n=== TRÙNG NGUỒN GIỮA TRAIN / VAL ===\n",
+    "Không có đường dẫn nguồn dùng chung trong metadata.\nunion_s: thời gian nguồn duy nhất theo từng đường dẫn; không phải thời lượng stream.\nChồng đường dẫn/thời gian là bằng chứng metadata, chưa xác minh CIR giống từng frame.\nGiữ nguyên split chính thức; metadata nguồn chỉ dùng audit, không làm đầu vào mô hình.\nMục tiêu: mean event F1 tại tIoU 0.1 / 0.3 / 0.5, với ignore-flagged.\nArtifacts: /content/drive/MyDrive/ABC2027/training_studies/ignored_supervision_sessions/20261024T082758_427897Z\n",
+    "Kiểm tra fingerprint dữ liệu nguồn...\n[01/18] train_00 | build\n[02/18] train_01 | build\n[03/18] train_02 | build\n[04/18] train_03 | build\n[05/18] train_04 | build\n[06/18] train_05 | build\n[07/18] train_06 | build\n[08/18] train_07 | build\n[09/18] train_08 | build\n[10/18] train_09 | build\n[11/18] train_10 | build\n[12/18] train_11 | build\n[13/18] train_12 | build\n[14/18] val_00 | build\n[15/18] val_01 | build\n[16/18] val_02 | build\n[17/18] val_03 | build\n[18/18] val_04 | build\nRMS: fit train only | cache Drive: /content/drive/MyDrive/ABC2027/feature_caches/ema_delta_2cf05869aa02ec33d799\n",
+    "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)\n  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n",
+    "CNN–TCN: 327,213 tham số | val: 231 batches | forward/backward: PASS\nSmoke test không cập nhật weights; phần train tạo mô hình mới với seed 2027.\n",
+    "=== KIỂM TRA DECODER VÀ EVALUATOR BẰNG DỮ LIỆU TỔNG HỢP ===\n",
+    "\n=== SAMPLE SUBMISSION CHÍNH THỨC — VALIDATION ===\n",
+    "4546",
+    "=== TRAIN ONLY — NHÃN ĐƯỢC BỔ SUNG ===\n",
+    "=== ĐỘ PHỦ IGNORED DỰ KIẾN SAU TOÀN BỘ EPOCH — KHÔNG ĐỔI SAMPLING ===\n",
+    "Study: /content/drive/MyDrive/ABC2027/training_studies/ignored_supervision_2b7efe718c98a283516a\n8 runs × 30 epochs | D08 cố định\n",
+    "Train: 2,048 windows / 256 batches mỗi epoch | val: 231 batches | tối đa 30 epochs\n",
+    "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)\n  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n",
+    "s2027/w0 | E01 | loss=0.3506 | mean F1=0.4766 | F1@0.5=0.4096 | FA/h=58.57 | best=0.4766 (epoch 1) | 86.5 s *\ns2027/w0 | E02 | loss=0.2367 | mean F1=0.4271 | F1@0.5=0.2969 | FA/h=63.45 | best=0.4766 (epoch 1) | 78.1 s\ns2027/w0 | E03 | loss=0.1926 | mean F1=0.5098 | F1@0.5=0.3801 | FA/h=45.39 | best=0.5098 (epoch 3) | 78.6 s *\ns2027/w0 | E04 | loss=0.1604 | mean F1=0.5240 | F1@0.5=0.3682 | FA/h=38.07 | best=0.5240 (epoch 4) | 71.3 s *\ns2027/w0 | E05 | loss=0.1366 | mean F1=0.6976 | F1@0.5=0.5430 | FA/h=13.18 | best=0.6976 (epoch 5) | 72.2 s *\ns2027/w0 | E06 | loss=0.1098 | mean F1=0.6619 | F1@0.5=0.5180 | FA/h=12.20 | best=0.6976 (epoch 5) | 74.3 s\ns2027/w0 | E07 | loss=0.0825 | mean F1=0.7114 | F1@0.5=0.6040 | FA/h=13.67 | best=0.7114 (epoch 7) | 71.1 s *\ns2027/w0 | E08 | loss=0.0688 | mean F1=0.7015 | F1@0.5=0.6013 | FA/h=15.13 | best=0.7114 (epoch 7) | 72.1 s\ns2027/w0 | E09 | loss=0.0521 | mean F1=0.7183 | F1@0.5=0.5775 | FA/h=11.23 | best=0.7183 (epoch 9) | 72.5 s *\ns2027/w0 | E10 | loss=0.0481 | mean F1=0.7120 | F1@0.5=0.5986 | FA/h=13.18 | best=0.7183 (epoch 9) | 74.3 s\ns2027/w0 | E11 | loss=0.0287 | mean F1=0.7402 | F1@0.5=0.6483 | FA/h=11.23 | best=0.7402 (epoch 11) | 71.2 s *\ns2027/w0 | E12 | loss=0.0265 | mean F1=0.7506 | F1@0.5=0.6713 | FA/h=10.25 | best=0.7506 (epoch 12) | 73.8 s *\ns2027/w0 | E13 | loss=0.0198 | mean F1=0.7032 | F1@0.5=0.6027 | FA/h=12.69 | best=0.7506 (epoch 12) | 72.0 s\ns2027/w0 | E14 | loss=0.0133 | mean F1=0.7123 | F1@0.5=0.6164 | FA/h=12.20 | best=0.7506 (epoch 12) | 70.5 s\ns2027/w0 | E15 | loss=0.0148 | mean F1=0.6895 | F1@0.5=0.5890 | FA/h=13.18 | best=0.7506 (epoch 12) | 72.0 s\ns2027/w0 | E16 | loss=0.0164 | mean F1=0.7083 | F1@0.5=0.5972 | FA/h=11.23 | best=0.7506 (epoch 12) | 72.0 s\ns2027/w0 | E17 | loss=0.0141 | mean F1=0.6900 | F1@0.5=0.5874 | FA/h=12.20 | best=0.7506 (epoch 12) | 72.7 s\ns2027/w0 | E18 | loss=0.0090 | mean F1=0.6989 | F1@0.5=0.5931 | FA/h=12.20 | best=0.7506 (epoch 12) | 72.4 s\ns2027/w0 | E19 | loss=0.0092 | mean F1=0.6903 | F1@0.5=0.5816 | FA/h=11.23 | best=0.7506 (epoch 12) | 74.3 s\ns2027/w0 | E20 | loss=0.0088 | mean F1=0.6915 | F1@0.5=0.5821 | FA/h=9.27 | best=0.7506 (epoch 12) | 71.1 s\ns2027/w0 | E21 | loss=0.0067 | mean F1=0.6946 | F1@0.5=0.6014 | FA/h=12.20 | best=0.7506 (epoch 12) | 72.5 s\ns2027/w0 | E22 | loss=0.0054 | mean F1=0.7089 | F1@0.5=0.6056 | FA/h=11.23 | best=0.7506 (epoch 12) | 72.3 s\ns2027/w0 | E23 | loss=0.0063 | mean F1=0.7098 | F1@0.5=0.6187 | FA/h=10.25 | best=0.7506 (epoch 12) | 70.3 s\ns2027/w0 | E24 | loss=0.0056 | mean F1=0.7153 | F1@0.5=0.6131 | FA/h=9.27 | best=0.7506 (epoch 12) | 71.6 s\ns2027/w0 | E25 | loss=0.0039 | mean F1=0.6950 | F1@0.5=0.6099 | FA/h=11.71 | best=0.7506 (epoch 12) | 69.8 s\ns2027/w0 | E26 | loss=0.0040 | mean F1=0.7190 | F1@0.5=0.6429 | FA/h=10.74 | best=0.7506 (epoch 12) | 70.4 s\ns2027/w0 | E27 | loss=0.0034 | mean F1=0.7146 | F1@0.5=0.6187 | FA/h=10.25 | best=0.7506 (epoch 12) | 69.8 s\ns2027/w0 | E28 | loss=0.0032 | mean F1=0.7198 | F1@0.5=0.6232 | FA/h=9.76 | best=0.7506 (epoch 12) | 71.2 s\ns2027/w0 | E29 | loss=0.0031 | mean F1=0.7146 | F1@0.5=0.6187 | FA/h=10.25 | best=0.7506 (epoch 12) | 69.6 s\ns2027/w0 | E30 | loss=0.0040 | mean F1=0.7059 | F1@0.5=0.5882 | FA/h=9.27 | best=0.7506 (epoch 12) | 71.4 s\ns2027_iw0 | best E12 | mean F1=0.75058 | verify PASS\nTrain: 2,048 windows / 256 batches mỗi epoch | val: 231 batches | tối đa 30 epochs\n",
+    "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)\n  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n",
+    "s2027/w0.25 | E01 | loss=0.3531 | mean F1=0.4937 | F1@0.5=0.4184 | FA/h=53.69 | best=0.4937 (epoch 1) | 70.3 s *\ns2027/w0.25 | E02 | loss=0.2380 | mean F1=0.4117 | F1@0.5=0.2550 | FA/h=62.47 | best=0.4937 (epoch 1) | 69.3 s\ns2027/w0.25 | E03 | loss=0.1994 | mean F1=0.4833 | F1@0.5=0.3833 | FA/h=54.18 | best=0.4937 (epoch 1) | 74.3 s\ns2027/w0.25 | E04 | loss=0.1723 | mean F1=0.4735 | F1@0.5=0.2897 | FA/h=44.90 | best=0.4937 (epoch 1) | 72.2 s\ns2027/w0.25 | E05 | loss=0.1363 | mean F1=0.6387 | F1@0.5=0.5150 | FA/h=20.99 | best=0.6387 (epoch 5) | 73.4 s *\ns2027/w0.25 | E06 | loss=0.1149 | mean F1=0.6537 | F1@0.5=0.5455 | FA/h=18.55 | best=0.6537 (epoch 6) | 73.8 s *\ns2027/w0.25 | E07 | loss=0.0812 | mean F1=0.6926 | F1@0.5=0.6104 | FA/h=16.11 | best=0.6926 (epoch 7) | 74.3 s *\ns2027/w0.25 | E08 | loss=0.0781 | mean F1=0.6286 | F1@0.5=0.5600 | FA/h=24.89 | best=0.6926 (epoch 7) | 70.8 s\ns2027/w0.25 | E09 | loss=0.0527 | mean F1=0.7111 | F1@0.5=0.6400 | FA/h=14.64 | best=0.7111 (epoch 9) | 72.2 s *\ns2027/w0.25 | E10 | loss=0.0460 | mean F1=0.7059 | F1@0.5=0.6144 | FA/h=15.13 | best=0.7111 (epoch 9) | 71.5 s\ns2027/w0.25 | E11 | loss=0.0285 | mean F1=0.7392 | F1@0.5=0.6667 | FA/h=12.69 | best=0.7392 (epoch 11) | 74.1 s *\ns2027/w0.25 | E12 | loss=0.0274 | mean F1=0.7204 | F1@0.5=0.6174 | FA/h=13.18 | best=0.7392 (epoch 11) | 73.1 s\ns2027/w0.25 | E13 | loss=0.0235 | mean F1=0.6667 | F1@0.5=0.5306 | FA/h=14.15 | best=0.7392 (epoch 11) | 72.5 s\ns2027/w0.25 | E14 | loss=0.0179 | mean F1=0.7256 | F1@0.5=0.6122 | FA/h=12.20 | best=0.7392 (epoch 11) | 71.8 s\ns2027/w0.25 | E15 | loss=0.0171 | mean F1=0.6380 | F1@0.5=0.5276 | FA/h=21.48 | best=0.7392 (epoch 11) | 73.0 s\ns2027/w0.25 | E16 | loss=0.0197 | mean F1=0.7366 | F1@0.5=0.6434 | FA/h=11.23 | best=0.7392 (epoch 11) | 72.3 s\ns2027/w0.25 | E17 | loss=0.0146 | mean F1=0.6900 | F1@0.5=0.5734 | FA/h=12.69 | best=0.7392 (epoch 11) | 72.9 s\ns2027/w0.25 | E18 | loss=0.0134 | mean F1=0.7169 | F1@0.5=0.6027 | FA/h=12.20 | best=0.7392 (epoch 11) | 75.1 s\ns2027/w0.25 | E19 | loss=0.0115 | mean F1=0.6989 | F1@0.5=0.6069 | FA/h=12.69 | best=0.7392 (epoch 11) | 74.5 s\ns2027/w0.25 | E20 | loss=0.0087 | mean F1=0.7381 | F1@0.5=0.6286 | FA/h=9.76 | best=0.7392 (epoch 11) | 70.2 s\ns2027/w0.25 | E21 | loss=0.0086 | mean F1=0.7215 | F1@0.5=0.6301 | FA/h=12.20 | best=0.7392 (epoch 11) | 74.2 s\ns2027/w0.25 | E22 | loss=0.0078 | mean F1=0.7194 | F1@0.5=0.6043 | FA/h=10.25 | best=0.7392 (epoch 11) | 75.5 s\ns2027/w0.25 | E23 | loss=0.0080 | mean F1=0.7126 | F1@0.5=0.6069 | FA/h=12.20 | best=0.7392 (epoch 11) | 73.7 s\ns2027/w0.25 | E24 | loss=0.0078 | mean F1=0.7434 | F1@0.5=0.6331 | FA/h=9.27 | best=0.7434 (epoch 24) | 78.8 s *\ns2027/w0.25 | E25 | loss=0.0075 | mean F1=0.7269 | F1@0.5=0.6389 | FA/h=11.71 | best=0.7434 (epoch 24) | 77.5 s\ns2027/w0.25 | E26 | loss=0.0054 | mean F1=0.7324 | F1@0.5=0.6338 | FA/h=10.74 | best=0.7434 (epoch 24) | 77.5 s\ns2027/w0.25 | E27 | loss=0.0058 | mean F1=0.7319 | F1@0.5=0.6294 | FA/h=10.74 | best=0.7434 (epoch 24) | 78.3 s\ns2027/w0.25 | E28 | loss=0.0051 | mean F1=0.7329 | F1@0.5=0.6241 | FA/h=10.74 | best=0.7434 (epoch 24) | 77.5 s\ns2027/w0.25 | E29 | loss=0.0056 | mean F1=0.7324 | F1@0.5=0.6338 | FA/h=10.74 | best=0.7434 (epoch 24) | 78.0 s\ns2027/w0.25 | E30 | loss=0.0065 | mean F1=0.7269 | F1@0.5=0.6250 | FA/h=11.71 | best=0.7434 (epoch 24) | 77.6 s\ns2027_iw0.25 | best E24 | mean F1=0.74341 | verify PASS\nTrain: 2,048 windows / 256 batches mỗi epoch | val: 231 batches | tối đa 30 epochs\n",
+    "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)\n  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n",
+    "s2027/w0.5 | E01 | loss=0.3553 | mean F1=0.4937 | F1@0.5=0.4184 | FA/h=53.69 | best=0.4937 (epoch 1) | 74.2 s *\ns2027/w0.5 | E02 | loss=0.2440 | mean F1=0.4080 | F1@0.5=0.2320 | FA/h=61.50 | best=0.4937 (epoch 1) | 71.0 s\ns2027/w0.5 | E03 | loss=0.2066 | mean F1=0.4738 | F1@0.5=0.3636 | FA/h=55.15 | best=0.4937 (epoch 1) | 75.3 s\ns2027/w0.5 | E04 | loss=0.1814 | mean F1=0.5694 | F1@0.5=0.4167 | FA/h=32.21 | best=0.5694 (epoch 4) | 73.6 s *\ns2027/w0.5 | E05 | loss=0.1430 | mean F1=0.6709 | F1@0.5=0.5605 | FA/h=17.08 | best=0.6709 (epoch 5) | 76.3 s *\ns2027/w0.5 | E06 | loss=0.1229 | mean F1=0.6624 | F1@0.5=0.4872 | FA/h=16.59 | best=0.6709 (epoch 5) | 79.4 s\ns2027/w0.5 | E07 | loss=0.0941 | mean F1=0.7011 | F1@0.5=0.6194 | FA/h=16.11 | best=0.7011 (epoch 7) | 77.6 s *\ns2027/w0.5 | E08 | loss=0.0852 | mean F1=0.7320 | F1@0.5=0.6405 | FA/h=13.67 | best=0.7320 (epoch 8) | 73.4 s *\ns2027/w0.5 | E09 | loss=0.0573 | mean F1=0.7064 | F1@0.5=0.5960 | FA/h=13.18 | best=0.7320 (epoch 8) | 74.0 s\ns2027/w0.5 | E10 | loss=0.0590 | mean F1=0.7051 | F1@0.5=0.6282 | FA/h=16.11 | best=0.7320 (epoch 8) | 74.0 s\ns2027/w0.5 | E11 | loss=0.0322 | mean F1=0.7018 | F1@0.5=0.6053 | FA/h=14.15 | best=0.7320 (epoch 8) | 70.8 s\ns2027/w0.5 | E12 | loss=0.0340 | mean F1=0.6709 | F1@0.5=0.5641 | FA/h=17.57 | best=0.7320 (epoch 8) | 73.7 s\ns2027/w0.5 | E13 | loss=0.0263 | mean F1=0.6972 | F1@0.5=0.6013 | FA/h=15.13 | best=0.7320 (epoch 8) | 72.6 s\ns2027/w0.5 | E14 | loss=0.0231 | mean F1=0.7356 | F1@0.5=0.6621 | FA/h=11.23 | best=0.7356 (epoch 14) | 73.0 s *\ns2027/w0.5 | E15 | loss=0.0220 | mean F1=0.7022 | F1@0.5=0.6400 | FA/h=14.64 | best=0.7356 (epoch 14) | 75.3 s\ns2027/w0.5 | E16 | loss=0.0191 | mean F1=0.6886 | F1@0.5=0.6053 | FA/h=15.13 | best=0.7356 (epoch 14) | 72.9 s\ns2027/w0.5 | E17 | loss=0.0153 | mean F1=0.6937 | F1@0.5=0.5541 | FA/h=13.67 | best=0.7356 (epoch 14) | 74.8 s\ns2027/w0.5 | E18 | loss=0.0169 | mean F1=0.6753 | F1@0.5=0.5584 | FA/h=15.62 | best=0.7356 (epoch 14) | 80.0 s\ns2027/w0.5 | E19 | loss=0.0127 | mean F1=0.7083 | F1@0.5=0.6111 | FA/h=12.20 | best=0.7356 (epoch 14) | 75.6 s\ns2027/w0.5 | E20 | loss=0.0123 | mean F1=0.7029 | F1@0.5=0.5986 | FA/h=13.18 | best=0.7356 (epoch 14) | 74.7 s\ns2027/w0.5 | E21 | loss=0.0097 | mean F1=0.7162 | F1@0.5=0.6351 | FA/h=13.67 | best=0.7356 (epoch 14) | 77.3 s\ns2027/w0.5 | E22 | loss=0.0085 | mean F1=0.7029 | F1@0.5=0.5986 | FA/h=12.69 | best=0.7356 (epoch 14) | 76.1 s\ns2027/w0.5 | E23 | loss=0.0086 | mean F1=0.6802 | F1@0.5=0.5811 | FA/h=14.15 | best=0.7356 (epoch 14) | 72.7 s\ns2027/w0.5 | E24 | loss=0.0083 | mean F1=0.6950 | F1@0.5=0.5957 | FA/h=11.23 | best=0.7356 (epoch 14) | 74.2 s\ns2027/w0.5 | E25 | loss=0.0079 | mean F1=0.7037 | F1@0.5=0.5972 | FA/h=11.71 | best=0.7356 (epoch 14) | 73.7 s\ns2027/w0.5 | E26 | loss=0.0071 | mean F1=0.7032 | F1@0.5=0.6027 | FA/h=12.69 | best=0.7356 (epoch 14) | 72.3 s\ns2027/w0.5 | E27 | loss=0.0074 | mean F1=0.6941 | F1@0.5=0.5890 | FA/h=12.69 | best=0.7356 (epoch 14) | 75.0 s\ns2027/w0.5 | E28 | loss=0.0056 | mean F1=0.6892 | F1@0.5=0.5946 | FA/h=13.67 | best=0.7356 (epoch 14) | 76.7 s\ns2027/w0.5 | E29 | loss=0.0072 | mean F1=0.6991 | F1@0.5=0.6250 | FA/h=12.69 | best=0.7356 (epoch 14) | 70.4 s\ns2027/w0.5 | E30 | loss=0.0067 | mean F1=0.7040 | F1@0.5=0.6154 | FA/h=11.71 | best=0.7356 (epoch 14) | 76.9 s\ns2027_iw0.5 | best E14 | mean F1=0.73563 | verify PASS\nTrain: 2,048 windows / 256 batches mỗi epoch | val: 231 batches | tối đa 30 epochs\n",
+    "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)\n  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n",
+    "s2027/w1 | E01 | loss=0.3601 | mean F1=0.4841 | F1@0.5=0.3983 | FA/h=54.67 | best=0.4841 (epoch 1) | 72.9 s *\ns2027/w1 | E02 | loss=0.2499 | mean F1=0.3691 | F1@0.5=0.1641 | FA/h=65.89 | best=0.4841 (epoch 1) | 71.6 s\ns2027/w1 | E03 | loss=0.2028 | mean F1=0.5438 | F1@0.5=0.4608 | FA/h=43.44 | best=0.5438 (epoch 3) | 79.2 s *\ns2027/w1 | E04 | loss=0.1746 | mean F1=0.5423 | F1@0.5=0.3731 | FA/h=34.65 | best=0.5438 (epoch 3) | 74.7 s\ns2027/w1 | E05 | loss=0.1393 | mean F1=0.6626 | F1@0.5=0.5802 | FA/h=20.01 | best=0.6626 (epoch 5) | 71.6 s *\ns2027/w1 | E06 | loss=0.1180 | mean F1=0.6667 | F1@0.5=0.5563 | FA/h=16.59 | best=0.6667 (epoch 6) | 72.3 s *\ns2027/w1 | E07 | loss=0.0845 | mean F1=0.6930 | F1@0.5=0.6184 | FA/h=15.62 | best=0.6930 (epoch 7) | 73.4 s *\ns2027/w1 | E08 | loss=0.0724 | mean F1=0.7078 | F1@0.5=0.6164 | FA/h=13.18 | best=0.7078 (epoch 8) | 70.2 s *\ns2027/w1 | E09 | loss=0.0605 | mean F1=0.6667 | F1@0.5=0.5644 | FA/h=20.50 | best=0.7078 (epoch 8) | 77.2 s\ns2027/w1 | E10 | loss=0.0545 | mean F1=0.6933 | F1@0.5=0.6000 | FA/h=15.62 | best=0.7078 (epoch 8) | 74.4 s\ns2027/w1 | E11 | loss=0.0375 | mean F1=0.7626 | F1@0.5=0.6763 | FA/h=8.79 | best=0.7626 (epoch 11) | 70.0 s *\ns2027/w1 | E12 | loss=0.0287 | mean F1=0.7347 | F1@0.5=0.6531 | FA/h=12.20 | best=0.7626 (epoch 11) | 76.5 s\ns2027/w1 | E13 | loss=0.0299 | mean F1=0.6857 | F1@0.5=0.5857 | FA/h=12.69 | best=0.7626 (epoch 11) | 76.2 s\ns2027/w1 | E14 | loss=0.0254 | mean F1=0.7264 | F1@0.5=0.6483 | FA/h=12.20 | best=0.7626 (epoch 11) | 72.8 s\ns2027/w1 | E15 | loss=0.0194 | mean F1=0.6800 | F1@0.5=0.6000 | FA/h=15.62 | best=0.7626 (epoch 11) | 76.5 s\ns2027/w1 | E16 | loss=0.0177 | mean F1=0.6846 | F1@0.5=0.5772 | FA/h=15.13 | best=0.7626 (epoch 11) | 73.3 s\ns2027/w1 | E17 | loss=0.0194 | mean F1=0.6851 | F1@0.5=0.5793 | FA/h=13.67 | best=0.7626 (epoch 11) | 71.2 s\ns2027/w1 | E18 | loss=0.0189 | mean F1=0.6808 | F1@0.5=0.5915 | FA/h=13.18 | best=0.7626 (epoch 11) | 72.8 s\ns2027/w1 | E19 | loss=0.0162 | mean F1=0.6952 | F1@0.5=0.6000 | FA/h=11.71 | best=0.7626 (epoch 11) | 73.2 s\ns2027/w1 | E20 | loss=0.0135 | mean F1=0.7037 | F1@0.5=0.5972 | FA/h=12.69 | best=0.7626 (epoch 11) | 70.2 s\ns2027/w1 | E21 | loss=0.0114 | mean F1=0.6797 | F1@0.5=0.6013 | FA/h=16.59 | best=0.7626 (epoch 11) | 75.1 s\ns2027/w1 | E22 | loss=0.0097 | mean F1=0.6897 | F1@0.5=0.5931 | FA/h=13.67 | best=0.7626 (epoch 11) | 76.6 s\ns2027/w1 | E23 | loss=0.0088 | mean F1=0.7290 | F1@0.5=0.6187 | FA/h=9.27 | best=0.7626 (epoch 11) | 71.7 s\ns2027/w1 | E24 | loss=0.0081 | mean F1=0.7363 | F1@0.5=0.6418 | FA/h=8.30 | best=0.7626 (epoch 11) | 75.1 s\ns2027/w1 | E25 | loss=0.0083 | mean F1=0.7238 | F1@0.5=0.6143 | FA/h=10.25 | best=0.7626 (epoch 11) | 72.6 s\ns2027/w1 | E26 | loss=0.0074 | mean F1=0.7176 | F1@0.5=0.6250 | FA/h=12.20 | best=0.7626 (epoch 11) | 74.6 s\ns2027/w1 | E27 | loss=0.0093 | mean F1=0.7183 | F1@0.5=0.6197 | FA/h=11.23 | best=0.7626 (epoch 11) | 77.1 s\ns2027/w1 | E28 | loss=0.0062 | mean F1=0.7075 | F1@0.5=0.6259 | FA/h=13.18 | best=0.7626 (epoch 11) | 75.3 s\ns2027/w1 | E29 | loss=0.0079 | mean F1=0.7230 | F1@0.5=0.6338 | FA/h=10.74 | best=0.7626 (epoch 11) | 71.1 s\ns2027/w1 | E30 | loss=0.0085 | mean F1=0.7126 | F1@0.5=0.6207 | FA/h=12.20 | best=0.7626 (epoch 11) | 76.3 s\ns2027_iw1 | best E11 | mean F1=0.76259 | verify PASS\nTrain: 2,048 windows / 256 batches mỗi epoch | val: 231 batches | tối đa 30 epochs\n",
+    "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)\n  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n",
+    "s3407/w0 | E01 | loss=0.3467 | mean F1=0.3424 | F1@0.5=0.2538 | FA/h=99.08 | best=0.3424 (epoch 1) | 74.4 s *\ns3407/w0 | E02 | loss=0.2676 | mean F1=0.4577 | F1@0.5=0.3413 | FA/h=59.06 | best=0.4577 (epoch 2) | 76.3 s *\ns3407/w0 | E03 | loss=0.2061 | mean F1=0.4667 | F1@0.5=0.3485 | FA/h=55.64 | best=0.4667 (epoch 3) | 79.1 s *\ns3407/w0 | E04 | loss=0.1837 | mean F1=0.5224 | F1@0.5=0.3654 | FA/h=39.53 | best=0.5224 (epoch 4) | 75.8 s *\ns3407/w0 | E05 | loss=0.1460 | mean F1=0.6108 | F1@0.5=0.5140 | FA/h=26.84 | best=0.6108 (epoch 5) | 74.1 s *\ns3407/w0 | E06 | loss=0.1228 | mean F1=0.6107 | F1@0.5=0.4809 | FA/h=27.82 | best=0.6108 (epoch 5) | 75.4 s\ns3407/w0 | E07 | loss=0.1023 | mean F1=0.7068 | F1@0.5=0.5783 | FA/h=18.06 | best=0.7068 (epoch 7) | 74.2 s *\ns3407/w0 | E08 | loss=0.0724 | mean F1=0.7006 | F1@0.5=0.6115 | FA/h=16.11 | best=0.7068 (epoch 7) | 76.8 s\ns3407/w0 | E09 | loss=0.0577 | mean F1=0.6921 | F1@0.5=0.5732 | FA/h=16.59 | best=0.7068 (epoch 7) | 75.8 s\ns3407/w0 | E10 | loss=0.0413 | mean F1=0.7004 | F1@0.5=0.6076 | FA/h=17.08 | best=0.7068 (epoch 7) | 73.6 s\ns3407/w0 | E11 | loss=0.0285 | mean F1=0.7011 | F1@0.5=0.6065 | FA/h=15.13 | best=0.7068 (epoch 7) | 74.2 s\ns3407/w0 | E12 | loss=0.0249 | mean F1=0.7211 | F1@0.5=0.6122 | FA/h=12.20 | best=0.7211 (epoch 12) | 80.5 s *\ns3407/w0 | E13 | loss=0.0173 | mean F1=0.7448 | F1@0.5=0.6483 | FA/h=10.74 | best=0.7448 (epoch 13) | 73.4 s *\ns3407/w0 | E14 | loss=0.0174 | mean F1=0.7059 | F1@0.5=0.6144 | FA/h=14.64 | best=0.7448 (epoch 13) | 72.0 s\ns3407/w0 | E15 | loss=0.0181 | mean F1=0.7310 | F1@0.5=0.6207 | FA/h=11.23 | best=0.7448 (epoch 13) | 73.5 s\ns3407/w0 | E16 | loss=0.0132 | mean F1=0.7530 | F1@0.5=0.6475 | FA/h=8.30 | best=0.7530 (epoch 16) | 74.3 s *\ns3407/w0 | E17 | loss=0.0112 | mean F1=0.7512 | F1@0.5=0.6716 | FA/h=7.81 | best=0.7530 (epoch 16) | 71.6 s\ns3407/w0 | E18 | loss=0.0101 | mean F1=0.7633 | F1@0.5=0.6522 | FA/h=7.81 | best=0.7633 (epoch 18) | 76.6 s *\ns3407/w0 | E19 | loss=0.0067 | mean F1=0.7843 | F1@0.5=0.6765 | FA/h=6.35 | best=0.7843 (epoch 19) | 74.9 s *\ns3407/w0 | E20 | loss=0.0073 | mean F1=0.7374 | F1@0.5=0.6364 | FA/h=7.81 | best=0.7843 (epoch 19) | 75.3 s\ns3407/w0 | E21 | loss=0.0070 | mean F1=0.7778 | F1@0.5=0.6522 | FA/h=7.32 | best=0.7843 (epoch 19) | 75.0 s\ns3407/w0 | E22 | loss=0.0048 | mean F1=0.7626 | F1@0.5=0.6667 | FA/h=6.83 | best=0.7843 (epoch 19) | 77.6 s\ns3407/w0 | E23 | loss=0.0043 | mean F1=0.7786 | F1@0.5=0.6861 | FA/h=7.32 | best=0.7843 (epoch 19) | 77.0 s\ns3407/w0 | E24 | loss=0.0037 | mean F1=0.7549 | F1@0.5=0.6324 | FA/h=7.32 | best=0.7843 (epoch 19) | 81.3 s\ns3407/w0 | E25 | loss=0.0035 | mean F1=0.7536 | F1@0.5=0.6377 | FA/h=8.30 | best=0.7843 (epoch 19) | 79.5 s\ns3407/w0 | E26 | loss=0.0049 | mean F1=0.7562 | F1@0.5=0.6119 | FA/h=6.35 | best=0.7843 (epoch 19) | 76.7 s\ns3407/w0 | E27 | loss=0.0032 | mean F1=0.7633 | F1@0.5=0.6522 | FA/h=8.30 | best=0.7843 (epoch 19) | 80.1 s\ns3407/w0 | E28 | loss=0.0029 | mean F1=0.7662 | F1@0.5=0.6716 | FA/h=6.83 | best=0.7843 (epoch 19) | 77.3 s\ns3407/w0 | E29 | loss=0.0028 | mean F1=0.7662 | F1@0.5=0.6418 | FA/h=6.35 | best=0.7843 (epoch 19) | 80.1 s\ns3407/w0 | E30 | loss=0.0032 | mean F1=0.7820 | F1@0.5=0.6767 | FA/h=6.35 | best=0.7843 (epoch 19) | 82.6 s\ns3407_iw0 | best E19 | mean F1=0.78431 | verify PASS\nTrain: 2,048 windows / 256 batches mỗi epoch | val: 231 batches | tối đa 30 epochs\n",
+    "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)\n  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n",
+    "s3407/w0.25 | E01 | loss=0.3476 | mean F1=0.3060 | F1@0.5=0.2240 | FA/h=116.65 | best=0.3060 (epoch 1) | 79.0 s *\ns3407/w0.25 | E02 | loss=0.2711 | mean F1=0.4444 | F1@0.5=0.3178 | FA/h=61.99 | best=0.4444 (epoch 2) | 79.3 s *\ns3407/w0.25 | E03 | loss=0.2061 | mean F1=0.4348 | F1@0.5=0.2984 | FA/h=59.55 | best=0.4444 (epoch 2) | 79.9 s\ns3407/w0.25 | E04 | loss=0.1838 | mean F1=0.4963 | F1@0.5=0.3408 | FA/h=45.88 | best=0.4963 (epoch 4) | 79.2 s *\ns3407/w0.25 | E05 | loss=0.1406 | mean F1=0.6092 | F1@0.5=0.5402 | FA/h=26.36 | best=0.6092 (epoch 5) | 78.8 s *\ns3407/w0.25 | E06 | loss=0.1253 | mean F1=0.5751 | F1@0.5=0.4396 | FA/h=29.77 | best=0.6092 (epoch 5) | 79.0 s\ns3407/w0.25 | E07 | loss=0.0993 | mean F1=0.6667 | F1@0.5=0.5590 | FA/h=19.04 | best=0.6667 (epoch 7) | 80.2 s *\ns3407/w0.25 | E08 | loss=0.0829 | mean F1=0.6923 | F1@0.5=0.5513 | FA/h=16.11 | best=0.6923 (epoch 8) | 78.8 s *\ns3407/w0.25 | E09 | loss=0.0708 | mean F1=0.6505 | F1@0.5=0.5576 | FA/h=20.50 | best=0.6923 (epoch 8) | 80.1 s\ns3407/w0.25 | E10 | loss=0.0471 | mean F1=0.6756 | F1@0.5=0.5235 | FA/h=13.67 | best=0.6923 (epoch 8) | 78.0 s\ns3407/w0.25 | E11 | loss=0.0350 | mean F1=0.6625 | F1@0.5=0.5625 | FA/h=18.55 | best=0.6923 (epoch 8) | 79.0 s\ns3407/w0.25 | E12 | loss=0.0290 | mean F1=0.6889 | F1@0.5=0.5733 | FA/h=14.15 | best=0.6923 (epoch 8) | 80.7 s\ns3407/w0.25 | E13 | loss=0.0218 | mean F1=0.6980 | F1@0.5=0.5906 | FA/h=13.18 | best=0.6980 (epoch 13) | 78.2 s *\ns3407/w0.25 | E14 | loss=0.0254 | mean F1=0.6753 | F1@0.5=0.5455 | FA/h=16.11 | best=0.6980 (epoch 13) | 77.4 s\ns3407/w0.25 | E15 | loss=0.0196 | mean F1=0.7067 | F1@0.5=0.5867 | FA/h=13.67 | best=0.7067 (epoch 15) | 77.7 s *\ns3407/w0.25 | E16 | loss=0.0162 | mean F1=0.7069 | F1@0.5=0.6040 | FA/h=12.69 | best=0.7069 (epoch 16) | 77.5 s *\ns3407/w0.25 | E17 | loss=0.0155 | mean F1=0.7176 | F1@0.5=0.6250 | FA/h=11.71 | best=0.7176 (epoch 17) | 77.8 s *\ns3407/w0.25 | E18 | loss=0.0109 | mean F1=0.7126 | F1@0.5=0.6345 | FA/h=12.69 | best=0.7176 (epoch 17) | 80.5 s\ns3407/w0.25 | E19 | loss=0.0140 | mean F1=0.6984 | F1@0.5=0.5986 | FA/h=13.67 | best=0.7176 (epoch 17) | 79.2 s\ns3407/w0.25 | E20 | loss=0.0125 | mean F1=0.7042 | F1@0.5=0.5775 | FA/h=11.23 | best=0.7176 (epoch 17) | 77.8 s\ns3407/w0.25 | E21 | loss=0.0112 | mean F1=0.7324 | F1@0.5=0.6338 | FA/h=10.74 | best=0.7324 (epoch 21) | 79.9 s *\ns3407/w0.25 | E22 | loss=0.0067 | mean F1=0.7075 | F1@0.5=0.6122 | FA/h=13.18 | best=0.7324 (epoch 21) | 78.6 s\ns3407/w0.25 | E23 | loss=0.0069 | mean F1=0.7179 | F1@0.5=0.6154 | FA/h=11.23 | best=0.7324 (epoch 21) | 77.1 s\ns3407/w0.25 | E24 | loss=0.0052 | mean F1=0.7179 | F1@0.5=0.6154 | FA/h=11.23 | best=0.7324 (epoch 21) | 78.3 s\ns3407/w0.25 | E25 | loss=0.0053 | mean F1=0.6982 | F1@0.5=0.5811 | FA/h=13.18 | best=0.7324 (epoch 21) | 78.9 s\ns3407/w0.25 | E26 | loss=0.0077 | mean F1=0.7114 | F1@0.5=0.6174 | FA/h=13.18 | best=0.7324 (epoch 21) | 76.9 s\ns3407/w0.25 | E27 | loss=0.0060 | mean F1=0.7402 | F1@0.5=0.6483 | FA/h=11.23 | best=0.7402 (epoch 27) | 80.4 s *\ns3407/w0.25 | E28 | loss=0.0053 | mean F1=0.7034 | F1@0.5=0.6069 | FA/h=12.69 | best=0.7402 (epoch 27) | 76.9 s\ns3407/w0.25 | E29 | loss=0.0050 | mean F1=0.7083 | F1@0.5=0.6111 | FA/h=12.20 | best=0.7402 (epoch 27) | 77.6 s\ns3407/w0.25 | E30 | loss=0.0044 | mean F1=0.7078 | F1@0.5=0.6164 | FA/h=13.18 | best=0.7402 (epoch 27) | 80.6 s\ns3407_iw0.25 | best E27 | mean F1=0.74023 | verify PASS\nTrain: 2,048 windows / 256 batches mỗi epoch | val: 231 batches | tối đa 30 epochs\n",
+    "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)\n  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n",
+    "s3407/w0.5 | E01 | loss=0.3488 | mean F1=0.3015 | F1@0.5=0.2180 | FA/h=117.63 | best=0.3015 (epoch 1) | 77.4 s *\ns3407/w0.5 | E02 | loss=0.2753 | mean F1=0.4370 | F1@0.5=0.3296 | FA/h=66.38 | best=0.4370 (epoch 2) | 77.8 s *\ns3407/w0.5 | E03 | loss=0.2101 | mean F1=0.4147 | F1@0.5=0.2923 | FA/h=65.89 | best=0.4370 (epoch 2) | 80.0 s\ns3407/w0.5 | E04 | loss=0.1915 | mean F1=0.4827 | F1@0.5=0.3077 | FA/h=45.88 | best=0.4827 (epoch 4) | 78.6 s *\ns3407/w0.5 | E05 | loss=0.1523 | mean F1=0.5985 | F1@0.5=0.5114 | FA/h=26.84 | best=0.5985 (epoch 5) | 78.1 s *\ns3407/w0.5 | E06 | loss=0.1239 | mean F1=0.5295 | F1@0.5=0.4019 | FA/h=41.00 | best=0.5985 (epoch 5) | 79.0 s\ns3407/w0.5 | E07 | loss=0.1049 | mean F1=0.6874 | F1@0.5=0.5590 | FA/h=17.57 | best=0.6874 (epoch 7) | 79.7 s *\ns3407/w0.5 | E08 | loss=0.0800 | mean F1=0.7000 | F1@0.5=0.5750 | FA/h=16.59 | best=0.7000 (epoch 8) | 77.0 s *\ns3407/w0.5 | E09 | loss=0.0683 | mean F1=0.6041 | F1@0.5=0.5304 | FA/h=28.80 | best=0.7000 (epoch 8) | 79.5 s\ns3407/w0.5 | E10 | loss=0.0518 | mean F1=0.6900 | F1@0.5=0.6014 | FA/h=11.71 | best=0.7000 (epoch 8) | 78.1 s\ns3407/w0.5 | E11 | loss=0.0375 | mean F1=0.6928 | F1@0.5=0.5882 | FA/h=15.13 | best=0.7000 (epoch 8) | 79.5 s\ns3407/w0.5 | E12 | loss=0.0321 | mean F1=0.6499 | F1@0.5=0.5157 | FA/h=17.57 | best=0.7000 (epoch 8) | 80.1 s\ns3407/w0.5 | E13 | loss=0.0221 | mean F1=0.6353 | F1@0.5=0.4698 | FA/h=14.64 | best=0.7000 (epoch 8) | 77.9 s\ns3407/w0.5 | E14 | loss=0.0294 | mean F1=0.6754 | F1@0.5=0.5658 | FA/h=15.62 | best=0.7000 (epoch 8) | 77.2 s\ns3407/w0.5 | E15 | loss=0.0243 | mean F1=0.7281 | F1@0.5=0.6184 | FA/h=12.69 | best=0.7281 (epoch 15) | 80.7 s *\ns3407/w0.5 | E16 | loss=0.0187 | mean F1=0.6885 | F1@0.5=0.5621 | FA/h=14.15 | best=0.7281 (epoch 15) | 77.6 s\ns3407/w0.5 | E17 | loss=0.0157 | mean F1=0.6898 | F1@0.5=0.5694 | FA/h=12.20 | best=0.7281 (epoch 15) | 78.0 s\ns3407/w0.5 | E18 | loss=0.0117 | mean F1=0.6897 | F1@0.5=0.5655 | FA/h=12.69 | best=0.7281 (epoch 15) | 80.3 s\ns3407/w0.5 | E19 | loss=0.0145 | mean F1=0.7356 | F1@0.5=0.6069 | FA/h=10.25 | best=0.7356 (epoch 19) | 77.9 s *\ns3407/w0.5 | E20 | loss=0.0128 | mean F1=0.6901 | F1@0.5=0.5634 | FA/h=11.71 | best=0.7356 (epoch 19) | 77.2 s\ns3407/w0.5 | E21 | loss=0.0132 | mean F1=0.7078 | F1@0.5=0.5753 | FA/h=11.71 | best=0.7356 (epoch 19) | 79.5 s\ns3407/w0.5 | E22 | loss=0.0081 | mean F1=0.6993 | F1@0.5=0.5874 | FA/h=11.71 | best=0.7356 (epoch 19) | 78.1 s\ns3407/w0.5 | E23 | loss=0.0074 | mean F1=0.7156 | F1@0.5=0.5867 | FA/h=12.20 | best=0.7356 (epoch 19) | 77.6 s\ns3407/w0.5 | E24 | loss=0.0071 | mean F1=0.7310 | F1@0.5=0.5931 | FA/h=10.25 | best=0.7356 (epoch 19) | 78.9 s\ns3407/w0.5 | E25 | loss=0.0061 | mean F1=0.6930 | F1@0.5=0.5789 | FA/h=14.64 | best=0.7356 (epoch 19) | 77.0 s\ns3407/w0.5 | E26 | loss=0.0102 | mean F1=0.7126 | F1@0.5=0.5517 | FA/h=10.25 | best=0.7356 (epoch 19) | 72.7 s\ns3407/w0.5 | E27 | loss=0.0077 | mean F1=0.7306 | F1@0.5=0.5890 | FA/h=10.25 | best=0.7356 (epoch 19) | 75.3 s\ns3407/w0.5 | E28 | loss=0.0057 | mean F1=0.7252 | F1@0.5=0.5811 | FA/h=10.74 | best=0.7356 (epoch 19) | 74.6 s\ns3407/w0.5 | E29 | loss=0.0059 | mean F1=0.7005 | F1@0.5=0.5797 | FA/h=9.76 | best=0.7356 (epoch 19) | 76.2 s\ns3407/w0.5 | E30 | loss=0.0050 | mean F1=0.7413 | F1@0.5=0.6154 | FA/h=9.76 | best=0.7413 (epoch 30) | 74.9 s *\ns3407_iw0.5 | best E30 | mean F1=0.74126 | verify PASS\nTrain: 2,048 windows / 256 batches mỗi epoch | val: 231 batches | tối đa 30 epochs\n",
+    "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:160.)\n  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n",
+    "s3407/w1 | E01 | loss=0.3520 | mean F1=0.3478 | F1@0.5=0.2547 | FA/h=95.18 | best=0.3478 (epoch 1) | 73.9 s *\ns3407/w1 | E02 | loss=0.2831 | mean F1=0.4345 | F1@0.5=0.3221 | FA/h=66.38 | best=0.4345 (epoch 2) | 71.4 s *\ns3407/w1 | E03 | loss=0.2122 | mean F1=0.4147 | F1@0.5=0.2846 | FA/h=65.40 | best=0.4345 (epoch 2) | 71.9 s\ns3407/w1 | E04 | loss=0.1944 | mean F1=0.5327 | F1@0.5=0.3824 | FA/h=37.58 | best=0.5327 (epoch 4) | 75.0 s *\ns3407/w1 | E05 | loss=0.1503 | mean F1=0.5773 | F1@0.5=0.4693 | FA/h=28.31 | best=0.5773 (epoch 5) | 73.4 s *\ns3407/w1 | E06 | loss=0.1292 | mean F1=0.5934 | F1@0.5=0.4615 | FA/h=29.28 | best=0.5934 (epoch 6) | 74.2 s *\ns3407/w1 | E07 | loss=0.1057 | mean F1=0.6402 | F1@0.5=0.5000 | FA/h=23.92 | best=0.6402 (epoch 7) | 76.3 s *\ns3407/w1 | E08 | loss=0.0933 | mean F1=0.6164 | F1@0.5=0.4403 | FA/h=19.04 | best=0.6402 (epoch 7) | 70.6 s\ns3407/w1 | E09 | loss=0.0752 | mean F1=0.6343 | F1@0.5=0.5333 | FA/h=21.48 | best=0.6402 (epoch 7) | 72.7 s\ns3407/w1 | E10 | loss=0.0574 | mean F1=0.6842 | F1@0.5=0.5526 | FA/h=15.62 | best=0.6842 (epoch 10) | 70.9 s *\ns3407/w1 | E11 | loss=0.0430 | mean F1=0.6748 | F1@0.5=0.5644 | FA/h=19.04 | best=0.6842 (epoch 10) | 69.8 s\ns3407/w1 | E12 | loss=0.0433 | mean F1=0.6265 | F1@0.5=0.4819 | FA/h=21.48 | best=0.6842 (epoch 10) | 71.6 s\ns3407/w1 | E13 | loss=0.0288 | mean F1=0.6756 | F1@0.5=0.5600 | FA/h=15.62 | best=0.6842 (epoch 10) | 73.3 s\ns3407/w1 | E14 | loss=0.0255 | mean F1=0.7018 | F1@0.5=0.5789 | FA/h=14.15 | best=0.7018 (epoch 14) | 74.6 s *\ns3407/w1 | E15 | loss=0.0262 | mean F1=0.7241 | F1@0.5=0.6358 | FA/h=13.67 | best=0.7241 (epoch 15) | 78.1 s *\ns3407/w1 | E16 | loss=0.0214 | mean F1=0.7156 | F1@0.5=0.5600 | FA/h=12.20 | best=0.7241 (epoch 15) | 75.3 s\ns3407/w1 | E17 | loss=0.0204 | mean F1=0.7166 | F1@0.5=0.5714 | FA/h=11.23 | best=0.7241 (epoch 15) | 70.9 s\ns3407/w1 | E18 | loss=0.0149 | mean F1=0.7302 | F1@0.5=0.5986 | FA/h=11.23 | best=0.7302 (epoch 18) | 73.5 s *\ns3407/w1 | E19 | loss=0.0182 | mean F1=0.7660 | F1@0.5=0.6241 | FA/h=7.81 | best=0.7660 (epoch 19) | 75.7 s *\ns3407/w1 | E20 | loss=0.0165 | mean F1=0.7234 | F1@0.5=0.5816 | FA/h=9.76 | best=0.7660 (epoch 19) | 74.5 s\ns3407/w1 | E21 | loss=0.0153 | mean F1=0.7443 | F1@0.5=0.6164 | FA/h=10.25 | best=0.7660 (epoch 19) | 78.1 s\ns3407/w1 | E22 | loss=0.0105 | mean F1=0.7653 | F1@0.5=0.6338 | FA/h=8.30 | best=0.7660 (epoch 19) | 77.2 s\ns3407/w1 | E23 | loss=0.0096 | mean F1=0.7707 | F1@0.5=0.6383 | FA/h=7.81 | best=0.7707 (epoch 23) | 76.1 s *\ns3407/w1 | E24 | loss=0.0080 | mean F1=0.7559 | F1@0.5=0.6338 | FA/h=9.27 | best=0.7707 (epoch 23) | 75.8 s\ns3407/w1 | E25 | loss=0.0074 | mean F1=0.7443 | F1@0.5=0.6164 | FA/h=10.25 | best=0.7707 (epoch 23) | 76.6 s\ns3407/w1 | E26 | loss=0.0126 | mean F1=0.7619 | F1@0.5=0.6286 | FA/h=7.81 | best=0.7707 (epoch 23) | 74.1 s\ns3407/w1 | E27 | loss=0.0111 | mean F1=0.7356 | F1@0.5=0.6069 | FA/h=10.74 | best=0.7707 (epoch 23) | 74.4 s\ns3407/w1 | E28 | loss=0.0076 | mean F1=0.7518 | F1@0.5=0.6241 | FA/h=9.27 | best=0.7707 (epoch 23) | 75.0 s\ns3407/w1 | E29 | loss=0.0055 | mean F1=0.7626 | F1@0.5=0.6187 | FA/h=7.32 | best=0.7707 (epoch 23) | 73.2 s\ns3407/w1 | E30 | loss=0.0054 | mean F1=0.7729 | F1@0.5=0.6377 | FA/h=6.83 | best=0.7729 (epoch 30) | 75.2 s *\ns3407_iw1 | best E30 | mean F1=0.77295 | verify PASS\n",
+    "=== D08 CỐ ĐỊNH — SO VỚI WEIGHT 0 CÙNG SEED ===\n",
+    "<Figure size 1500x400 with 3 Axes>",
+    "Lưu Drive: /content/drive/MyDrive/ABC2027/training_studies/ignored_supervision_2b7efe718c98a283516a\nDevelopment only; chưa chọn winner hay thay đổi main/baseline.\n"
+  ]
+}

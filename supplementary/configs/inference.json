@@ -1,0 +1,121 @@
+{
+  "bundle": "checkpoints/best_083204",
+  "batch_size": 8,
+  "rate_hz": 50,
+  "policy": {
+    "id": "blend_rescue_dual_moderate",
+    "anchor": "blend",
+    "gate": "dual_moderate",
+    "strong_threshold": 0.8,
+    "moderate_threshold": 0.35,
+    "min_member_fraction": 0.2,
+    "overlap_rule": "reject_any_positive_overlap_with_anchor_or_accepted_context",
+    "anchor_decoder": "E35",
+    "context_decoder": "D08",
+    "score_rule": "anchor_rank_above_context"
+  },
+  "members": [
+    {
+      "checkpoint": "member_00.pt",
+      "model_sha256": "a68909e020e941a5edf52263efacb68f8191482262fa92b734e53814d7f681d2",
+      "sha256": "1fa17f58092b2eafef5398d915a3f7f4330d3504b72f8240160e85d8e3019daa",
+      "weight": 0.1875
+    },
+    {
+      "checkpoint": "member_01.pt",
+      "model_sha256": "226eb33d4cccdeb5bdccd193650844d5675ec8adc45cccadcc4daf73cf558c14",
+      "sha256": "170957961309bae94b50024e5b7bfc27bc9bdff18ee289114b8a108baf555427",
+      "weight": 0.1875
+    },
+    {
+      "checkpoint": "member_02.pt",
+      "model_sha256": "eac65fc2bed29d06047a44408d6fd3547dde9dc243f5e6c9fcd755e3715547d0",
+      "sha256": "748e7d46908b810bd6fe372ccd73d51c72e8794e8ca609265092ebb2c772a689",
+      "weight": 0.1875
+    },
+    {
+      "checkpoint": "member_03.pt",
+      "model_sha256": "5a75a8153d797f4fb7389276126f4961230794bf8c6b79483a500e6f0e9e84c1",
+      "sha256": "cafff950dcb19c706990a02c728b2020d304db87fc668ef22e321042752b10dc",
+      "weight": 0.1875
+    },
+    {
+      "checkpoint": "member_04.pt",
+      "model_sha256": "8e7f894f1cb8951dc7a1b50bfba9fda59a876c05584566216d2e0115230ad4c0",
+      "sha256": "34f534318be1d7109551e3558102133088dc0b80a6cc7659122dc9c02aa8c3b0",
+      "weight": 0.125
+    },
+    {
+      "checkpoint": "member_05.pt",
+      "model_sha256": "456bc224ca124bd00ad4d929a88f5e4e1b9b095b2a9e7a67a2efcffd817f138b",
+      "sha256": "e4eb05d3d812ba13c4dcfe1a723a3edb82909fda8f6b7f088f55b0f561178bb1",
+      "weight": 0.125
+    }
+  ],
+  "preprocess": {
+    "cache_dtype": "float32",
+    "cache_layout": [
+      "time",
+      "radar",
+      "channel",
+      "range_bin"
+    ],
+    "channels": [
+      "ema_residual",
+      "frame_difference"
+    ],
+    "chunk_frames": 2048,
+    "ema_alpha": 0.006644493744965585,
+    "ema_tau_s": 3.0,
+    "fit_train_frames": 1112735,
+    "ignore_margin_s": 2.0,
+    "interval_convention": "t_start <= frame_index / rate_hz < t_end",
+    "label_values": {
+      "masked": -1,
+      "negative": 0,
+      "positive": 1
+    },
+    "normalization": "asinh(feature / train_rms_per_radar_channel)",
+    "normalization_fit_split": "train",
+    "positive_overrides_ignore": true,
+    "radar_serials": [
+      29171,
+      29444,
+      30722
+    ],
+    "rate_hz": 50.0,
+    "state_reset": "stream_start_only",
+    "train_rms": [
+      [
+        0.0002479684027941879,
+        3.305535480951548e-05
+      ],
+      [
+        0.0002804433046214005,
+        0.00010488375832311732
+      ],
+      [
+        0.00029896327764721134,
+        0.0001155360798608069
+      ]
+    ],
+    "version": "ema_delta_v1"
+  },
+  "context_spec": {
+    "causal": false,
+    "edge_policy": "available samples only, explicit coverage fractions",
+    "future_interval": "[t,t+h)",
+    "horizons_s": [
+      1,
+      2,
+      4
+    ],
+    "inputs": "published CIR, continuous EMA residual and frame difference only",
+    "past_interval": "[t-h,t)",
+    "range_bands": 4,
+    "standardization": "population mean/std on train frames only; clip [-8,8]",
+    "version": "context_state_v1"
+  },
+  "reference_mean_f1": 0.8320413436692506,
+  "alarm_convention": "t_alarm=t_start; offline, not measured online latency"
+}

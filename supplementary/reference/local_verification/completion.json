@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "command": "validate",
+  "elapsed_seconds": 79.63285689998884,
+  "csv_sha256": "044221220b257291828b64e86424908d845d9fc74b39249e5bbb4f003d540104",
+  "events": 74,
+  "optimizer_steps": 0,
+  "test_score": null,
+  "alarm_semantics": "offline t_alarm=t_start"
+}

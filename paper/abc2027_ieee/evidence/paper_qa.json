@@ -1,0 +1,447 @@
+{
+  "checks": [
+    {
+      "check": "Notebook hash: notebooks\\experiments\\01_cnn_tcn_sweep.ipynb",
+      "pass": true
+    },
+    {
+      "check": "Notebook hash: notebooks\\experiments\\02_ignored_supervision.ipynb",
+      "pass": true
+    },
+    {
+      "check": "Notebook hash: notebooks\\experiments\\03_context_state_fusion.ipynb",
+      "pass": true
+    },
+    {
+      "check": "Notebook hash: notebooks\\experiments\\04_event_level_fusion.ipynb",
+      "pass": true
+    },
+    {
+      "check": "Notebook hash: notebooks\\experiments\\05_stream_oof_proposal_refiner.ipynb",
+      "pass": true
+    },
+    {
+      "check": "Notebook hash: notebooks\\experiments\\06_recall_safe_six_model_refiner.ipynb",
+      "pass": true
+    },
+    {
+      "check": "Notebook hash: notebooks\\experiments\\07_marginal_rescue_selector.ipynb",
+      "pass": true
+    },
+    {
+      "check": "Notebook hash: notebooks\\experiments\\08_six_member_oof_marginal_selector.ipynb",
+      "pass": true
+    },
+    {
+      "check": "Notebook hash: notebooks\\submission\\01_best083204_test_submission.ipynb",
+      "pass": true
+    },
+    {
+      "check": "Notebook hash: notebooks\\baselines\\01_historical_072_train.ipynb",
+      "pass": true
+    },
+    {
+      "check": "Mean F1 consistency: old__E35",
+      "pass": true
+    },
+    {
+      "check": "67 evaluable GT: old__E35",
+      "pass": true
+    },
+    {
+      "check": "F1 count identity: old__E35",
+      "pass": true
+    },
+    {
+      "check": "Mean F1 consistency: context__D08",
+      "pass": true
+    },
+    {
+      "check": "67 evaluable GT: context__D08",
+      "pass": true
+    },
+    {
+      "check": "F1 count identity: context__D08",
+      "pass": true
+    },
+    {
+      "check": "Mean F1 consistency: blend__E35",
+      "pass": true
+    },
+    {
+      "check": "67 evaluable GT: blend__E35",
+      "pass": true
+    },
+    {
+      "check": "F1 count identity: blend__E35",
+      "pass": true
+    },
+    {
+      "check": "Mean F1 consistency: anchor_083204",
+      "pass": true
+    },
+    {
+      "check": "67 evaluable GT: anchor_083204",
+      "pass": true
+    },
+    {
+      "check": "F1 count identity: anchor_083204",
+      "pass": true
+    },
+    {
+      "check": "Final score 0.83204",
+      "pass": true
+    },
+    {
+      "check": "Final TP/FP/FN 55/7/12",
+      "pass": true
+    },
+    {
+      "check": "Nine rescue candidates included",
+      "pass": true
+    },
+    {
+      "check": "Six-model parameter accounting",
+      "pass": true
+    },
+    {
+      "check": "All citation keys exist",
+      "pass": true
+    },
+    {
+      "check": "Abstract at most 250 words",
+      "pass": true
+    },
+    {
+      "check": "No geometry/font-size compression",
+      "pass": true
+    },
+    {
+      "check": "Five figures / five tables",
+      "pass": true
+    },
+    {
+      "check": "No overfull boxes",
+      "pass": true
+    },
+    {
+      "check": "No undefined references/citations",
+      "pass": true
+    },
+    {
+      "check": "8 to 10 pages including references (provisional venue overlap)",
+      "pass": true
+    },
+    {
+      "check": "All PDF fonts embedded",
+      "pass": true
+    }
+  ],
+  "pages": 10,
+  "abstract_words": 213,
+  "fonts": [
+    {
+      "name": "/IHAIZV+NimbusRomNo9L-Regu",
+      "embedded": true
+    },
+    {
+      "name": "/BZIVMZ+NimbusRomNo9L-MediItal",
+      "embedded": true
+    },
+    {
+      "name": "/IXFAWU+NimbusRomNo9L-Medi",
+      "embedded": true
+    },
+    {
+      "name": "/TQTHRL+NimbusMonL-Regu",
+      "embedded": true
+    },
+    {
+      "name": "/YEUUOC+NimbusRomNo9L-ReguItal",
+      "embedded": true
+    },
+    {
+      "name": "/IHAIZV+NimbusRomNo9L-Regu",
+      "embedded": true
+    },
+    {
+      "name": "/TQTHRL+NimbusMonL-Regu",
+      "embedded": true
+    },
+    {
+      "name": "/YEUUOC+NimbusRomNo9L-ReguItal",
+      "embedded": true
+    },
+    {
+      "name": "/CXKLAA+DejaVuSans-Bold",
+      "embedded": true
+    },
+    {
+      "name": "/ECYBHJ+DejaVuSans",
+      "embedded": true
+    },
+    {
+      "name": "/DJXJAL+DejaVuSans",
+      "embedded": true
+    },
+    {
+      "name": "/IHAIZV+NimbusRomNo9L-Regu",
+      "embedded": true
+    },
+    {
+      "name": "/YEUUOC+NimbusRomNo9L-ReguItal",
+      "embedded": true
+    },
+    {
+      "name": "/AKHCZK+CMMI10",
+      "embedded": true
+    },
+    {
+      "name": "/VDVGTR+CMMI7",
+      "embedded": true
+    },
+    {
+      "name": "/CAFSZL+CMSY10",
+      "embedded": true
+    },
+    {
+      "name": "/DDIEWW+CMR10",
+      "embedded": true
+    },
+    {
+      "name": "/FKPJSN+CMR7",
+      "embedded": true
+    },
+    {
+      "name": "/PVTTLK+CMSY7",
+      "embedded": true
+    },
+    {
+      "name": "/YEUUOC+NimbusRomNo9L-ReguItal",
+      "embedded": true
+    },
+    {
+      "name": "/IHAIZV+NimbusRomNo9L-Regu",
+      "embedded": true
+    },
+    {
+      "name": "/DDIEWW+CMR10",
+      "embedded": true
+    },
+    {
+      "name": "/CAFSZL+CMSY10",
+      "embedded": true
+    },
+    {
+      "name": "/AKHCZK+CMMI10",
+      "embedded": true
+    },
+    {
+      "name": "/VDVGTR+CMMI7",
+      "embedded": true
+    },
+    {
+      "name": "/JAGKKY+CMEX10",
+      "embedded": true
+    },
+    {
+      "name": "/PVTTLK+CMSY7",
+      "embedded": true
+    },
+    {
+      "name": "/FKPJSN+CMR7",
+      "embedded": true
+    },
+    {
+      "name": "/NOMARO+CMSY9",
+      "embedded": true
+    },
+    {
+      "name": "/KPXLOM+CMR9",
+      "embedded": true
+    },
+    {
+      "name": "/IHAIZV+NimbusRomNo9L-Regu",
+      "embedded": true
+    },
+    {
+      "name": "/YEUUOC+NimbusRomNo9L-ReguItal",
+      "embedded": true
+    },
+    {
+      "name": "/CAFSZL+CMSY10",
+      "embedded": true
+    },
+    {
+      "name": "/DDIEWW+CMR10",
+      "embedded": true
+    },
+    {
+      "name": "/JAGKKY+CMEX10",
+      "embedded": true
+    },
+    {
+      "name": "/VDVGTR+CMMI7",
+      "embedded": true
+    },
+    {
+      "name": "/PVTTLK+CMSY7",
+      "embedded": true
+    },
+    {
+      "name": "/AKHCZK+CMMI10",
+      "embedded": true
+    },
+    {
+      "name": "/FKPJSN+CMR7",
+      "embedded": true
+    },
+    {
+      "name": "/GYDMKJ+DejaVuSans-Bold",
+      "embedded": true
+    },
+    {
+      "name": "/DJNVWK+DejaVuSans",
+      "embedded": true
+    },
+    {
+      "name": "/IHAIZV+NimbusRomNo9L-Regu",
+      "embedded": true
+    },
+    {
+      "name": "/UTACNV+CMMI9",
+      "embedded": true
+    },
+    {
+      "name": "/FZDNHS+CMR6",
+      "embedded": true
+    },
+    {
+      "name": "/YEUUOC+NimbusRomNo9L-ReguItal",
+      "embedded": true
+    },
+    {
+      "name": "/AKHCZK+CMMI10",
+      "embedded": true
+    },
+    {
+      "name": "/FKPJSN+CMR7",
+      "embedded": true
+    },
+    {
+      "name": "/VDVGTR+CMMI7",
+      "embedded": true
+    },
+    {
+      "name": "/DDIEWW+CMR10",
+      "embedded": true
+    },
+    {
+      "name": "/JAGKKY+CMEX10",
+      "embedded": true
+    },
+    {
+      "name": "/CAFSZL+CMSY10",
+      "embedded": true
+    },
+    {
+      "name": "/PVTTLK+CMSY7",
+      "embedded": true
+    },
+    {
+      "name": "/DZGKAF+CMMI5",
+      "embedded": true
+    },
+    {
+      "name": "/GJMHKB+CMBX10",
+      "embedded": true
+    },
+    {
+      "name": "/IHAIZV+NimbusRomNo9L-Regu",
+      "embedded": true
+    },
+    {
+      "name": "/YEUUOC+NimbusRomNo9L-ReguItal",
+      "embedded": true
+    },
+    {
+      "name": "/AKHCZK+CMMI10",
+      "embedded": true
+    },
+    {
+      "name": "/FKPJSN+CMR7",
+      "embedded": true
+    },
+    {
+      "name": "/DDIEWW+CMR10",
+      "embedded": true
+    },
+    {
+      "name": "/VDVGTR+CMMI7",
+      "embedded": true
+    },
+    {
+      "name": "/TQTHRL+NimbusMonL-Regu",
+      "embedded": true
+    },
+    {
+      "name": "/IHAIZV+NimbusRomNo9L-Regu",
+      "embedded": true
+    },
+    {
+      "name": "/UTACNV+CMMI9",
+      "embedded": true
+    },
+    {
+      "name": "/FZDNHS+CMR6",
+      "embedded": true
+    },
+    {
+      "name": "/NITCSQ+CMMI6",
+      "embedded": true
+    },
+    {
+      "name": "/EJROHY+DejaVuSans",
+      "embedded": true
+    },
+    {
+      "name": "/BAPEEU+DejaVuSans",
+      "embedded": true
+    },
+    {
+      "name": "/IHAIZV+NimbusRomNo9L-Regu",
+      "embedded": true
+    },
+    {
+      "name": "/TQTHRL+NimbusMonL-Regu",
+      "embedded": true
+    },
+    {
+      "name": "/YEUUOC+NimbusRomNo9L-ReguItal",
+      "embedded": true
+    },
+    {
+      "name": "/FCHCJI+DejaVuSans",
+      "embedded": true
+    },
+    {
+      "name": "/EEZAWI+DejaVuSans",
+      "embedded": true
+    },
+    {
+      "name": "/IHAIZV+NimbusRomNo9L-Regu",
+      "embedded": true
+    },
+    {
+      "name": "/TQTHRL+NimbusMonL-Regu",
+      "embedded": true
+    },
+    {
+      "name": "/YEUUOC+NimbusRomNo9L-ReguItal",
+      "embedded": true
+    }
+  ],
+  "pdf_sha256": "b41bb27963050d48dd1f52e9a7a33f537225c0791af5d9e4facddf26ec98457b",
+  "scope": "Local evidence/layout checks only; not IEEE PDF eXpress or organizer acceptance.",
+  "human_actions": "AUTHOR_CHECKLIST.md: publication route, authors, mandatory references, ethics, disclosure approval, test results when released."
+}

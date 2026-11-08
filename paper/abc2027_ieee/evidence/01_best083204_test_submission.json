@@ -1,0 +1,63 @@
+{
+  "source": "notebooks\\submission\\01_best083204_test_submission.ipynb",
+  "source_sha256": "24be32b0aca4e210dfc91738b01d44ae14b81de6020eaa18f18332cdee4ddc85",
+  "tables": [
+    {
+      "cell_index": 10,
+      "output_index": 1,
+      "rows": [
+        [
+          "",
+          "stream_id",
+          "frames",
+          "hours",
+          "predicted_events"
+        ],
+        [
+          "0",
+          "test_00",
+          "88490",
+          "0.491611",
+          "19"
+        ],
+        [
+          "1",
+          "test_01",
+          "88556",
+          "0.491978",
+          "15"
+        ],
+        [
+          "2",
+          "test_02",
+          "84856",
+          "0.471422",
+          "15"
+        ],
+        [
+          "3",
+          "test_03",
+          "88488",
+          "0.491600",
+          "16"
+        ],
+        [
+          "4",
+          "test_04",
+          "21596",
+          "0.119978",
+          "5"
+        ]
+      ]
+    }
+  ],
+  "logs": [
+    "Mounted at /content/drive\nGPU: Tesla T4 | torch: 2.11.0+cu130\nKhông training / không tuning / không tự nộp submission.\n",
+    "Loaded: 4 old + 2 context checkpoints | fixed 75/25 blend + dual-moderate rescue\nHistorical development F1: 0.8320413436692506\nLưu kết quả/resume trên Drive: /content/drive/MyDrive/ABC2027/submissions/official_test_v1_best083204/9833300483e361bb\n",
+    "val_00: batch 1/56 (6 models)\nval_00: batch 41/56 (6 models)\nval_00: 88,189 frames | six-member inference PASS\nCSV hợp lệ; chưa tự gửi submission: /tmp/submission_csv_pyasf8ps/events.csv\nval_01: batch 1/56 (6 models)\nval_01: batch 41/56 (6 models)\nval_01: 88,421 frames | six-member inference PASS\nCSV hợp lệ; chưa tự gửi submission: /tmp/submission_csv_zt8fqtqe/events.csv\nval_02: batch 1/56 (6 models)\nval_02: batch 41/56 (6 models)\nval_02: 88,084 frames | six-member inference PASS\nCSV hợp lệ; chưa tự gửi submission: /tmp/submission_csv_mb6449jj/events.csv\nval_03: batch 1/56 (6 models)\nval_03: batch 41/56 (6 models)\nval_03: 88,526 frames | six-member inference PASS\nCSV hợp lệ; chưa tự gửi submission: /tmp/submission_csv_uugoiidg/events.csv\nval_04: batch 1/10 (6 models)\nval_04: 15,570 frames | six-member inference PASS\nCSV hợp lệ; chưa tự gửi submission: /tmp/submission_csv_g72_buih/events.csv\nValidation PASS | mean event F1=0.83204134 | optimizer steps: 0\n",
+    "ZIP: /content/drive/MyDrive/ABC2027/data_abc/streams/abc2027_uwb_test_v1.zip\nKiểm tra ZIP và chuẩn bị giải nén…\nGiải nén stream_00.h5: 0.37 GiB\nGiải nén stream_01.h5: 0.37 GiB\nGiải nén stream_02.h5: 0.35 GiB\nGiải nén stream_03.h5: 0.37 GiB\nGiải nén stream_04.h5: 0.10 GiB\nTest H5 lưu bền vững tại: /content/drive/MyDrive/ABC2027/submission_data/test_v1/ab70f9c6bcc05767c76246e3d481b22e44d8ee24a9cd2fdff360fbee266323e9/test\nTổng giờ: 2.0666\n",
+    "test_00: batch 1/56 (6 models)\ntest_00: batch 41/56 (6 models)\ntest_00: 88,490 frames | six-member inference PASS\nCSV hợp lệ; chưa tự gửi submission: /tmp/submission_csv_e8oyv1m9/events.csv\ntest_01: batch 1/56 (6 models)\ntest_01: batch 41/56 (6 models)\ntest_01: 88,556 frames | six-member inference PASS\nCSV hợp lệ; chưa tự gửi submission: /tmp/submission_csv_rm42m842/events.csv\ntest_02: batch 1/54 (6 models)\ntest_02: batch 41/54 (6 models)\ntest_02: 84,856 frames | six-member inference PASS\nCSV hợp lệ; chưa tự gửi submission: /tmp/submission_csv_1stfji1n/events.csv\ntest_03: batch 1/56 (6 models)\ntest_03: batch 41/56 (6 models)\ntest_03: 88,488 frames | six-member inference PASS\nCSV hợp lệ; chưa tự gửi submission: /tmp/submission_csv_0leup_e5/events.csv\ntest_04: batch 1/14 (6 models)\ntest_04: 21,596 frames | six-member inference PASS\nCSV hợp lệ; chưa tự gửi submission: /tmp/submission_csv_pcl2zr8m/events.csv\n",
+    "HOÀN TẤT — CSV đã qua validator BTC, chưa gửi: /content/drive/MyDrive/ABC2027/submissions/official_test_v1_best083204/9833300483e361bb/test_ab70f9c6bcc05767/test_submission.csv\nKhông có nhãn test nên không tính/khẳng định điểm test.\n",
+    "PASS — 5 columns: stream_id,t_start,t_end,score,t_alarm\nEvents: 70 | original events unchanged | inference rerun: NO\nNỘP FILE NÀY: /content/drive/MyDrive/ABC2027/submissions/official_test_v1_best083204/9833300483e361bb/test_ab70f9c6bcc05767/submission_5columns/test_submission.csv\nt_alarm = t_start: quy ước offline, không phải thời điểm cảnh báo online đo thực tế.\n"
+  ]
+}

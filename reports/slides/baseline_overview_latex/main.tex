@@ -1,0 +1,344 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage{fontspec}
+\setsansfont{Arial}
+\setmainfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{headline}{}
+
+\definecolor{Navy}{HTML}{0B1F33}
+\definecolor{Blue}{HTML}{1769AA}
+\definecolor{Cyan}{HTML}{009C9C}
+\definecolor{Orange}{HTML}{E58A00}
+\definecolor{Purple}{HTML}{6757D9}
+\definecolor{Green}{HTML}{278453}
+\definecolor{Paper}{HTML}{F6F8FB}
+\definecolor{Line}{HTML}{CBD6E2}
+\definecolor{Muted}{HTML}{5F6F82}
+\definecolor{PaleBlue}{HTML}{EAF3FB}
+\definecolor{PaleCyan}{HTML}{E7F8F7}
+\definecolor{PaleOrange}{HTML}{FFF3D9}
+\definecolor{PalePurple}{HTML}{F0EDFF}
+\definecolor{PaleGreen}{HTML}{EAF6EF}
+
+\setbeamercolor{background canvas}{bg=Paper}
+\setbeamercolor{normal text}{fg=Navy}
+
+\tikzset{
+  flowarrow/.style={-{Latex[length=2.2mm,width=1.5mm]},draw=Muted,line width=1.05pt},
+  stage/.style={rounded corners=2.6mm,line width=.95pt,minimum height=42mm,anchor=north west},
+  stage-title/.style={rounded corners=1.7mm,text=white,align=center,
+    font=\fontsize{7.8}{9.0}\selectfont\bfseries,minimum height=7.2mm,anchor=north},
+  action/.style={rounded corners=1.5mm,draw=Line,fill=white,line width=.6pt,align=center,
+    text=Navy,font=\fontsize{7.4}{8.8}\selectfont,inner xsep=1.2mm,inner ysep=1.2mm},
+  caption/.style={align=center,text=Muted,font=\fontsize{6.5}{7.6}\selectfont},
+  metric/.style={rounded corners=1.5mm,draw=none,align=center,text=Navy,
+    font=\fontsize{7.0}{8.2}\selectfont\bfseries,minimum height=6.2mm}
+}
+
+\begin{document}
+\input{pipeline_overview_compact.tex}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+
+\fill[white] (current page.south west) rectangle (current page.north east);
+
+\node[anchor=north west,text=black,font=\fontsize{13.5}{16.2}\selectfont\bfseries]
+  at ([xshift=10mm,yshift=-7mm]current page.north west)
+  {II. Tiền xử lý dữ liệu};
+\draw[black,line width=.65pt]
+  ([xshift=10mm,yshift=-16.5mm]current page.north west) --
+  ([xshift=-8mm,yshift=-16.5mm]current page.north east);
+
+\node[anchor=north west,text=black,font=\fontsize{9.2}{11}\selectfont\bfseries]
+  at ([xshift=12mm,yshift=-20mm]current page.north west)
+  {1. Đọc stream CIR liên tục};
+
+\node[anchor=north west,text=black,font=\fontsize{9.5}{11.5}\selectfont]
+  at ([xshift=12mm,yshift=-28mm]current page.north west)
+  {Mỗi stream chứa tín hiệu:};
+
+\node[anchor=north west,draw=black,fill=white,line width=.6pt,
+  minimum width=52mm,minimum height=10mm,align=center,
+  text=black,font=\fontsize{12.5}{15}\selectfont]
+  at ([xshift=12mm,yshift=-35mm]current page.north west)
+  {$X_{\mathrm{raw}}\in\mathbb{R}^{3\times T\times368}$};
+
+\node[anchor=west,text=black,font=\fontsize{8.7}{10.5}\selectfont]
+  at ([xshift=12mm,yshift=-51mm]current page.north west)
+  {\textbullet\quad $X_{\mathrm{raw}}$: Tín hiệu CIR thô của toàn bộ stream;};
+\node[anchor=west,text=black,font=\fontsize{8.7}{10.5}\selectfont]
+  at ([xshift=12mm,yshift=-59mm]current page.north west)
+  {\textbullet\quad \texttt{3}: ba radar cố định;};
+\node[anchor=west,text=black,font=\fontsize{8.7}{10.5}\selectfont]
+  at ([xshift=12mm,yshift=-65.5mm]current page.north west)
+  {\textbullet\quad \texttt{T}: toàn bộ frame của stream;};
+\node[anchor=west,text=black,font=\fontsize{8.7}{10.5}\selectfont]
+  at ([xshift=12mm,yshift=-72mm]current page.north west)
+  {\textbullet\quad \texttt{368}: 368 range bins của mỗi radar;};
+\node[anchor=west,text=black,font=\fontsize{8.7}{10.5}\selectfont]
+  at ([xshift=12mm,yshift=-78.5mm]current page.north west)
+  {\textbullet\quad Tần số lấy mẫu: \textbf{50 frame/s}.};
+
+% Right side: real CIR heatmaps from one shared 8.5 s interval
+\node[anchor=north west,text=black,font=\fontsize{6.8}{8.2}\selectfont\bfseries]
+  at ([xshift=80mm,yshift=-20mm]current page.north west)
+  {Radar 29171};
+\node[anchor=north west,inner sep=0pt]
+  at ([xshift=80mm,yshift=-24mm]current page.north west)
+  {\includegraphics[width=75mm,height=16mm]{assets/cir_contrast_29171.png}};
+
+\node[anchor=north west,text=black,font=\fontsize{6.8}{8.2}\selectfont\bfseries]
+  at ([xshift=80mm,yshift=-41mm]current page.north west)
+  {Radar 29444};
+\node[anchor=north west,inner sep=0pt]
+  at ([xshift=80mm,yshift=-45mm]current page.north west)
+  {\includegraphics[width=75mm,height=16mm]{assets/cir_contrast_29444.png}};
+
+\node[anchor=north west,text=black,font=\fontsize{6.8}{8.2}\selectfont\bfseries]
+  at ([xshift=80mm,yshift=-62mm]current page.north west)
+  {Radar 30722};
+\node[anchor=north west,inner sep=0pt]
+  at ([xshift=80mm,yshift=-66mm]current page.north west)
+  {\includegraphics[width=75mm,height=16mm]{assets/cir_contrast_30722.png}};
+
+\node[anchor=south,text=black,rotate=90,font=\fontsize{5.8}{7}\selectfont]
+  at ([xshift=77.5mm,yshift=-53mm]current page.north west)
+  {368 range bins};
+
+% Direct annotations for axes and encoded values
+\node[anchor=north,text=black,font=\fontsize{5.8}{7}\selectfont]
+  at ([xshift=116.5mm,yshift=-83.5mm]current page.north west)
+  {Thời gian $\longrightarrow$};
+\node[anchor=north east,text=black,font=\fontsize{5.6}{6.8}\selectfont]
+  at ([xshift=155mm,yshift=-83.5mm]current page.north west)
+  {Đỏ/xanh: giá trị CIR};
+\node[anchor=north,text=black,align=center,font=\fontsize{5.6}{6.8}\selectfont]
+  (falllabel) at ([xshift=119mm,yshift=-18.8mm]current page.north west)
+  {Khoảng té được gán nhãn\\(giữa hai nét đứt)};
+\draw[-{Latex[length=1.4mm,width=1mm]},black,line width=.45pt]
+  (falllabel.south) -- ([xshift=109.5mm,yshift=-25mm]current page.north west);
+
+% Magnifying lens: enlarged signal inside the labelled interval of radar 29444
+\draw[black,line width=.7pt]
+  ([xshift=106mm,yshift=-45.4mm]current page.north west) rectangle
+  ([xshift=120mm,yshift=-60.6mm]current page.north west);
+\coordinate (lenscenter) at ([xshift=144mm,yshift=-48.5mm]current page.north west);
+\draw[black,line width=.65pt]
+  ([xshift=120mm,yshift=-47mm]current page.north west) --
+  ([xshift=131mm,yshift=-39.5mm]current page.north west);
+\draw[black,line width=.65pt]
+  ([xshift=120mm,yshift=-59mm]current page.north west) --
+  ([xshift=131mm,yshift=-57.5mm]current page.north west);
+\begin{scope}
+  \clip (lenscenter) circle[radius=13mm];
+  \node[inner sep=0pt] at (lenscenter)
+    {\includegraphics[width=26.4mm,height=26.4mm]{assets/cir_zoom_29444.png}};
+\end{scope}
+\draw[white,line width=2.4pt] (lenscenter) circle[radius=13.05mm];
+\draw[black,line width=1pt] (lenscenter) circle[radius=13.05mm];
+\node[anchor=center,fill=white,fill opacity=.82,text opacity=1,
+  inner xsep=.7mm,inner ysep=.35mm,text=black,
+  font=\fontsize{5.6}{6.8}\selectfont\bfseries]
+  at ([yshift=10.2mm]lenscenter) {Phóng đại};
+
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\node[anchor=north west,text=black,font=\fontsize{13.5}{16.2}\selectfont\bfseries]
+ at ([xshift=10mm,yshift=-7mm]current page.north west) {II. Tiền xử lý dữ liệu};
+\draw[black!45,line width=.5pt] ([xshift=10mm,yshift=-16mm]current page.north west) --
+ ([xshift=-10mm,yshift=-16mm]current page.north east);
+\node[anchor=north west,text=black,font=\fontsize{10}{12}\selectfont\bfseries]
+ at ([xshift=10mm,yshift=-20mm]current page.north west) {2. Tạo hai dạng chuyển động / Nhánh A: ước lượng nền EMA};
+
+\node[anchor=north west,text=black,text width=138mm,align=left,font=\fontsize{9}{11}\selectfont]
+ at ([xshift=10mm,yshift=-29mm]current page.north west)
+ {Tạo một tín hiệu nền thay đổi chậm, làm mốc so sánh với tín hiệu hiện tại.};
+\node[anchor=north west,draw=black,inner sep=3mm,text=black,font=\fontsize{12}{14}\selectfont]
+ at ([xshift=10mm,yshift=-38mm]current page.north west)
+ {$B_t=\alpha X_t+(1-\alpha)B_{t-1}$};
+\node[anchor=north west,text=black,text width=68mm,align=left,font=\fontsize{8.4}{12}\selectfont]
+ at ([xshift=10mm,yshift=-55mm]current page.north west)
+ {$X_t$: tín hiệu CIR hiện tại.\\
+  $B_{t-1}$: nền ở frame trước.\\
+  $B_t$: nền sau khi cập nhật.\\
+  $\alpha$: mức độ cập nhật nền.};
+\node[anchor=north west,text=black,text width=65mm,align=left,font=\fontsize{8.4}{11}\selectfont]
+ at ([xshift=85mm,yshift=-38mm]current page.north west)
+ {50 frame/s; hằng số thời gian $\tau=3$ giây.\\[3mm]
+  $\displaystyle\alpha=1-e^{-1/(50\times3)}\approx0{,}00664$\\[3mm]
+  $\displaystyle B_t\approx0{,}00664X_t+0{,}99336B_{t-1}$\\[3mm]
+  Mỗi frame đóng góp khoảng \textbf{0,66\%} tín hiệu mới; phần còn lại giữ từ nền cũ.};
+\node[anchor=north west,text=black,font=\fontsize{8.4}{10.5}\selectfont]
+ at ([xshift=10mm,yshift=-81mm]current page.north west)
+ {\textbf{Kết quả:} nền thích nghi từ từ, nên chưa chạy theo ngay khi tín hiệu thay đổi đột ngột.};
+
+\end{tikzpicture}
+\end{frame}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\node[anchor=north west,text=black,font=\fontsize{13.5}{16.2}\selectfont\bfseries]
+ at ([xshift=10mm,yshift=-7mm]current page.north west) {II. Tiền xử lý dữ liệu};
+\draw[black!45,line width=.5pt] ([xshift=10mm,yshift=-16mm]current page.north west) --
+ ([xshift=-10mm,yshift=-16mm]current page.north east);
+\node[anchor=north west,text=black,font=\fontsize{10}{12}\selectfont\bfseries]
+ at ([xshift=10mm,yshift=-20mm]current page.north west) {2. Tạo hai dạng chuyển động / Nhánh A: trừ nền};
+
+\node[anchor=north west,draw=black,inner sep=2mm,text=black,font=\fontsize{12}{14}\selectfont]
+ at ([xshift=10mm,yshift=-29mm]current page.north west) {$R_t=X_t-B_t$};
+\node[anchor=north west,text=black,text width=43mm,align=left,font=\fontsize{8}{10.5}\selectfont]
+ at ([xshift=10mm,yshift=-41mm]current page.north west)
+ {$R_t$: phần chênh lệch còn lại, gọi là \textbf{EMA residual}.\\[2mm]
+  \textbf{Ví dụ số tại một range bin:}\\
+  $0{,}21-0{,}20=0{,}01$: ít đổi.\\
+  $0{,}75-0{,}20=0{,}55$: đổi mạnh.\\[2mm]
+  $R_t>0$: tăng so với nền.\\
+  $R_t<0$: giảm so với nền.\\
+  $|R_t|$ lớn: khác nền nhiều.};
+\node[anchor=north west,text=black,text width=90mm,align=left,font=\fontsize{7.6}{9.5}\selectfont]
+ at ([xshift=59mm,yshift=-29mm]current page.north west)
+ {\textbf{Dữ liệu thật tại cùng một range bin}\\
+  Trên: tín hiệu $X_t$ và nền $B_t$; dưới: hiệu $R_t$.};
+\node[anchor=north west,inner sep=0pt]
+ at ([xshift=57mm,yshift=-40mm]current page.north west)
+ {\includegraphics[width=94mm]{assets/ema_range_bin_train_01_0055.png}};
+\node[anchor=north west,text=black,font=\fontsize{5.8}{7}\selectfont]
+ at ([xshift=59mm,yshift=-75mm]current page.north west)
+ {\texttt{train\_01\_0055} (Chute03) / radar 29444 / range bin 194 (đếm từ 0).};
+\node[anchor=north west,text=black,text width=140mm,align=left,font=\fontsize{7.2}{9}\selectfont]
+ at ([xshift=10mm,yshift=-79mm]current page.north west)
+ {$R_t\in\mathbb{R}^{3\times368}$ mỗi frame: \textbf{kênh chuyển động thứ nhất}, giữ cả dấu và độ lớn.
+  Không tự xác định tư thế; CNN--TCN học mẫu thay đổi để nhận diện té.};
+
+\end{tikzpicture}
+\end{frame}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\node[anchor=north west,text=black,font=\fontsize{13.5}{16.2}\selectfont\bfseries]
+ at ([xshift=10mm,yshift=-7mm]current page.north west) {II. Tiền xử lý dữ liệu};
+\draw[black!45,line width=.5pt] ([xshift=10mm,yshift=-16mm]current page.north west) --
+ ([xshift=-10mm,yshift=-16mm]current page.north east);
+\node[anchor=north west,text=black,font=\fontsize{10}{12}\selectfont\bfseries]
+ at ([xshift=10mm,yshift=-20mm]current page.north west) {2. Tạo hai dạng chuyển động / Nhánh B: so với frame trước};
+
+\node[anchor=north west,draw=black,inner sep=2mm,text=black,font=\fontsize{12}{14}\selectfont]
+ at ([xshift=10mm,yshift=-29mm]current page.north west) {$D_t=X_t-X_{t-1}$};
+\node[anchor=north west,text=black,text width=91mm,align=left,font=\fontsize{8.4}{10.5}\selectfont]
+ at ([xshift=58mm,yshift=-29mm]current page.north west)
+ {$X_{t-1}$ là tín hiệu trước đó \textbf{0,02 giây} (50 frame/s).\\
+  Phép trừ làm nổi bật thay đổi nhanh giữa hai frame liên tiếp.};
+\node[anchor=north,inner sep=0pt]
+ at ([xshift=80mm,yshift=-40mm]current page.north west)
+ {\includegraphics[width=126mm]{assets/frame_diff_single_bin.png}};
+\node[anchor=north west,text=black,font=\fontsize{5.8}{7}\selectfont]
+ at ([xshift=10mm,yshift=-75mm]current page.north west)
+ {Cùng dữ liệu thật: \texttt{train\_01\_0055}, radar 29444, range bin 194. Vùng hồng: khoảng té được gán nhãn.};
+\node[anchor=north west,text=black,text width=140mm,align=left,font=\fontsize{7.6}{9.5}\selectfont]
+ at ([xshift=10mm,yshift=-79mm]current page.north west)
+ {\textbf{Khác nhau:} $R_t$ so với nền gần đây; $D_t$ so với frame liền trước.
+  $D_t$ là \textbf{kênh chuyển động thứ hai}; thay đổi mạnh không tự đồng nghĩa với té ngã.};
+
+\end{tikzpicture}
+\end{frame}
+% Slide 6: train-only RMS scaling and signed amplitude compression.
+\input{normalization_slide.tex}
+% Slide 7: context/core geometry and tensor layout.
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\node[anchor=north west,text=black,font=\fontsize{13.5}{16.2}\selectfont\bfseries]
+ at ([xshift=10mm,yshift=-7mm]current page.north west) {II. Tiền xử lý dữ liệu};
+\draw[black!45,line width=.5pt] ([xshift=10mm,yshift=-16mm]current page.north west) --
+ ([xshift=-10mm,yshift=-16mm]current page.north east);
+\node[anchor=north west,text=black,font=\fontsize{10}{12}\selectfont\bfseries]
+ at ([xshift=10mm,yshift=-20mm]current page.north west) {4. Cắt cửa sổ 8 giây / overlap 50\% khi suy luận};
+\node[anchor=north west,text=black,font=\fontsize{8.5}{10.5}\selectfont]
+ at ([xshift=10mm,yshift=-28mm]current page.north west)
+ {400 frame = 8 giây; trượt 200 frame = 4 giây; hai cửa sổ chung 4/8 giây = 50\%.};
+
+% Widths are proportional to the exact 100:200:100 partition.
+\begin{scope}[shift={([xshift=10mm,yshift=-36mm]current page.north west)},x=1mm,y=1mm]
+ \filldraw[fill=black!4,draw=black!55,line width=.5pt] (0,0) rectangle (35,-17);
+ \filldraw[fill=black!12,draw=black,line width=.7pt] (35,0) rectangle (105,-17);
+ \filldraw[fill=black!4,draw=black!55,line width=.5pt] (105,0) rectangle (140,-17);
+ \node[text=black,align=center,font=\fontsize{8}{10}\selectfont] at (17.5,-8.5)
+  {\textbf{Ngữ cảnh trước}\\100 frame / 2 giây};
+ \node[text=black,align=center,font=\fontsize{8}{10}\selectfont] at (70,-8.5)
+  {\textbf{Vùng chính (core)}\\200 frame / 4 giây};
+ \node[text=black,align=center,font=\fontsize{8}{10}\selectfont] at (122.5,-8.5)
+  {\textbf{Ngữ cảnh sau}\\100 frame / 2 giây};
+ \node[text=black,align=center,font=\fontsize{7}{9}\selectfont] at (17.5,-22)
+  {Chuyển động dẫn đến sự kiện};
+ \node[text=black,align=center,font=\fontsize{7}{9}\selectfont] at (70,-22)
+  {Chỉ lấy dự đoán vùng này để ghép stream};
+ \node[text=black,align=center,font=\fontsize{7}{9}\selectfont] at (122.5,-22)
+  {Trạng thái sau chuyển động};
+\end{scope}
+\node[anchor=north west,text=black,text width=140mm,align=left,font=\fontsize{7.8}{10}\selectfont]
+ at ([xshift=10mm,yshift=-61mm]current page.north west)
+ {\textbf{Ví dụ giữa stream:} cửa sổ 2--10 s giữ core 4--8 s; cửa sổ 6--14 s giữ core 8--12 s.\\
+ Hai lần xem có phần chung, nhưng chỉ ghép core 4--8 rồi 8--12 s: không lấy trùng frame.\\
+ Ở đầu/cuối stream: đệm phần thiếu, chỉ giữ dự đoán của frame thật.};
+\node[anchor=north west,text=black,font=\fontsize{10}{12}\selectfont]
+ at ([xshift=10mm,yshift=-74mm]current page.north west)
+ {$[400,3,2,368]\quad\longrightarrow\quad[B,3,2,400,368]$};
+\node[anchor=north west,text=black,font=\fontsize{7}{9}\selectfont]
+ at ([xshift=10mm,yshift=-82mm]current page.north west)
+ {$B$: batch; $3$: radar; $2$: kênh $R,D$; $400$: thời gian; $368$: range bins.};
+\end{tikzpicture}
+\end{frame}
+
+% Slide 8: supervision is restricted to eligible frames in the core.
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\node[anchor=north west,text=black,font=\fontsize{13.5}{16.2}\selectfont\bfseries]
+ at ([xshift=10mm,yshift=-7mm]current page.north west) {II. Tiền xử lý dữ liệu};
+\draw[black!45,line width=.5pt] ([xshift=10mm,yshift=-16mm]current page.north west) --
+ ([xshift=-10mm,yshift=-16mm]current page.north east);
+\node[anchor=north west,text=black,font=\fontsize{10}{12}\selectfont\bfseries]
+ at ([xshift=10mm,yshift=-20mm]current page.north west) {5. Tạo nhãn theo frame khi huấn luyện};
+
+\node[anchor=north west,text=black,text width=140mm,align=left,font=\fontsize{8}{10}\selectfont]
+ at ([xshift=10mm,yshift=-28mm]current page.north west)
+ {Nhãn là \textbf{đáp án cho từng frame}, được chuyển từ khoảng té BTC đã gán.
+ So dự đoán với đáp án để tính \textbf{loss (mức sai)} và cập nhật trọng số mô hình.};
+\node[anchor=north west,text=black,font=\fontsize{8}{10}\selectfont,inner sep=0pt]
+ at ([xshift=10mm,yshift=-39mm]current page.north west) {
+ \renewcommand{\arraystretch}{1.2}
+ \begin{tabular}{@{}p{12mm}p{93mm}p{27mm}@{}}
+ \textbf{Nhãn} & \textbf{Đáp án dùng để học} & \textbf{Tính mức sai}\\ \hline
+ $1$ & Frame thuộc cú té được chấm điểm & Có, trong core\\
+ $0$ & Frame nền / ngoài cú té & Có, trong core\\
+ $-1$ & Bỏ qua khi so dự đoán với đáp án (mask) & Không\\ \hline
+ \end{tabular}
+ };
+\node[anchor=north west,text=black,text width=140mm,align=left,font=\fontsize{7.8}{10}\selectfont]
+ at ([xshift=10mm,yshift=-59mm]current page.north west)
+ {\textbf{Bỏ qua vùng ignored:} gán $-1$ cho sự kiện BTC đánh dấu bỏ qua và 2 giây mỗi bên;
+ không ép mô hình học vùng này là không té. Nếu chồng cú té được chấm, giữ nhãn $1$.};
+\node[anchor=north west,text=black,text width=140mm,align=left,font=\fontsize{7.8}{10}\selectfont]
+ at ([xshift=10mm,yshift=-69mm]current page.north west)
+ {\textbf{Xem 8 giây, tính sai ở 4 giây giữa:} chỉ nhãn $0/1$ trong core tạo loss trực tiếp.
+ Hai bên giúp hiểu ngữ cảnh; phần đệm không phải dữ liệu thật nên cũng bỏ qua.};
+\node[anchor=north west,text=black,text width=140mm,align=left,font=\fontsize{7.8}{10}\selectfont]
+ at ([xshift=10mm,yshift=-79mm]current page.north west)
+ {\textbf{Không học từ tập kiểm tra:} tính hệ số chuẩn hóa RMS/scaler trên train rồi giữ nguyên
+ cho validation/test; không đưa nhãn của hai tập này vào đặc trưng.};
+\end{tikzpicture}
+\end{frame}
+\input{feature_learning_slides.tex}
+\input{cnn_context_visuals.tex}
+\input{ensemble_results_slides.tex}
+\end{document}

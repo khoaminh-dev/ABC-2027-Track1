@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "synthetic contracts, not full scratch convergence",
+  "checks": [
+    "327213-parameter backbone and exact training/inference state parity",
+    "base: real optimization, best/last export and exact interrupted CPU resume",
+    "context: real optimization, best/last export and exact interrupted CPU resume",
+    "train-only scaler, ignored mask, context margins excluded from direct loss",
+    "six saved networks: synthetic raw H5 to valid event CSV, 437 frames covered once",
+    "portable CLI: five synthetic test streams, five-column submission and official validator"
+  ]
+}

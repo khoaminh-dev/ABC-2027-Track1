@@ -1,0 +1,62 @@
+[
+  {
+    "source": "notebooks\\experiments\\01_cnn_tcn_sweep.ipynb",
+    "sha256": "6492e0de4eee1b3755e2a3503d4597dafa49c48a69ee0332df2b7a678caba172",
+    "extracted": "01_cnn_tcn_sweep.json",
+    "table_count": 22
+  },
+  {
+    "source": "notebooks\\experiments\\02_ignored_supervision.ipynb",
+    "sha256": "446cd2fbc63aaee301eca434eca3aa02966de31c1c6522c7de5b9869d5c1d87a",
+    "extracted": "02_ignored_supervision.json",
+    "table_count": 13
+  },
+  {
+    "source": "notebooks\\experiments\\03_context_state_fusion.ipynb",
+    "sha256": "ed6c00b5e6d6dd0c72aef28997d028e88e8470724dc4c963d36a78bd601aa61b",
+    "extracted": "03_context_state_fusion.json",
+    "table_count": 9
+  },
+  {
+    "source": "notebooks\\experiments\\04_event_level_fusion.ipynb",
+    "sha256": "5f1835e002719f6c0d3923f70feb5796b2fa55b302186fa32e3a63a219c46a3b",
+    "extracted": "04_event_level_fusion.json",
+    "table_count": 5
+  },
+  {
+    "source": "notebooks\\experiments\\05_stream_oof_proposal_refiner.ipynb",
+    "sha256": "4e716007880dfd291b404d3547055d9722e9064a2f04edb95f5fe3f0a4f90626",
+    "extracted": "05_stream_oof_proposal_refiner.json",
+    "table_count": 8
+  },
+  {
+    "source": "notebooks\\experiments\\06_recall_safe_six_model_refiner.ipynb",
+    "sha256": "16a179ab25ca65615d973abd63787eb65922fc834791645159071c1a7d87ca16",
+    "extracted": "06_recall_safe_six_model_refiner.json",
+    "table_count": 6
+  },
+  {
+    "source": "notebooks\\experiments\\07_marginal_rescue_selector.ipynb",
+    "sha256": "251a3fabb03168fd8945302f88809e7b335e738036a4569ea0e6a45cbc5490d0",
+    "extracted": "07_marginal_rescue_selector.json",
+    "table_count": 6
+  },
+  {
+    "source": "notebooks\\experiments\\08_six_member_oof_marginal_selector.ipynb",
+    "sha256": "3774efa906a05b7f9535f2e52ede3b5bd53284f0fac7ded48ae9fa8be17aa5e9",
+    "extracted": "08_six_member_oof_marginal_selector.json",
+    "table_count": 9
+  },
+  {
+    "source": "notebooks\\submission\\01_best083204_test_submission.ipynb",
+    "sha256": "24be32b0aca4e210dfc91738b01d44ae14b81de6020eaa18f18332cdee4ddc85",
+    "extracted": "01_best083204_test_submission.json",
+    "table_count": 1
+  },
+  {
+    "source": "notebooks\\baselines\\01_historical_072_train.ipynb",
+    "sha256": "ce2c6171e8e1b0cb30a1eede77187f001d249ca433b1c2e4086b23acee7cf7d0",
+    "extracted": "01_historical_072_train.json",
+    "table_count": 13
+  }
+]

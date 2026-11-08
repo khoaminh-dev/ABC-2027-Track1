@@ -1,0 +1,10 @@
+{
+  "fig01": "current inference and event_fusion_core.py",
+  "fig02": "training03_model_smoke.py and context_state_model.py",
+  "fig03": [
+    "04_event_level_fusion:table1",
+    "08_six_member_oof_marginal_selector:table6"
+  ],
+  "fig04": "04_event_level_fusion:table4",
+  "fig05": "pipeline/paper/data/real_example.npz; deliberately selected val_02 Chute04; no model predictions"
+}

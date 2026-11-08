@@ -1,0 +1,122 @@
+{
+  "execution": "Fixed executable configs in training_steps; descriptive JSON, not silently overridden CLI flags.",
+  "base_fit": {
+    "seed": 2027,
+    "epochs": 30,
+    "samples_per_epoch": 2048,
+    "batch_size": 8,
+    "learning_rate": 0.0003,
+    "minimum_learning_rate": 3e-05,
+    "warmup_epochs": 2,
+    "weight_decay": 0.0001,
+    "gradient_clip_norm": 5.0,
+    "minimum_epochs": 10,
+    "positive_weight": 1.0,
+    "early_stop_patience": 8,
+    "early_stop_min_delta": 0.0001,
+    "precision": "float32",
+    "num_workers": 0,
+    "progress_every_batches": 128,
+    "checkpoint_scope": "completed_epochs",
+    "selection": "official_mean_event_f1_then_start_median_then_false_alarms"
+  },
+  "base_plan": [
+    {
+      "run_id": "s3407_pw1_drop0.15",
+      "seed": 3407,
+      "positive_weight": 1.0,
+      "dropout": 0.15
+    },
+    {
+      "run_id": "s2027_pw1.5_drop0.15",
+      "seed": 2027,
+      "positive_weight": 1.5,
+      "dropout": 0.15
+    },
+    {
+      "run_id": "s3407_pw2_drop0.15",
+      "seed": 3407,
+      "positive_weight": 2.0,
+      "dropout": 0.15
+    },
+    {
+      "run_id": "s2027_pw1_drop0.15",
+      "seed": 2027,
+      "positive_weight": 1.0,
+      "dropout": 0.15
+    }
+  ],
+  "backbone_config": {
+    "name": "shared_range_encoder_temporal_conv_v1",
+    "input_frames": 400,
+    "core_frames": 200,
+    "context_frames_each_side": 100,
+    "batch_size": 8,
+    "samples_per_epoch": 1024,
+    "event_sample_fraction": 0.5,
+    "event_center_jitter_s": 1.0,
+    "range_channels": [
+      12,
+      24,
+      32
+    ],
+    "pooled_range_bins": 4,
+    "hidden_channels": 96,
+    "temporal_dilations": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "dropout": 0.15,
+    "pos_weight": 1.0,
+    "initial_positive_probability": 0.1,
+    "num_workers": 0,
+    "inference_mode": "windowed_noncausal",
+    "temporal_receptive_field_frames": 129
+  },
+  "context_fit_overrides": {
+    "seeds": [
+      2027,
+      3407
+    ],
+    "epochs": 30,
+    "minimum_epochs": 30,
+    "early_stop_patience": 31,
+    "checkpoint_selection": "D08"
+  },
+  "context_model_overrides": {
+    "use_context": true,
+    "context_features": 129,
+    "context_width": 32
+  },
+  "base_checkpoint_decoders": [
+    {
+      "high": 0.35,
+      "low": 0.2,
+      "merge_s": 0.2,
+      "min_s": 0.2
+    },
+    {
+      "high": 0.5,
+      "low": 0.3,
+      "merge_s": 0.2,
+      "min_s": 0.2
+    },
+    {
+      "high": 0.65,
+      "low": 0.4,
+      "merge_s": 0.2,
+      "min_s": 0.2
+    },
+    {
+      "high": 0.35,
+      "low": 0.2,
+      "merge_s": 0.2,
+      "min_s": 0.6
+    }
+  ],
+  "sampling": "2048 windows overrides architecture smoke-test default 1024",
+  "full_scratch_run_performed_during_packaging": false
+}

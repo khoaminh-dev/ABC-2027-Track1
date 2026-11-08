@@ -1,0 +1,6 @@
+{
+  "base_parameters": 327213,
+  "context_parameters": 347278,
+  "six_model_parameters": 2003408,
+  "note": "Code-derived parameter counts, no new training/inference benchmark"
+}

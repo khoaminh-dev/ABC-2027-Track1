@@ -1,0 +1,171 @@
+% Compact modular overview. Detailed explanatory prose belongs in speaker notes.
+% All dimensions and formulas remain native TeX/vector content.
+\newcommand{\pformula}[2][1.25mm]{\resizebox{!}{#1}{\fontsize{8}{9}\selectfont\everymath{}$#2$}}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={text=Navy,align=center,font=\fontsize{4.5}{5.5}\selectfont,inner sep=.55mm},
+ pbox/.style={rectangle,draw=Navy!80,line width=.3pt,fill=white,minimum height=5mm},
+ pflow/.style={-{Latex[length=.8mm,width=.55mm]},draw=Navy!80,line width=.35pt},
+ cflow/.style={pflow,draw=Purple,dashed},
+ note/.style={font=\fontsize{3.5}{4.3}\selectfont},
+ heading/.style={font=\fontsize{5.1}{6.2}\selectfont\bfseries},
+ ctxbox/.style={pbox,fill=PalePurple,draw=Purple,dashed}]
+\node[anchor=west,font=\fontsize{8}{9.5}\selectfont\bfseries] at (4,6)
+ {CNN--TCN Pipeline for UWB Fall Event Detection};
+
+% Three aligned modules; connectors use narrow gutters between them.
+\begin{scope}[transform canvas={yshift=2mm}]
+\draw[black!25,line width=.3pt] (3,12) rectangle (49,83);
+\draw[black!25,line width=.3pt] (53,12) rectangle (112,83);
+\draw[black!25,line width=.3pt] (117,12) rectangle (157,83);
+\node[heading] at (26,14.5) {(A) SIGNAL PREPARATION};
+\node[heading] at (82.5,14.5) {(B) FEATURE LEARNING};
+\node[heading] at (137,14.5) {(C) ENSEMBLE + EVENTS};
+
+% A: continuous features first; train-only fixed RMS, then windows.
+\node[pbox,fill=black!3,text width=26mm] (raw) at (26,21)
+ {Raw CIR / 50 Hz\\\pformula{[3\times T\times368]}};
+\node[pbox,fill=PaleBlue,text width=17mm] (ema) at (14,29)
+ {EMA residual\\\pformula{X_t-B_t\quad(\tau=3\,s)}};
+\node[pbox,fill=PaleBlue,text width=17mm] (diff) at (38,29)
+ {Frame difference\\\pformula{X_t-X_{t-1}}};
+\draw[pflow] (raw.south) -- (26,25.5) -| (ema.north);
+\draw[pflow] (26,25.5) -| (diff.north);
+\node[pbox,text width=29mm] (stack) at (26,36.5)
+ {Stack motion channels\\\pformula{F:[3\times2\times T\times368]}};
+\draw[pflow] (ema.south) -- (14,33) -| (stack.north);
+\draw[pflow] (diff.south) -- (38,33) -| (stack.north);
+\filldraw[fill=PaleBlue,draw=Blue,line width=.35pt] (5,41) rectangle (47,71);
+\node[font=\fontsize{4.5}{5.4}\selectfont\bfseries] at (26,43) {RMS NORMALIZATION + asinh};
+\draw[Blue!60,dashed,line width=.25pt] (6,45) rectangle (46,56.5);
+\node[note,anchor=west,text=Blue] at (7,46.2) {RMS estimated from the training set};
+\node[pbox,text width=8mm,note,minimum height=4.5mm] (train) at (11,50)
+ {Training\\features};
+\node[pbox,text width=14mm,note,minimum height=4.5mm] (rms) at (26,50)
+ {Per radar / channel\\\resizebox{13mm}{!}{\fontsize{8}{9}\selectfont$\mathrm{RMS}_{r,c}=\sqrt{\operatorname{mean}_{s,t,b} F_{s,r,c,t,b}^{2}}$}};
+\node[pbox,text width=8mm,note,minimum height=4.5mm] (fixed) at (41,50)
+ {6 fixed\\RMS values};
+\draw[pflow,draw=Blue,dashed] (train.east) -- (rms.west);
+\draw[pflow,draw=Blue,dashed] (rms.east) -- (fixed.west);
+\node[note] at (26,54.5) {Fit once; frozen for val/test; no per-window fitting};
+\node[pbox,text width=25mm] (scale) at (26,60.8)
+ {Per-channel scaling\\\pformula{Z_{r,c,t,b}=F_{r,c,t,b}/\mathrm{RMS}_{r,c}}};
+\node[pbox,text width=25mm] (compress) at (26,67.5)
+ {Signed amplitude compression\\\pformula{\widetilde F=\operatorname{asinh}(Z)}};
+\draw[pflow] (stack.west) -- (4,36.5) -- (4,60.8) -- (scale.west);
+\draw[pflow,draw=Blue] (fixed.south) -- (41,60.8) -- (scale.east);
+\draw[pflow] (scale.south) -- (compress.north);
+\node[pbox,fill=PaleBlue,text width=31mm] (window) at (26,77)
+ {Window 8 s / stride 4 s\\\pformula{[3\times2\times400\times368]}};
+\draw[pflow] (compress.south) -- (window.north);
+
+% B: one representative encoder, shared across the separated radar tensors.
+\filldraw[fill=PaleBlue,draw=Blue,line width=.35pt] (55,18) rectangle (110,51.5);
+\node[heading] at (82.5,20) {SHARED PER-RADAR CNN};
+\node[pbox,text width=29mm] (input) at (82.5,25.5)
+ {Input window\\\pformula{[3\times2\times400\times368]}};
+\node[note,fill=PaleBlue,inner sep=.1mm] at (103,28.7) {Split radar axis};
+\foreach \r/\xx in {1/63.5,2/82.5,3/101.5}{
+ \node[pbox,minimum height=3mm,text width=14mm] (radar\r) at (\xx,31.5) {Radar \r};
+ \draw[pflow] (input.south) -- (82.5,29) -| (radar\r.north);
+}
+\node[note] at (82.5,34.2) {Each: $[2\times400\times368]$ / same weights $\theta$};
+\node[pbox,text width=11mm,minimum height=7.5mm,font=\fontsize{3.7}{4.5}\selectfont] (c1) at (61.8,40.5)
+ {Conv2D + GELU\\\pformula[.9mm]{k=3\times9} / \pformula[.9mm]{s=1\times4}\\\pformula[.95mm]{12\times400\times92}};
+\node[pbox,text width=11mm,minimum height=7.5mm,font=\fontsize{3.7}{4.5}\selectfont] (c2) at (75.6,40.5)
+ {Conv2D + GELU\\\pformula[.9mm]{k=3\times7} / \pformula[.9mm]{s=1\times4}\\\pformula[.95mm]{24\times400\times23}};
+\node[pbox,text width=11mm,minimum height=7.5mm,font=\fontsize{3.7}{4.5}\selectfont] (c3) at (89.4,40.5)
+ {Conv2D + GELU\\\pformula[.9mm]{k=1\times5} / \pformula[.9mm]{s=1\times2}\\\pformula[.95mm]{32\times400\times12}};
+\node[pbox,text width=11mm,minimum height=7.5mm,font=\fontsize{3.7}{4.5}\selectfont] (pool) at (103.2,40.5)
+ {Adaptive avg pool\\Range $12\to4$\\\pformula[.95mm]{32\times400\times4}};
+% The three independent applications are illustrated by a single shared path.
+\foreach \r in {1,2,3}{\draw[Navy!70,line width=.25pt] (radar\r.south) -- (radar\r.south |- 0,35.5);}
+\draw[Navy!70,line width=.25pt] (63.5,35.5) -- (101.5,35.5);
+\draw[pflow] (63.5,35.5) -- (61.8,35.5) -- (c1.north);
+\draw[pflow] (c1.east) -- (c2.west);
+\draw[pflow] (c2.east) -- (c3.west);
+\draw[pflow] (c3.east) -- (pool.west);
+\foreach \r/\xx in {1/63.5,2/82.5,3/101.5}{
+ \draw[Blue!55,line width=.2pt,fill=white] (\xx-7.4,45.8) rectangle (\xx+8.2,50.2);
+ \node[pbox,text width=14mm,minimum height=4.4mm,inner sep=.3mm] (h\r) at (\xx,48.5)
+ {$H_{n,\r}$\\\pformula[.95mm]{32\times400\times4}};
+ \draw[pflow] (pool.south) -- (103.2,45) -| (h\r.north);
+}
+\node[pbox,text width=24mm] (cat) at (96,56)
+ {Concat / $3\times32\times4$\\\pformula{[384\times400]}};
+% Three distinct input ports: no merged bus or crossings above Concat.
+\draw[pflow] (h1.south) -- (63.5,52) -- (87,52) -- (87,52 |- cat.north);
+\draw[pflow] (h2.south) -- (82.5,51.2) -- (96,51.2) -- (cat.north);
+\draw[pflow] (h3.south) -- (h3.south |- cat.north);
+\node[pbox,fill=PaleCyan,text width=24mm] (fusion) at (96,63)
+ {$1\times1$ radar fusion\\\pformula{Z_{\mathrm{CNN}}:[96\times400]}};
+\draw[pflow] (cat.south) -- (fusion.north);
+% A compact auxiliary path explains source, fixed statistics, and learned encoder.
+\filldraw[fill=PalePurple!60,draw=Purple,dashed,line width=.3pt] (55,53.5) rectangle (79,81.5);
+\node[font=\fontsize{3.5}{4.3}\selectfont\bfseries,text=Purple] at (67,55) {CONTEXT / 2 MODELS};
+\node[pbox,draw=Purple,text width=20mm,note,minimum height=3.5mm] (ctxsource) at (67,58)
+ {CIR + residual + difference\\Continuous stream / no labels};
+\node[pbox,draw=Purple,text width=20mm,font=\fontsize{3.3}{4}\selectfont,minimum height=4.5mm] (ctxfeatures) at (67,63.5)
+ {Now + before/after 1, 2, 4 s\\Motion / profile / radar corr.\\129 descriptors per frame};
+\node[pbox,draw=Purple,text width=20mm,note,minimum height=4.5mm] (ctxscale) at (67,69)
+ {Train mean/std; frozen\\Standardize + clip $[-8,8]$};
+\node[pbox,draw=Purple,text width=20mm,font=\fontsize{3.5}{4.2}\selectfont,minimum height=7mm] (ctxenc) at (67,76)
+ {\textbf{Context encoder}\\\pformula[.95mm]{1\times1:\ 129\to32} + GELU\\TCN blocks: $d=1,2$\\LN + \pformula[.95mm]{1\times1:\ 32\to96}};
+\node[ctxbox,text width=6mm,minimum height=3mm] (gain) at (85,76) {$\times g$};
+\node[circle,draw=Navy,line width=.3pt,fill=white,inner sep=0,minimum size=2.5mm] (add) at (96,70) {$+$};
+\node[pbox,fill=PaleOrange,text width=13mm,note,minimum height=6mm] (tcn) at (103,78)
+ {TCN + head\\+ sigmoid\\$p_m(t)$};
+\draw[cflow] (ctxsource.south) -- (ctxfeatures.north);
+\draw[cflow] (ctxfeatures.south) -- (ctxscale.north);
+\draw[cflow] (ctxscale.south) -- (ctxenc.north);
+\draw[cflow] (ctxenc.east) -- (gain.west);
+\draw[cflow] (gain.east) -- (96,76) -- (add.south);
+\draw[pflow] (fusion.south) -- (add.north);
+\draw[pflow] (add.east) -- (103,70) -- (tcn.north);
+\node[note,text=Purple,anchor=east] at (94.5,70) {$Z_{\mathrm{CNN}}+gZ_{\mathrm{ctx}}$};
+\node[note,text=Purple,align=left,anchor=west] at (80,81.5)
+ {$g$: learned, init 0.1\\Offline: uses up to 4 s future};
+\draw[pflow] (window.east) -- (51,77) -- (51,25.5) -- (input.west);
+
+% C: preserve the anchor/proposal logic, arranged as two short lanes.
+\node[note,text width=37mm] at (137,17.5)
+ {Same window / 6 separately trained checkpoints\\Load saved weights; inference only};
+\node[pbox,fill=PaleGreen,text width=16.5mm,font=\fontsize{3.9}{4.8}\selectfont,minimum height=8mm] (base) at (127,25.5)
+ {\textbf{4 CNN--TCN models}\\Without context\\\pformula[1mm]{\theta_1,\theta_2,\theta_3,\theta_4}\\\pformula[1mm]{p_1(t),\ldots,p_4(t)}};
+\node[ctxbox,text width=16.5mm,font=\fontsize{3.9}{4.8}\selectfont,minimum height=8mm] (ctxprobs) at (147,25.5)
+ {\textbf{2 CNN--TCN models}\\With context\\\pformula[1mm]{\theta_5,\theta_6}\\\pformula[1mm]{p_5(t),p_6(t)}};
+\node[pbox,fill=PaleGreen,text width=16.5mm,font=\fontsize{4}{4.8}\selectfont] (basemean) at (127,34)
+ {Mean of 4 outputs\\\pformula[1.5mm]{\bar p_B=\frac{p_1+p_2+p_3+p_4}{4}}};
+\node[ctxbox,text width=16.5mm,font=\fontsize{4}{4.8}\selectfont] (ctxmean) at (147,34)
+ {Mean of 2 outputs\\\pformula[1.5mm]{\bar p_C=\frac{p_5+p_6}{2}}};
+\draw[pflow] (base.south) -- (basemean.north);
+\draw[cflow] (ctxprobs.south) -- (ctxmean.north);
+\node[pbox,fill=PaleGreen,text width=29mm,font=\fontsize{4}{4.8}\selectfont] (blend) at (137,43)
+ {75/25 probability blend\\\pformula[1mm]{p=0.75\bar p_B+0.25\bar p_C}\\{\fontsize{3.2}{3.9}\selectfont Per model: 18.75\% base / 12.5\% context}};
+\draw[pflow] (basemean.south) -- (127,38.5) -| (blend.north);
+\draw[cflow] (ctxmean.south) -- (147,38.5) -| (blend.north);
+\node[pbox,fill=PaleOrange,text width=23mm] (anchor) at (137,51) {Anchor decoder E35};
+\draw[pflow] (blend.south) -- (anchor.north);
+\node[pbox,fill=PaleOrange,text width=22mm] (proposal) at (142,58) {Proposal decoder D08};
+\draw[cflow] (ctxmean.east) -- (156.5,34) -- (156.5,58) -- (proposal.east);
+\node[pbox,fill=PaleOrange,text width=22mm] (agreement) at (142,65)
+ {Dual-context agreement};
+\draw[cflow] (proposal.south) -- (agreement.north);
+\node[pbox,fill=PaleOrange,text width=27mm] (events) at (137,73)
+ {Event fusion\\keep anchors + rescue};
+\draw[pflow] (anchor.west) -- (120,51) -- (120,73) -- (events.west);
+\draw[cflow] (agreement.south) -- (142,69) -| (events.north);
+\node[pbox,fill=PaleGreen,text width=30mm,minimum height=3mm] (output) at (137,80)
+ {\pformula[1.05mm]{t_{\mathrm{start}},\ t_{\mathrm{end}},\ \mathrm{score},\ t_{\mathrm{alarm}}}};
+\draw[pflow] (events.south) -- (output.north);
+\draw[pflow] (tcn.east) -- (114,78) -- (114,20.5) -- (127,20.5) -- (base.north);
+\draw[cflow] (127,20.5) -- (147,20.5) -- (ctxprobs.north);
+\end{scope}
+\node[note,anchor=west] at (4,87)
+ {Tensor order: channels $\times$ time $\times$ range. Batch axis omitted. Retain and stitch only the 4-s cores.};
+\node[note,anchor=east,text=Purple] at (156,87) {Dashed: context branch / train-only RMS fit};
+\end{scope}
+\end{tikzpicture}
+\end{frame}

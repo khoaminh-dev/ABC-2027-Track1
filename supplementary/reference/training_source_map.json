@@ -1,0 +1,46 @@
+[
+  {
+    "step": "training_steps/01_setup.py",
+    "sha256": "f7b14a66ce502f7a1b02a282536aaaf16615adf10f05d8185ef528e425fe158e"
+  },
+  {
+    "step": "training_steps/02_signal_cache.py",
+    "sha256": "5626098296e1805ae5839d3f2d316ed7a5e9a08846afe97dd32373a12884536a"
+  },
+  {
+    "step": "training_steps/03_backbone.py",
+    "sha256": "dd3557acdc61f6def5e5bc6e7ccfe82e60d02da1a9be1c23825a45c551b1f8d3"
+  },
+  {
+    "step": "training_steps/04_evaluation.py",
+    "sha256": "017f735be4041aeccde71ab633e08f502afa7cff0e634880200dba9c731772b2"
+  },
+  {
+    "step": "training_steps/05_train_base.py",
+    "sha256": "5c9ccf42329be8343187d8c5692aa5d0b77481c2aeda161c32da23095834d79d"
+  },
+  {
+    "step": "training_steps/06_export_base.py",
+    "sha256": "8de209e4fcde39a821e66977ad196eec6d53473366e72bcf795aa77a32015f43"
+  },
+  {
+    "step": "training_steps/07_context_features_cache.py",
+    "sha256": "d9e081beac49aa82cb2e6a41af6f182ea2ffb262c1ece2c977f9f57986c270ec"
+  },
+  {
+    "step": "training_steps/08_context_model.py",
+    "sha256": "d4c0c738cf87db6b17dfc651d248c8aa9f8a93737fab15e5146b2c73f0cd189c"
+  },
+  {
+    "step": "training_steps/09_context_training_definitions.py",
+    "sha256": "c6320f68613f70f0147dc79889d1983c6ae0ed3a7e04721a620ec93fdd2e20b9"
+  },
+  {
+    "step": "training_steps/10_train_context.py",
+    "sha256": "81afb4a8c224b2f70e4e387f4cb59453ca7ffe2a42bcee2a90a658447760b833"
+  },
+  {
+    "step": "training_steps/11_export_fusion.py",
+    "sha256": "4d4ccd31708eb059134edde4bfd030d36a0af8926a0df7fd941687e7e40980fe"
+  }
+]

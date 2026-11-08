@@ -1,0 +1,43 @@
+% Preprocessing item 3. RMS scales amplitudes; asinh compresses, not clips.
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={text=black,anchor=north west,align=left,inner sep=0,font=\fontsize{8}{10.5}\selectfont}]
+\node[font=\fontsize{13.5}{16.2}\selectfont\bfseries] at (10,7) {II. Tiền xử lý dữ liệu};
+\draw[black!45,line width=.5pt] (10,16) -- (150,16);
+\node[font=\fontsize{10}{12}\selectfont\bfseries] at (10,20)
+ {3. Chuẩn hóa RMS và nén biên độ bằng asinh};
+\node[text width=140mm] at (10,28)
+ {$F$: hai kênh chuyển động (EMA residual và frame difference) trên stream liên tục.};
+
+\node[font=\fontsize{8.7}{11}\selectfont\bfseries] at (10,36) {A. Đưa sáu kênh về thang đo tương đương};
+\node[draw=black,line width=.5pt,anchor=north,inner sep=2mm,
+ font=\fontsize{10.5}{13}\selectfont] at (43,43)
+ {$\mathrm{RMS}_{r,c}=\sqrt{\operatorname{mean}_{s,t,b}\!\left(F_{s,r,c,t,b}^{2}\right)}$};
+\node[anchor=north,font=\fontsize{10.5}{13}\selectfont] at (43,57)
+ {$Z_{r,c,t,b}=\dfrac{F_{r,c,t,b}}{\mathrm{RMS}_{r,c}}$};
+\node[text width=65mm,font=\fontsize{7.2}{9.5}\selectfont] at (10,68)
+ {Tính \textbf{6 giá trị RMS trên train}: 3 radar $\times$ 2 kênh.\\
+ $s$: stream train; $t$: frame; $b$: range bin.\\
+ $r$: radar; $c$: kênh chuyển động.};
+
+\draw[black!25,line width=.4pt] (79,36) -- (79,78);
+\node[font=\fontsize{8.7}{11}\selectfont\bfseries] at (85,36) {B. Nén các giá trị có độ lớn cực đại};
+\node[draw=black,line width=.5pt,anchor=north,inner sep=2mm,
+ font=\fontsize{10.5}{13}\selectfont] at (117.5,43)
+ {$\widetilde F_{r,c,t,b}=\operatorname{asinh}(Z_{r,c,t,b})$};
+\node[text width=65mm] at (85,56)
+ {\textbf{Giảm độ lớn nhưng giữ dấu âm/dương.}\\
+ Gần 0: gần tuyến tính; khi $|Z|$ lớn: nén mạnh.};
+\node[text width=65mm,font=\fontsize{7.8}{10.5}\selectfont] at (85,67)
+ {Ví dụ: $1\to0{,}88$; $10\to3{,}00$; $100\to5{,}30$.\\
+ Giá trị âm đổi đối xứng: $-10\to-3{,}00$.\\
+ Không cắt ngọn; không ép về khoảng $[0,1]$.};
+\draw[black!30,line width=.4pt] (10,79) -- (150,79);
+\node[text width=140mm,font=\fontsize{7.5}{9.5}\selectfont] at (10,81)
+ {\textbf{RMS chỉ tính một lần trên train, giữ cố định cho validation/test.}
+ Áp dụng RMS $\to$ asinh trên stream \textbf{trước khi cắt cửa sổ}; không tính lại RMS theo từng cửa sổ.};
+\end{scope}
+\end{tikzpicture}
+\end{frame}

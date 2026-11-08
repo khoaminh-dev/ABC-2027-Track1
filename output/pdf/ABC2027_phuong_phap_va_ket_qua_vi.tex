@@ -1,0 +1,923 @@
+% ABC 2027 Track 1: editable Vietnamese Beamer source.
+% Compile with XeLaTeX (twice) or Tectonic. No external image assets required.
+% In Overleaf: choose XeLaTeX. Arial is used if installed, otherwise TeX Gyre Heros.
+% Speaker narration and source paths are included in hidden Beamer notes.
+\documentclass[aspectratio=169]{beamer}
+\usepackage{fontspec}
+\usepackage{fix-cm}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{array,colortbl}
+\usepackage[absolute,overlay]{textpos}
+\geometry{paperwidth=960bp,paperheight=540bp}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
+\renewcommand{\familydefault}{\sfdefault}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeameroption{hide notes}
+\definecolor{ink}{HTML}{374151}
+\definecolor{rulegray}{HTML}{CDD3DA}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\textblockorigin{0bp}{0bp}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hypersetup{pdftitle={ABC 2027: Phương pháp và kết quả},pdfsubject={Radar fall event detection},pdfauthor={ABC 2027 Track 1}}
+\begin{document}
+
+% ================= SLIDE 1 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Phát hiện khoảng té ngã từ tín hiệu radar\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,106.500bp)
+{\raggedright\fontsize{21.75}{26.10}\selectfont\color[HTML]{2B6388}\bfseries Bài toán định vị sự kiện trên stream liên tục\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,163.500bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{161.325bp}|p{677.325bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][45.300bp][c]{161.325bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries Thành phần} & \cellcolor[HTML]{EEF3F7}\parbox[c][45.300bp][c]{677.325bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries Nội dung} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{161.325bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Đầu vào} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{677.325bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Ba radar UWB, 50 frame/giây, 368 bin mỗi radar} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{161.325bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Đầu ra} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{677.325bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Các khoảng \([t_{\mathrm{start}},t_{\mathrm{end}})\) kèm score} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{161.325bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Phương pháp} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{677.325bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}CNN--TCN, đặc trưng ngữ cảnh và ensemble 6 mô hình} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{161.325bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Kết quả} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{677.325bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Mean event \(F_1\) = 0,83204 trên validation development} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,422.250bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Thuyết minh theo thứ tự: dữ liệu, tiền xử lý, học mô hình, suy luận và đánh giá.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}1/24\par}
+\end{textblock*}
+\note{\small Hãy hình dung ta nhận một bản ghi radar dài, trong đó có nhiều hoạt động liên tiếp. Ta chưa biết cú té xuất hiện ở đâu. Hệ thống phải vừa tìm được cú té, vừa chỉ ra thời điểm bắt đầu và kết thúc. Phương pháp hiện tại dùng CNN--TCN, thêm một nhánh đặc trưng ngữ cảnh, rồi kết hợp sáu mô hình. Điểm tốt nhất đã xác minh là 0,83204 trên validation. Đây là kết quả phát triển mô hình, chưa phải kết quả test độc lập.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/baselines/04\_latest\_083204\_train.ipynb\\
+- notebooks/cells/latest083\_fusion\_export.py}
+\end{frame}
+
+% ================= SLIDE 2 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Một stream chứa những gì?\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(42.000bp,114.750bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Trục thời gian\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(42.000bp,147.000bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}50 Hz: mỗi frame cách nhau 0,02 giây.\\
+Một stream có nhiều hoạt động liên tiếp và có thể chứa nhiều cú té.\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,114.750bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Bên trong một frame\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,147.000bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}3 radar: 29171, 29444, 30722.\\
+Mỗi radar có 368 bin tín hiệu CIR.\\
+H5 lưu mảng có dạng (3, T, 368).\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,285.750bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{168.825bp}|p{669.825bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][38.175bp][c]{168.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Khái niệm} & \cellcolor[HTML]{EEF3F7}\parbox[c][38.175bp][c]{669.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Cách hiểu} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][38.175bp][c]{168.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Frame} & \cellcolor[HTML]{FFFFFF}\parbox[c][38.175bp][c]{669.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Một lát cắt tín hiệu tại một thời điểm} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][38.175bp][c]{168.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Window} & \cellcolor[HTML]{FFFFFF}\parbox[c][38.175bp][c]{669.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Đoạn ngắn trích từ stream để đưa vào mô hình} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][38.175bp][c]{168.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Event} & \cellcolor[HTML]{FFFFFF}\parbox[c][38.175bp][c]{669.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Một khoảng té có thời điểm bắt đầu và kết thúc} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}2/24\par}
+\end{textblock*}
+\note{\small Một stream là chuỗi frame xếp theo thời gian. Mỗi frame chứa tín hiệu của ba radar, mỗi radar có 368 giá trị theo bin trễ hoặc khoảng cách. Cứ 20 mili giây có một frame mới. Các stream của bài toán được xây dựng từ các đoạn nguồn, có nhiều hoạt động và có thể có nhiều lần té. Mô hình phải đọc cả nền hoạt động thường ngày. Các bin không phải 368 hành động, cũng không thể tự quy đổi sang mét nếu thiếu thông tin hiệu chuẩn.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/baselines/04\_latest\_083204\_train.ipynb\\
+- notebooks/cells/training02\_prepare\_cache.py}
+\end{frame}
+
+% ================= SLIDE 3 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Dữ liệu và nhãn tham chiếu\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,114.750bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{144.960bp}|p{93.960bp}|p{168.960bp}|p{206.460bp}|p{168.960bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][47.050bp][c]{144.960bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries Tập} & \cellcolor[HTML]{EEF3F7}\parbox[c][47.050bp][c]{93.960bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries Stream} & \cellcolor[HTML]{EEF3F7}\parbox[c][47.050bp][c]{168.960bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries Thời lượng} & \cellcolor[HTML]{EEF3F7}\parbox[c][47.050bp][c]{206.460bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries Té được chấm} & \cellcolor[HTML]{EEF3F7}\parbox[c][47.050bp][c]{168.960bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries Ignored} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{144.960bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Train} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{93.960bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}13} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{168.960bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}6,1819 giờ} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{206.460bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}186} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{168.960bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}173} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{144.960bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Validation} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{93.960bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}5} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{168.960bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}2,0488 giờ} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{206.460bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}67} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{168.960bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}52} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{420.000bp}(42.000bp,292.500bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Nhãn cho từng frame\par}
+\end{textblock*}
+\begin{textblock*}{420.000bp}(42.000bp,324.750bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}1: té được chấm.\\
+0: ngoài vùng té.\\
+\ensuremath{-}1: bỏ khỏi loss, gồm ignored \ensuremath{\pm}2 giây.\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,292.500bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Mức mất cân bằng trên train\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,324.750bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}93,94\% negative, 1,62\% positive.\\
+4,44\% frame bị mask.\\
+Chute01--04 chỉ dùng phân tích theo nhóm.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}3/24\par}
+\end{textblock*}
+\note{\small Ta giữ nguyên split chính thức: 13 stream train và 5 stream validation. Số lần té được chấm là 186 ở train và 67 ở validation. Các event có cờ ignore vẫn tồn tại trong dữ liệu, nhưng pipeline tốt nhất che chúng khỏi loss theo quy tắc đã định. Mô hình chỉ dự đoán té hoặc ngoài té. Chute01 đến Chute04 là nhóm con dùng phân tích lỗi, không phải bốn đầu ra phân loại của hệ thống. Tập train chỉ có khoảng 1,62 phần trăm frame positive nên bài toán mất cân bằng rõ rệt.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/baselines/04\_latest\_083204\_train.ipynb\\
+- notebooks/cells/training02\_prepare\_cache.py}
+\end{frame}
+
+% ================= SLIDE 4 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Định vị sự kiện và cách tính điểm\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{426.000bp}(42.000bp,118.500bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Độ khớp theo thời gian\par}
+\end{textblock*}
+\begin{textblock*}{426.000bp}(42.000bp,150.750bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\(\displaystyle \operatorname{tIoU}(I,\widehat I)=\frac{|I\cap\widehat I|}{|I\cup\widehat I|}\)
+\par\vspace{0.8em} \(|I|\): thời lượng của khoảng \(I\).
+\par\vspace{0.8em} Ví dụ: \(I=[10;12)\), \(\widehat I=[10{,}5;12{,}5)\).
+\par\vspace{0.7em} \(\displaystyle \operatorname{tIoU}=\frac{1{,}5}{2{,}5}=0{,}60\).\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,118.500bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Chỉ số chính\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,150.750bp)
+{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\(\displaystyle F_1(\theta)=\frac{2\,\mathrm{TP}_{\theta}}{2\,\mathrm{TP}_{\theta}+\mathrm{FP}_{\theta}+\mathrm{FN}_{\theta}}\)
+\par\vspace{1em} \(\displaystyle \overline{F}_1=\frac{1}{3}\sum_{\theta\in\Theta}F_1(\theta),\qquad\Theta=\{0{,}1;0{,}3;0{,}5\}\)
+\par\vspace{0.8em} \(\theta\) là ngưỡng tIoU để ghép event.\par Mỗi GT ghép tối đa một dự đoán.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,387.000bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\bfseries 0,83204 là mean event \(F_1\); không diễn giải thành “83,2\% mọi hành động đều đúng”.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,447.750bp)
+{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{66717D}TP: té khớp đúng. FP: báo giả. FN: té bị bỏ sót.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}4/24\par}
+\end{textblock*}
+\note{\small Dự đoán có té thôi chưa đủ. Khoảng dự đoán còn phải khớp đủ tốt với khoảng tham chiếu. Temporal IoU lấy độ dài giao chia cho độ dài hợp. Trong ví dụ minh họa này, khoảng chuẩn từ 10 đến 12 giây và dự đoán từ 10,5 đến 12,5 giây cho tIoU bằng 0,6. Điểm chính lấy trung bình F1 ở ba ngưỡng 0,1, 0,3 và 0,5. F1 tổng hợp khả năng tìm đủ event và hạn chế báo giả. Ta gộp event toàn validation trước khi tính điểm.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- data/src/abc2027/evaluate.py}
+\end{frame}
+
+% ================= SLIDE 5 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Quy trình xử lý tổng thể\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,112.500bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{69.900bp}|p{431.400bp}|p{318.900bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][45.086bp][c]{69.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Bước} & \cellcolor[HTML]{EEF3F7}\parbox[c][45.086bp][c]{431.400bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Thao tác} & \cellcolor[HTML]{EEF3F7}\parbox[c][45.086bp][c]{318.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Sản phẩm} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{69.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}1} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{431.400bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Đọc stream H5} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{318.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}CIR theo thời gian} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{69.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}2} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{431.400bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}EMA, sai phân, RMS và asinh} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{318.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}2 kênh tín hiệu mỗi radar} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{69.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}3} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{431.400bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Cửa sổ 8 giây, CNN--TCN} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{318.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Xác suất té từng frame} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{69.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}4} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{431.400bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Ghép 4 mô hình cũ và 2 context} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{318.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Xác suất ensemble toàn stream} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{69.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}5} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{431.400bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Giải mã E35 và bổ sung event context} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{318.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Danh sách khoảng té} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{69.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}6} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{431.400bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Xuất CSV, matching và chấm điểm} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.086bp][c]{318.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Mean event \(F_1\)} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,454.500bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\bfseries Nhãn và metadata nguồn không đi vào đầu vào suy luận của mô hình.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}5/24\par}
+\end{textblock*}
+\note{\small Ta đi qua sáu công đoạn. Đầu tiên đọc stream. Sau đó tạo hai kênh biến đổi tín hiệu và chuẩn hóa bằng thống kê chỉ lấy từ train. Các cửa sổ tám giây đi vào nhóm mô hình, với phần bốn giây ở giữa dùng làm dự đoán chính. Nhóm context có thêm các thống kê mô tả tín hiệu trước và sau. Ta ghép xác suất theo frame, giải mã thành các khoảng event, rồi bổ sung một số ứng viên context theo quy tắc cố định. Cuối cùng xuất CSV và chấm bằng evaluator chính thức.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/cells/training02\_prepare\_cache.py\\
+- notebooks/cells/training03\_model\_smoke.py\\
+- notebooks/cells/context\_state\_features.py\\
+- notebooks/cells/event\_fusion\_core.py\\
+- notebooks/cells/latest083\_fusion\_export.py}
+\end{frame}
+
+% ================= SLIDE 6 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Tiền xử lý: hai cách nhìn chuyển động\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{420.000bp}(42.000bp,122.250bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Kênh 1: EMA residual\par}
+\end{textblock*}
+\begin{textblock*}{420.000bp}(42.000bp,154.500bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\(\displaystyle b_n=(1-\alpha)b_{n-1}+\alpha x_n\)
+\par\vspace{0.7em} \(r_n=x_n-b_n,\qquad b_0=x_0\)
+\par\vspace{0.9em} Nền \(b_n\) thay đổi chậm, \(\tau=3\,\mathrm{s}\).
+\par Residual biểu diễn sai khác với nền.\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,122.250bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Kênh 2: frame difference\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,154.500bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\(\displaystyle d_n=x_n-x_{n-1},\qquad d_0=0\)
+\par\vspace{0.9em} Sai phân giữa hai frame cách nhau \(20\,\mathrm{ms}\).
+\par\vspace{0.7em} \(x_n\): CIR tại frame \(n\), tính riêng\par cho từng radar và từng range bin.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,398.250bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\bfseries Tính liên tục theo stream. Chỉ khởi tạo lại trạng thái tại đầu stream.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,441.750bp)
+{\raggedright\fontsize{20.25}{24.30}\selectfont\color[HTML]{66717D}\(\displaystyle \alpha=1-\exp\!\left(-\frac{1}{f_s\tau}\right)\approx0{,}00664,\qquad f_s=50\,\mathrm{Hz}\)\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}6/24\par}
+\end{textblock*}
+\note{\small Tín hiệu gốc có cả thành phần nền và chuyển động. EMA tạo một nền cập nhật chậm với hằng số thời gian ba giây. Lấy tín hiệu hiện tại trừ nền này tạo kênh residual. Kênh còn lại lấy frame hiện tại trừ frame liền trước, nên nhấn mạnh thay đổi nhanh. Hai kênh bổ sung nhau, không phải hai phép đo vật lý độc lập. Ta tính chúng liên tục trên cả stream rồi mới chia window, tránh tạo biên giả ở đầu từng cửa sổ. EMA giảm ảnh hưởng thành phần tĩnh, nhưng không bảo đảm xóa mọi nhiễu hay khác biệt phòng.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/cells/training02\_prepare\_cache.py}
+\end{frame}
+
+% ================= SLIDE 7 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Chuẩn hóa biên độ bằng dữ liệu train\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,108.750bp)
+{\raggedright\fontsize{22.50}{27.00}\selectfont\color[HTML]{2B6388}\bfseries \(\displaystyle z_{n,r,c,k}=\operatorname{arsinh}\!\left(\frac{u_{n,r,c,k}}{s_{r,c}}\right)\)\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,240.000bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{176.400bp}|p{321.900bp}|p{321.900bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][35.175bp][c]{176.400bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries Radar} & \cellcolor[HTML]{EEF3F7}\parbox[c][35.175bp][c]{321.900bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries RMS residual} & \cellcolor[HTML]{EEF3F7}\parbox[c][35.175bp][c]{321.900bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries RMS sai phân} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][35.175bp][c]{176.400bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}29171} & \cellcolor[HTML]{FFFFFF}\parbox[c][35.175bp][c]{321.900bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}2,479684 \ensuremath{\times} \(10^{-4}\)} & \cellcolor[HTML]{FFFFFF}\parbox[c][35.175bp][c]{321.900bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}3,305535 \ensuremath{\times} \(10^{-5}\)} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][35.175bp][c]{176.400bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}29444} & \cellcolor[HTML]{FFFFFF}\parbox[c][35.175bp][c]{321.900bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}2,80443\(3\times10^{-4}\)} & \cellcolor[HTML]{FFFFFF}\parbox[c][35.175bp][c]{321.900bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}1,048838 \ensuremath{\times} \(10^{-4}\)} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][35.175bp][c]{176.400bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}30722} & \cellcolor[HTML]{FFFFFF}\parbox[c][35.175bp][c]{321.900bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}2,98963\(3\times10^{-4}\)} & \cellcolor[HTML]{FFFFFF}\parbox[c][35.175bp][c]{321.900bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}1,155361 \ensuremath{\times} \(10^{-4}\)} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,401.250bp)
+{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}\(u\): residual hoặc sai phân. \(r\): radar, \(c\): kênh, \(k\): bin.\par \(\mathcal T_{\mathrm{train}}\): toàn bộ frame train. Giữ cố định \(s_{r,c}\) khi suy luận.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,455.250bp)
+{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{66717D}Cache sau tiền xử lý: (T, 3 radar, 2 kênh, 368 bin).\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}7/24\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,165.000bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\(\displaystyle s_{r,c}=\sqrt{\frac{1}{368\,|\mathcal T_{\mathrm{train}}|}\sum_{n\in\mathcal T_{\mathrm{train}}}\sum_{k=1}^{368}u_{n,r,c,k}^{\,2}}\)\par}
+\end{textblock*}
+\note{\small Các radar và các kênh có thang biên độ khác nhau. RMS tạo một thước đo điển hình cho từng radar và từng kênh, tổng cộng sáu giá trị. Ta chỉ fit RMS trên train, sau đó giữ cố định cho validation và test. Phép asinh giữ dấu của tín hiệu, gần tuyến tính khi giá trị nhỏ và nén các giá trị lớn. Nhờ vậy mạng bớt bị một kênh có biên độ lớn chi phối. Đây là biến đổi thang đo, không phải một thuật toán khẳng định đã loại nhiễu.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/cells/training02\_prepare\_cache.py}
+\end{frame}
+
+% ================= SLIDE 8 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Cửa sổ 8 giây và vùng dự đoán trung tâm\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,123.000bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{228.938bp}|p{131.438bp}|p{108.938bp}|p{332.438bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][49.612bp][c]{228.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Đoạn trong cửa sổ} & \cellcolor[HTML]{EEF3F7}\parbox[c][49.612bp][c]{131.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Thời lượng} & \cellcolor[HTML]{EEF3F7}\parbox[c][49.612bp][c]{108.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Số frame} & \cellcolor[HTML]{EEF3F7}\parbox[c][49.612bp][c]{332.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Vai trò} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][49.612bp][c]{228.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Ngữ cảnh trước} & \cellcolor[HTML]{FFFFFF}\parbox[c][49.612bp][c]{131.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}2 giây} & \cellcolor[HTML]{FFFFFF}\parbox[c][49.612bp][c]{108.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}100} & \cellcolor[HTML]{FFFFFF}\parbox[c][49.612bp][c]{332.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Giúp hiểu diễn biến trước} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][49.612bp][c]{228.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{2B6388}\bfseries Vùng trung tâm} & \cellcolor[HTML]{FFFFFF}\parbox[c][49.612bp][c]{131.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{2B6388}\bfseries 4 giây} & \cellcolor[HTML]{FFFFFF}\parbox[c][49.612bp][c]{108.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{2B6388}\bfseries 200} & \cellcolor[HTML]{FFFFFF}\parbox[c][49.612bp][c]{332.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{2B6388}\bfseries Tính loss và giữ dự đoán} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][49.612bp][c]{228.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Ngữ cảnh sau} & \cellcolor[HTML]{FFFFFF}\parbox[c][49.612bp][c]{131.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}2 giây} & \cellcolor[HTML]{FFFFFF}\parbox[c][49.612bp][c]{108.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}100} & \cellcolor[HTML]{FFFFFF}\parbox[c][49.612bp][c]{332.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Giúp hiểu diễn biến sau} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,354.750bp)
+{\raggedright\fontsize{21.75}{26.10}\selectfont\color[HTML]{2B6388}\bfseries \(\displaystyle \mathbf X\in\mathbb R^{B\times3\times2\times400\times368}\)\qquad (\(B\): batch size)\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,405.750bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Inference bước trượt 200 frame. Ghép các core thành xác suất toàn stream.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}8/24\par}
+\end{textblock*}
+\note{\small Ta không đưa nguyên một stream dài vào GPU cùng lúc. Mỗi lần mạng nhìn tám giây, nhưng chỉ chịu trách nhiệm cho bốn giây ở giữa. Hai giây bên trái và bên phải cung cấp ngữ cảnh. Khi suy luận, ta trượt phần trung tâm từng bốn giây và nối các phần này theo đúng thời gian. Mỗi frame thật được giữ một lần. Ở hai mép stream, phần thiếu dùng zero padding. Với context features dùng cả tương lai, toàn pipeline hiện tại là offline, chưa phải một hệ cảnh báo causal tức thì.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/cells/training03\_model\_smoke.py\\
+- notebooks/cells/training04\_evaluation\_pipeline.py\\
+- notebooks/cells/context\_state\_features.py}
+\end{frame}
+
+% ================= SLIDE 9 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries CNN trích đặc trưng cho từng radar\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,114.750bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{258.938bp}|p{168.938bp}|p{131.438bp}|p{242.438bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][45.750bp][c]{258.938bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}\bfseries Khối} & \cellcolor[HTML]{EEF3F7}\parbox[c][45.750bp][c]{168.938bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}\bfseries Kênh vào / ra} & \cellcolor[HTML]{EEF3F7}\parbox[c][45.750bp][c]{131.438bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}\bfseries Kernel} & \cellcolor[HTML]{EEF3F7}\parbox[c][45.750bp][c]{242.438bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}\bfseries Stride thời gian / range} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{258.938bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}Conv2D + GELU} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{168.938bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}2 / 12} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{131.438bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}3 \ensuremath{\times} 9} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{242.438bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}1 / 4} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{258.938bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}Conv2D + GELU} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{168.938bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}12 / 24} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{131.438bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}3 \ensuremath{\times} 7} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{242.438bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}1 / 4} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{258.938bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}Conv2D + GELU} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{168.938bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}24 / 32} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{131.438bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}1 \ensuremath{\times} 5} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{242.438bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}1 / 2} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{258.938bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}Average pooling} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{168.938bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}32} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{131.438bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}Giữ thời gian} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.750bp][c]{242.438bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}Range còn 4 vị trí} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,378.750bp)
+{\raggedright\fontsize{21.00}{25.20}\selectfont\color[HTML]{2B6388}\bfseries Ghép radar: 3 \ensuremath{\times} 32 \ensuremath{\times} 4 = 384 đặc trưng/frame.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,426.000bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Conv1D kernel 1 nén 384 xuống 96 đặc trưng, sau đó đưa vào TCN.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}9/24\par}
+\end{textblock*}
+\note{\small Có thể hiểu CNN là bộ lọc học được, tìm những cấu trúc tín hiệu hữu ích. Cùng một bộ CNN xử lý cả ba radar, thay vì học ba bộ lọc riêng. Các lớp giảm chiều range mạnh hơn chiều thời gian. Sau pooling, mỗi radar còn 32 kênh với bốn vị trí range đại diện. Ghép ba radar tạo 384 đặc trưng cho mỗi frame rồi nén xuống 96. Các đặc trưng này do mạng học, không nên diễn giải trực tiếp thành tư thế như đang đứng hay đang nằm nếu chưa có kiểm chứng.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/cells/training03\_model\_smoke.py}
+\end{frame}
+
+% ================= SLIDE 10 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries TCN học diễn biến theo thời gian\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{420.000bp}(42.000bp,124.500bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Bên trong một residual block\par}
+\end{textblock*}
+\begin{textblock*}{420.000bp}(42.000bp,156.750bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Channel LayerNorm, Conv1D kernel 3\\
+GELU và dropout\\
+Lặp lại cụm trên lần thứ hai\\
+Cộng lại đặc trưng đầu vào của block\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,124.500bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Chuỗi năm block\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,156.750bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Dilation: \(1,2,4,8,16\).\par Giữ 96 kênh đặc trưng.
+\par\vspace{0.7em} Head tạo logit \(\ell_n\) cho từng frame.
+\par\vspace{0.7em} \(\displaystyle p_n=\sigma(\ell_n)=\frac{1}{1+\exp(-\ell_n)}\)\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,398.250bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\bfseries CNN tìm mẫu tín hiệu. TCN học diễn biến của các mẫu đó theo thời gian.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,456.750bp)
+{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{66717D}Base CNN--TCN: 327.213 tham số. Dropout = 0,15.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}10/24\par}
+\end{textblock*}
+\note{\small Một frame riêng lẻ có thể rất giống hoạt động thường ngày. TCN nhìn chuỗi đặc trưng để học cách tín hiệu thay đổi. Dilation là khoảng cách giữa các điểm mà bộ lọc nhìn tới. Ta dùng năm mức 1, 2, 4, 8 và 16 để tổng hợp diễn biến ở nhiều khoảng thời gian. Mỗi block có hai convolution và đường cộng residual giúp tối ưu dễ hơn. Đầu cuối tạo một logit cho mỗi frame rồi sigmoid thành xác suất. Base model có 327.213 tham số, chưa tính nhánh context bổ sung.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/cells/training03\_model\_smoke.py}
+\end{frame}
+
+% ================= SLIDE 11 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Huấn luyện mô hình từ đầu\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,114.750bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{183.825bp}|p{654.825bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][42.621bp][c]{183.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Thành phần} & \cellcolor[HTML]{EEF3F7}\parbox[c][42.621bp][c]{654.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Thiết lập} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.621bp][c]{183.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Lấy mẫu} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.621bp][c]{654.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}2.048 window/epoch, batch 8, 256 batch/epoch} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.621bp][c]{183.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Tỷ lệ lấy mẫu} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.621bp][c]{654.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}50\% quanh event evaluable, 50\% uniform} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.621bp][c]{183.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Loss} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.621bp][c]{654.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}BCE có positive weight, mask \ensuremath{-}1, chỉ core 4 giây} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.621bp][c]{183.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Optimizer} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.621bp][c]{654.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}AdamW, weight decay \(10^{-4}\), gradient clip 5} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.621bp][c]{183.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Learning rate} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.621bp][c]{654.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\(3\times10^{-4}\) xuống \(3\times10^{-5}\), warmup 2 epoch} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.621bp][c]{183.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Thời gian train} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.621bp][c]{654.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Tối đa 30 epoch mỗi mô hình} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,449.250bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\bfseries Validation dùng chọn checkpoint, không dùng cập nhật trọng số.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}11/24\par}
+\end{textblock*}
+\note{\small Mỗi epoch lấy 2.048 cửa sổ. Một nửa được chọn quanh các event evaluable để mạng nhìn thấy đủ positive. Nửa còn lại lấy đều theo stream-time, nên vẫn có thể chứa té. Loss chỉ tính trên core và bỏ các frame mask. Positive weight là trọng số phạt khi dự đoán sai frame té. Tăng nó không đảm bảo F1 tăng vì có thể làm nhiều báo giả hơn. Các mô hình khởi tạo ngẫu nhiên theo seed đã chốt. Train không dùng validation trong loss, nhưng validation dùng chọn checkpoint nên điểm báo cáo vẫn là development.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/cells/training06\_baseline\_fit.py\\
+- notebooks/cells/ensemble\_retrain\_run.py\\
+- notebooks/cells/latest083\_context\_train.py}
+\end{frame}
+
+% ================= SLIDE 12 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Sáu mô hình trong cấu hình cuối\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,114.750bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{296.438bp}|p{138.938bp}|p{182.438bp}|p{183.938bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][42.514bp][c]{296.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Nhóm} & \cellcolor[HTML]{EEF3F7}\parbox[c][42.514bp][c]{138.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Seed} & \cellcolor[HTML]{EEF3F7}\parbox[c][42.514bp][c]{182.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Positive weight} & \cellcolor[HTML]{EEF3F7}\parbox[c][42.514bp][c]{183.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Trọng số blend} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{296.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}CNN--TCN cũ} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{138.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}3407} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{182.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}1,0} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{183.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,1875} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{296.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}CNN--TCN cũ} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{138.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}2027} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{182.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}1,5} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{183.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,1875} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{296.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}CNN--TCN cũ} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{138.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}3407} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{182.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}2,0} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{183.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,1875} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{296.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}CNN--TCN cũ} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{138.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}2027} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{182.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}1,0} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{183.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,1875} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{296.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}CNN--TCN + context} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{138.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}2027} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{182.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}1,0} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{183.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,1250} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{296.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}CNN--TCN + context} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{138.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}3407} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{182.438bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}1,0} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.514bp][c]{183.938bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,1250} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,443.250bp)
+{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Cùng dropout 0,15. Các thành viên giữ checkpoint tốt nhất theo quy trình chọn đã chốt.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}12/24\par}
+\end{textblock*}
+\note{\small Ensemble cuối có hai gia đình mô hình. Bốn mô hình cũ cùng kiến trúc nhưng khác seed hoặc positive weight. Hai mô hình context thêm nhánh đặc trưng ngữ cảnh và dùng positive weight một. Bảng ghi trọng số xác suất cuối cùng của từng thành viên. Tổng bốn mô hình cũ chiếm 75 phần trăm, hai context chiếm 25 phần trăm. Seed thay đổi khởi tạo và thứ tự lấy mẫu, không phải một tín hiệu đầu vào. Nhóm cũ có early stopping, còn context chạy 30 epoch và giữ checkpoint tốt nhất theo D08.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/cells/ensemble\_retrain\_run.py\\
+- notebooks/cells/latest083\_context\_train.py\\
+- notebooks/cells/latest083\_fusion\_export.py}
+\end{frame}
+
+% ================= SLIDE 13 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Nhánh context: 129 đặc trưng mỗi frame\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,114.750bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{367.650bp}|p{93.900bp}|p{358.650bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][42.050bp][c]{367.650bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}\bfseries Nhóm đặc trưng} & \cellcolor[HTML]{EEF3F7}\parbox[c][42.050bp][c]{93.900bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}\bfseries Số chiều} & \cellcolor[HTML]{EEF3F7}\parbox[c][42.050bp][c]{358.650bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}\bfseries Ý nghĩa} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.050bp][c]{367.650bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}Log năng lượng theo 4 dải range} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.050bp][c]{93.900bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}24} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.050bp][c]{358.650bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}Mức năng lượng của từng radar/kênh} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.050bp][c]{367.650bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}Entropy theo range} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.050bp][c]{93.900bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}6} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.050bp][c]{358.650bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}Mức phân tán của tín hiệu} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.050bp][c]{367.650bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}Tỷ phần chuyển động theo radar} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.050bp][c]{93.900bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}3} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.050bp][c]{358.650bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}Radar nào đóng góp nhiều hơn} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.050bp][c]{367.650bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}Ngữ cảnh tại 1 / 2 / 4 giây} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.050bp][c]{93.900bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}96} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.050bp][c]{358.650bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{374151}So sánh chuyển động và profile trước/sau} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][42.050bp][c]{367.650bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{2B6388}\bfseries Tổng} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.050bp][c]{93.900bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{2B6388}\bfseries 129} & \cellcolor[HTML]{FFFFFF}\parbox[c][42.050bp][c]{358.650bp}{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{2B6388}\bfseries Một vector đặc trưng cho mỗi frame} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,394.500bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Ngữ cảnh gồm tỷ lệ năng lượng, đổi profile, phương sai, tương quan radar và độ phủ.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,461.250bp)
+{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{66717D}Chuẩn hóa mean/std trên train, clip trong [\ensuremath{-}8, 8]. Không dùng nhãn để tính feature.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}13/24\par}
+\end{textblock*}
+\note{\small Nhánh context bổ sung những phép đo do ta thiết kế, nhưng tính trực tiếp từ tín hiệu chứ không từ nhãn. Ví dụ, năng lượng nằm ở vùng range nào, phân bố tập trung hay trải rộng, radar nào ghi nhận nhiều chuyển động hơn. Ta còn so sánh trước và sau ở các khoảng một, hai và bốn giây. Điều này cung cấp thông tin diễn biến mà mô hình nhỏ có thể chưa học đủ. Tất cả scaler được fit chỉ trên train. Các feature không chứng minh một nguyên nhân vật lý cụ thể của cú té.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/cells/context\_state\_features.py}
+\end{frame}
+
+% ================= SLIDE 14 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Ghép ngữ cảnh vào CNN--TCN\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{420.000bp}(42.000bp,124.500bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Nhánh radar\par}
+\end{textblock*}
+\begin{textblock*}{420.000bp}(42.000bp,156.750bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Cửa sổ radar đã chuẩn hóa\\
+CNN dùng chung cho 3 radar\\
+Ghép và nén thành 96 đặc trưng/frame\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,124.500bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Nhánh context\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,156.750bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}129 đặc trưng/frame\\
+Conv1D 129 / 32, GELU\\
+2 temporal block, dilation 1 và 2\\
+Chuẩn hóa, Conv1D 32 / 96\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,318.000bp)
+{\raggedright\fontsize{24.00}{28.80}\selectfont\color[HTML]{2B6388}\bfseries \(\displaystyle \mathbf F_{\mathrm{fused}}=\mathbf F_{\mathrm{radar}}+g\,\mathbf F_{\mathrm{context}}\)\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,378.750bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\(g\in\mathbb R\) là hệ số học được, khởi tạo \(g=0{,}1\).\par Hai nhánh có cùng kích thước đặc trưng trước phép cộng.\par Đặc trưng kết hợp đi vào TCN chính và head dự đoán té.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}14/24\par}
+\end{textblock*}
+\note{\small Ta giữ nhánh radar đã có, đồng thời mã hóa vector 129 chiều bằng một mạng nhỏ. Mạng context giảm xuống 32 chiều, qua hai temporal block dilation một và hai, rồi chiếu lên 96 chiều cho tương thích với nhánh radar. Hai nhánh cộng ở không gian đặc trưng với một hệ số g học được, khởi tạo 0,1. Sau đó cùng đi qua TCN chính và head dự đoán. Vì vậy context bổ sung thông tin vào mô hình chứ không thay toàn bộ hệ cũ.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/cells/context\_state\_model.py\\
+- notebooks/cells/context\_state\_features.py}
+\end{frame}
+
+% ================= SLIDE 15 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Ghép xác suất của sáu mô hình\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,127.500bp)
+{\raggedright\fontsize{21.75}{26.10}\selectfont\color[HTML]{374151}\(\displaystyle p_{\mathrm{old},n}=\frac{1}{4}\sum_{m=1}^{4}p_{n}^{(\mathrm{old},m)}\)\qquad Trung bình 4 mô hình cũ.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,205.500bp)
+{\raggedright\fontsize{21.75}{26.10}\selectfont\color[HTML]{374151}\(\displaystyle p_{\mathrm{ctx},n}=\frac{1}{2}\sum_{m=1}^{2}p_{n}^{(\mathrm{ctx},m)}\)\qquad Trung bình 2 mô hình context.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,288.000bp)
+{\raggedright\fontsize{24.00}{28.80}\selectfont\color[HTML]{2B6388}\bfseries \(\displaystyle p_{\mathrm{blend},n}=0{,}75\,p_{\mathrm{old},n}+0{,}25\,p_{\mathrm{ctx},n}\)\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,378.750bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{374151}\(p_n^{(\cdot,m)}\): xác suất của mô hình thứ \(m\) tại frame \(n\).\par Dùng \(p_{\mathrm{blend},n}\) tìm event chính.\par Giữ riêng \(p_{\mathrm{ctx},n}\) để đề xuất event bổ sung.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}15/24\par}
+\end{textblock*}
+\note{\small Mỗi mô hình tạo một đường xác suất theo thời gian. Ta lấy trung bình bốn đường của nhóm cũ, trung bình hai đường của nhóm context, rồi trộn hai trung bình với tỷ lệ 75/25. Đây là phối hợp mềm ở mức frame, không phải bỏ phiếu nhãn cứng. Lợi ích kỳ vọng là các mô hình bù cho sai số riêng của nhau. Tuy nhiên lấy trung bình cũng có thể làm yếu đỉnh xác suất của event chỉ một nhóm nhìn thấy. Vì thế pipeline còn có nhánh bổ sung event độc lập ở bước sau.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/cells/latest083\_fusion\_export.py}
+\end{frame}
+
+% ================= SLIDE 16 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Suy luận trên toàn bộ stream\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,124.500bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{213.825bp}|p{624.825bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][41.425bp][c]{213.825bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries Bước} & \cellcolor[HTML]{EEF3F7}\parbox[c][41.425bp][c]{624.825bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries Cách thực hiện} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][41.425bp][c]{213.825bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Duyệt cửa sổ} & \cellcolor[HTML]{FFFFFF}\parbox[c][41.425bp][c]{624.825bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Grid cố định, mỗi bước giữ 200 frame trung tâm} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][41.425bp][c]{213.825bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Ghép thời gian} & \cellcolor[HTML]{FFFFFF}\parbox[c][41.425bp][c]{624.825bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Mỗi frame thật xuất hiện đúng một lần trong các core} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][41.425bp][c]{213.825bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Căn các mô hình} & \cellcolor[HTML]{FFFFFF}\parbox[c][41.425bp][c]{624.825bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Cùng stream ID, số frame và trục thời gian} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][41.425bp][c]{213.825bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Tạo xác suất} & \cellcolor[HTML]{FFFFFF}\parbox[c][41.425bp][c]{624.825bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Lấy trung bình theo trọng số trên từng frame} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][41.425bp][c]{213.825bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Tạo event} & \cellcolor[HTML]{FFFFFF}\parbox[c][41.425bp][c]{624.825bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Chạy decoder trên toàn đường xác suất} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,423.000bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\bfseries Không cắt input theo vị trí té đã biết. Hệ thống phải tìm trong toàn stream.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}16/24\par}
+\end{textblock*}
+\note{\small Khi chạy thực tế, hệ thống không biết vị trí té và không dùng GT để cắt các đoạn cần xem. Nó duyệt grid cố định trên cả stream. Mỗi window trả xác suất cho core. Ghép các core theo đúng chỉ số frame tạo đường xác suất liên tục dài T. Các member phải có cùng stream, số frame và căn thời gian trước khi ensemble. Chỉ sau bước này ta mới giải mã thành event. Cách làm này bảo đảm cả nền dài giữa những lần té cũng tham gia đánh giá báo giả.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/cells/training04\_evaluation\_pipeline.py\\
+- notebooks/cells/latest083\_fusion\_export.py\\
+- notebooks/cells/latest083\_inference.py}
+\end{frame}
+
+% ================= SLIDE 17 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Giải mã xác suất thành khoảng té\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,117.750bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{251.460bp}|p{108.960bp}|p{108.960bp}|p{156.960bp}|p{156.960bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][47.050bp][c]{251.460bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Decoder} & \cellcolor[HTML]{EEF3F7}\parbox[c][47.050bp][c]{108.960bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries High} & \cellcolor[HTML]{EEF3F7}\parbox[c][47.050bp][c]{108.960bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Low} & \cellcolor[HTML]{EEF3F7}\parbox[c][47.050bp][c]{156.960bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Gap gộp} & \cellcolor[HTML]{EEF3F7}\parbox[c][47.050bp][c]{156.960bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Dài tối thiểu} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{251.460bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}E35 trên blend} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{108.960bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,80} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{108.960bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,30} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{156.960bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,40 giây} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{156.960bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,20 giây} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{251.460bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}D08 trên context} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{108.960bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,35} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{108.960bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,20} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{156.960bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,20 giây} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.050bp][c]{156.960bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,60 giây} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,292.500bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}1. Tìm đoạn liên thông \(J\) có \(p_n\geq\tau_{\mathrm{low}}\) với mọi \(n\in J\).\par
+2. Giữ \(J\) nếu \(\max_{n\in J}p_n\geq\tau_{\mathrm{high}}\).\par
+3. Gộp đoạn đủ gần, rồi bỏ đoạn ngắn hơn độ dài tối thiểu.\par\vspace{0.5em}
+4. Score ban đầu: \(\displaystyle s(J)=\frac{1}{|J|}\sum_{n\in J}p_n\), với \(|J|\) là số frame.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}17/24\par}
+\end{textblock*}
+\note{\small Decoder trước tiên tìm các đoạn liên thông mà xác suất đạt ngưỡng thấp. Chỉ giữ đoạn có ít nhất một điểm đạt ngưỡng cao. Sau đó gộp các đoạn gần nhau và bỏ đoạn quá ngắn. Trong triển khai offline này, đoạn có thể bắt đầu trước thời điểm chạm ngưỡng cao. E35 áp lên blend để tạo event chính, còn D08 áp lên context để tạo ứng viên bổ sung. Score ban đầu là xác suất trung bình trong event. Các ngưỡng trong bảng là cấu hình đã chốt, không tự điều chỉnh theo nhãn của một stream mới.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/cells/training04\_evaluation\_pipeline.py\\
+- notebooks/cells/event\_fusion\_core.py}
+\end{frame}
+
+% ================= SLIDE 18 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Bổ sung event từ nhánh context\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,117.000bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{206.325bp}|p{632.325bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][37.050bp][c]{206.325bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Bước} & \cellcolor[HTML]{EEF3F7}\parbox[c][37.050bp][c]{632.325bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Quy tắc cố định} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][37.050bp][c]{206.325bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Event chính} & \cellcolor[HTML]{FFFFFF}\parbox[c][37.050bp][c]{632.325bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Giữ các event từ \(p_{\mathrm{blend},n}\) với decoder E35} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][37.050bp][c]{206.325bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Ứng viên bổ sung} & \cellcolor[HTML]{FFFFFF}\parbox[c][37.050bp][c]{632.325bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Lấy từ \(p_{\mathrm{ctx},n}\) với decoder D08} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][37.050bp][c]{206.325bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Kiểm tra thời gian} & \cellcolor[HTML]{FFFFFF}\parbox[c][37.050bp][c]{632.325bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Không chồng anchor hoặc ứng viên đã nhận} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][37.050bp][c]{206.325bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Kiểm tra đồng thuận} & \cellcolor[HTML]{FFFFFF}\parbox[c][37.050bp][c]{632.325bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Cả 2 context member có \ensuremath{\geq}20\% frame đạt \(p_n\geq0{,}35\)} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][37.050bp][c]{206.325bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Thứ tự score} & \cellcolor[HTML]{FFFFFF}\parbox[c][37.050bp][c]{632.325bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Anchor xếp trước rescue khi evaluator ghép event} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,414.750bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\bfseries So với blend E35: thêm 3 TP và 3 FP tại tIoU 0,3 trên validation.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,461.250bp)
+{\raggedright\fontsize{17.25}{20.70}\selectfont\color[HTML]{66717D}\(\mathbf 1[\cdot]\): bằng 1 nếu điều kiện đúng, bằng 0 nếu sai. \(J\): tập frame của ứng viên.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}18/24\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,358.500bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\(\displaystyle q_m(J)=\frac{1}{|J|}\sum_{n\in J}\mathbf 1\!\left[p_n^{(\mathrm{ctx},m)}\geq0{,}35\right]\geq0{,}20,\quad m\in\{1,2\}\)\par}
+\end{textblock*}
+\note{\small Các event chính từ blend E35 tạo anchor. Ta giữ nguyên chúng, xét thêm các event context D08 theo thứ tự score. Ứng viên phải không chồng thời gian với anchor hoặc ứng viên đã nhận trước đó. Ngoài ra cả hai context member đều phải có ít nhất 20 phần trăm frame trong đoạn đạt xác suất 0,35. Cuối cùng xếp mọi anchor trước rescue bằng cách đổi thang score. Đây là score phục vụ thứ tự matching, không phải xác suất đã hiệu chuẩn. Trên validation, quy tắc này thêm ba TP và ba FP tại tIoU 0,3 so với blend E35.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/cells/event\_fusion\_core.py\\
+- notebooks/cells/latest083\_fusion\_export.py\\
+- notebooks/baselines/04\_latest\_083204\_train.ipynb\\
+Ký hiệu: J là tập frame của ứng viên, |J| là số frame; hàm chỉ báo bằng 1 khi điều kiện đúng, bằng 0 nếu sai.}
+\end{frame}
+
+% ================= SLIDE 19 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Evaluator chính thức và vùng ignored\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{420.000bp}(42.000bp,123.000bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Trong huấn luyện\par}
+\end{textblock*}
+\begin{textblock*}{420.000bp}(42.000bp,155.250bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Bỏ loss tại vùng ignored \ensuremath{\pm}2 giây.\\
+Positive evaluable ưu tiên nếu chồng vùng.\par\vspace{0.7em}\noindent Pipeline tốt nhất không dùng ignored\\
+làm positive bổ sung trong loss.\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,123.000bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Trong đánh giá\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,155.250bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Ghép evaluable trước, theo score.\\
+Mỗi GT và prediction dùng tối đa một lần.\\
+Prediction chưa ghép trong vùng ignore\\
+được loại theo evaluator.\\
+Phần chưa ghép còn lại tạo FP và FN.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,409.500bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\bfseries Điểm dựa trên event toàn validation; không lấy trung bình \(F_1\) từng stream.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}19/24\par}
+\end{textblock*}
+\note{\small Ta cần phân biệt mask khi train và ignore khi chấm điểm. Khi train, mask khiến frame không đóng góp vào loss. Khi chấm, evaluator ưu tiên ghép prediction với event evaluable trước, theo score giảm dần và ràng buộc một-một. Sau đó mới xét prediction chưa ghép có chồng vùng ignored mở rộng hai giây hay không. Nếu có thì prediction đó bị loại khỏi việc tính FP theo quy tắc evaluator. Những prediction chưa ghép còn lại là FP. Việc một prediction nằm gần ignored không cho phép bỏ qua bước ghép evaluable trước.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- data/src/abc2027/evaluate.py\\
+- notebooks/cells/training02\_prepare\_cache.py}
+\end{frame}
+
+% ================= SLIDE 20 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Các mốc kết quả trên validation\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,114.750bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{452.400bp}|p{168.900bp}|p{198.900bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][44.925bp][c]{452.400bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Mốc phát triển} & \cellcolor[HTML]{EEF3F7}\parbox[c][44.925bp][c]{168.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Mean event \(F_1\)} & \cellcolor[HTML]{EEF3F7}\parbox[c][44.925bp][c]{198.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries TP / FP / FN @0,3} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][44.925bp][c]{452.400bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Energy sample chính thức} & \cellcolor[HTML]{FFFFFF}\parbox[c][44.925bp][c]{168.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,31509} & \cellcolor[HTML]{FFFFFF}\parbox[c][44.925bp][c]{198.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}34 / 100 / 33} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][44.925bp][c]{452.400bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Baseline epoch 12} & \cellcolor[HTML]{FFFFFF}\parbox[c][44.925bp][c]{168.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,72000} & \cellcolor[HTML]{FFFFFF}\parbox[c][44.925bp][c]{198.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}55 / 28 / 12} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][44.925bp][c]{452.400bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Baseline + D08} & \cellcolor[HTML]{FFFFFF}\parbox[c][44.925bp][c]{168.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,75058} & \cellcolor[HTML]{FFFFFF}\parbox[c][44.925bp][c]{198.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}55 / 21 / 12} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][44.925bp][c]{452.400bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Ensemble 4 mô hình + E35} & \cellcolor[HTML]{FFFFFF}\parbox[c][44.925bp][c]{168.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}0,81771} & \cellcolor[HTML]{FFFFFF}\parbox[c][44.925bp][c]{198.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}53 / 8 / 14} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][44.925bp][c]{452.400bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{2B6388}\bfseries 6 mô hình + event rescue} & \cellcolor[HTML]{FFFFFF}\parbox[c][44.925bp][c]{168.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{2B6388}\bfseries 0,83204} & \cellcolor[HTML]{FFFFFF}\parbox[c][44.925bp][c]{198.900bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{2B6388}\bfseries 55 / 7 / 12} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,415.500bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\bfseries Tăng 1,43 điểm phần trăm \(F_1\) so với mốc ensemble 0,81771.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,465.000bp)
+{\raggedright\fontsize{15.75}{18.90}\selectfont\color[HTML]{66717D}Tất cả là validation development sau chọn checkpoint/cấu hình. Chưa có điểm test độc lập.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}20/24\par}
+\end{textblock*}
+\note{\small Bảng này tổng hợp các mốc phát triển, không phải một ablation kiểm soát duy nhất. Sample energy chính thức đạt khoảng 0,315. Baseline CNN--TCN đạt 0,72. Chỉ đổi decoder sang D08 đã lên 0,75058. Ensemble bốn mô hình cùng decoder được chọn đạt 0,81771. Hệ cuối có context và event rescue đạt 0,83204. So với mốc 0,81771, mức tăng là khoảng 1,43 điểm phần trăm F1. Ta đã thử nhiều cấu hình trên validation nên không thể coi đây là ước lượng test hoàn toàn độc lập.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- reports/slides/progress\_pipeline\_source\_2026-10-27.md\\
+- notebooks/baselines/04\_latest\_083204\_train.ipynb}
+\end{frame}
+
+% ================= SLIDE 21 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Đóng góp của ghép mô hình và event rescue\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,123.000bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{228.975bp}|p{99.975bp}|p{99.975bp}|p{99.975bp}|p{99.975bp}|p{135.975bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][47.700bp][c]{228.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}\bfseries Cấu hình} & \cellcolor[HTML]{EEF3F7}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}\bfseries Mean \(F_1\)} & \cellcolor[HTML]{EEF3F7}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}\bfseries \(F_1(0{,}1)\)} & \cellcolor[HTML]{EEF3F7}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}\bfseries \(F_1(0{,}3)\)} & \cellcolor[HTML]{EEF3F7}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}\bfseries \(F_1(0{,}5)\)} & \cellcolor[HTML]{EEF3F7}\parbox[c][47.700bp][c]{135.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}\bfseries TP / FP / FN} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{228.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}4 cũ + E35} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}0,81771} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}0,87500} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}0,82812} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}0,75000} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{135.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}53 / 8 / 14} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{228.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}2 context + D08} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}0,81944} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}0,90278} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}0,84722} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}0,70833} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{135.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}61 / 16 / 6} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{228.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}Blend + E35} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}0,82385} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}0,87805} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}0,84553} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}0,74797} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{135.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{374151}52 / 4 / 15} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{228.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{2B6388}\bfseries Blend + rescue} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{2B6388}\bfseries 0,83204} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{2B6388}\bfseries 0,89922} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{2B6388}\bfseries 0,85271} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{99.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{2B6388}\bfseries 0,74419} & \cellcolor[HTML]{FFFFFF}\parbox[c][47.700bp][c]{135.975bp}{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{2B6388}\bfseries 55 / 7 / 12} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,396.000bp)
+{\raggedright\fontsize{20.25}{24.30}\selectfont\color[HTML]{2B6388}\bfseries Hệ cuối tại tIoU 0,3: precision 88,71\%, recall 82,09\%, báo giả 3,42 lần/giờ.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,467.250bp)
+{\raggedright\fontsize{16.50}{19.80}\selectfont\color[HTML]{66717D}TP / FP / FN trong bảng tính tại tIoU 0,3.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}21/24\par}
+\end{textblock*}
+\note{\small Đây là bảng so sánh trực tiếp các đầu ra từ sáu checkpoint trong notebook hiện tại. Context riêng tìm được 61 trong 67 cú té ở ngưỡng 0,3 nhưng có 16 báo giả. Blend E35 giảm FP xuống bốn, đồng thời bỏ sót nhiều hơn. Event rescue bổ sung một phần các event mà blend bỏ qua, đưa TP lên 55 và FP lên bảy. Chỉ số chính tăng lên 0,83204. F1 ở ngưỡng 0,5 không cao nhất trong bảng, nên cải thiện chỉ số tổng không đồng nghĩa mọi khía cạnh đều tăng.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/baselines/04\_latest\_083204\_train.ipynb\\
+- notebooks/cells/latest083\_fusion\_export.py}
+\end{frame}
+
+% ================= SLIDE 22 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Những lỗi còn lại của hệ tốt nhất\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,119.250bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{243.938bp}|p{168.938bp}|p{168.938bp}|p{219.938bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][45.300bp][c]{243.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries Nhóm té} & \cellcolor[HTML]{EEF3F7}\parbox[c][45.300bp][c]{168.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries GT evaluable} & \cellcolor[HTML]{EEF3F7}\parbox[c][45.300bp][c]{168.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries TP tại 0,3} & \cellcolor[HTML]{EEF3F7}\parbox[c][45.300bp][c]{219.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}\bfseries Recall} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{243.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Chute01} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{168.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}14} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{168.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}13} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{219.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}92,86\%} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{243.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Chute02} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{168.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}19} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{168.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}18} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{219.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}94,74\%} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{243.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Chute03} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{168.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}20} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{168.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}18} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{219.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}90,00\%} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{243.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\bfseries Chute04} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{168.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\bfseries 14} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{168.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\bfseries 6} & \cellcolor[HTML]{FFFFFF}\parbox[c][45.300bp][c]{219.938bp}{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\bfseries 42,86\%} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,385.500bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\bfseries Chute04 vẫn là nhóm khó nhất. Hệ cuối còn 12 FN và 7 FP tại tIoU 0,3.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,451.500bp)
+{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Phân tích lỗi cần tách: thiếu event, lệch biên và báo giả. Chưa kết luận nguyên nhân vật lý.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}22/24\par}
+\end{textblock*}
+\note{\small Kết quả tổng chưa phản ánh đầy đủ sự khác nhau giữa các nhóm té. Ở ngưỡng 0,3, Chute04 chỉ nhận được sáu trong 14 event, thấp hơn ba nhóm còn lại. Tổng cộng vẫn còn 12 FN và bảy FP. Một phần lỗi có thể nằm ở việc không tạo được event, một phần ở biên không khớp, hoặc ở quy tắc chọn event. Những giả thuyết như thiếu tín hiệu hay ảnh hưởng tư thế vẫn cần kiểm chứng riêng. Không thể suy ra nguyên nhân vật lý chỉ từ xác suất thấp hay đồ thị hình học.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- reports/slides/progress\_pipeline\_source\_2026-10-27.md\\
+- notebooks/cells/event\_fusion\_analysis.py}
+\end{frame}
+
+% ================= SLIDE 23 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Phạm vi kết luận và khả năng tái lập\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{420.000bp}(42.000bp,121.500bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Những điều đã kiểm chứng\par}
+\end{textblock*}
+\begin{textblock*}{420.000bp}(42.000bp,153.750bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Train từ đầu 4 mô hình cũ + 2 context.\\
+Giữ nguyên split và evaluator chính thức.\\
+Fit RMS/scaler chỉ trên train.\\
+Bundle sáu checkpoint nạp lại thành công.\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,121.500bp)
+{\raggedright\fontsize{19.50}{23.40}\selectfont\color[HTML]{2B6388}\bfseries Những giới hạn cần ghi rõ\par}
+\end{textblock*}
+\begin{textblock*}{412.500bp}(505.500bp,153.750bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{374151}Validation đã dùng chọn cấu hình.\\
+67 cú té evaluable còn khá ít.\\
+Chưa có test score độc lập.\\
+Có dùng ngữ cảnh tương lai.\\
+CUDA có thể khác biệt khi chạy lại.\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,410.250bp)
+{\raggedright\fontsize{18.75}{22.50}\selectfont\color[HTML]{2B6388}\bfseries 0,83204 là mốc development của dự án, chưa phải bằng chứng SOTA độc lập.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}23/24\par}
+\end{textblock*}
+\note{\small Điểm mạnh của quy trình là có notebook train từ đầu, có checkpoint và có bundle inference cùng các giá trị chuẩn hóa. Nhưng vẫn có giới hạn quan trọng. Validation chỉ có 67 cú té và đã tham gia nhiều vòng chọn mô hình. Do đó cần một tập test độc lập để đo khả năng tổng quát cuối cùng. Pipeline dùng ngữ cảnh tương lai nên mang tính offline. Seed và checkpoint giúp tái lập, nhưng kernel CUDA adaptive pooling hiện dùng có cảnh báo không hoàn toàn deterministic, nên chạy lại không bảo đảm giống từng bit.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/baselines/04\_latest\_083204\_train.ipynb\\
+- notebooks/cells/latest083\_fusion\_export.py\\
+- reports/slides/progress\_pipeline\_source\_2026-10-27.md}
+\end{frame}
+
+% ================= SLIDE 24 =================
+\begin{frame}[plain,t]
+\begin{textblock*}{876.000bp}(42.000bp,26.250bp)
+{\raggedright\fontsize{26.25}{31.50}\selectfont\color[HTML]{374151}\bfseries Pipeline hiện tại và sản phẩm cuối\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,77.250bp)
+{\color[HTML]{CDD3DA}\rule{876.000bp}{0.900bp}}
+\end{textblock*}
+\begin{textblock*}{787.500bp}(42.000bp,506.250bp)
+{\raggedright\fontsize{10.50}{12.60}\selectfont\color[HTML]{66717D}ABC 2027 Track 1 \textperiodcentered{} Phương pháp và kết quả \textperiodcentered{} 27/10/2026\par}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,119.250bp)
+{\setlength{\tabcolsep}{9bp}\setlength{\arrayrulewidth}{0.45bp}\arrayrulecolor{rulegray}
+\begin{tabular}{|p{213.825bp}|p{624.825bp}|}\hline
+\cellcolor[HTML]{EEF3F7}\parbox[c][43.050bp][c]{213.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Thành phần} & \cellcolor[HTML]{EEF3F7}\parbox[c][43.050bp][c]{624.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}\bfseries Sản phẩm đã có} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][43.050bp][c]{213.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Huấn luyện đầy đủ} & \cellcolor[HTML]{FFFFFF}\parbox[c][43.050bp][c]{624.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}04\_latest\_083204\_train.ipynb} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][43.050bp][c]{213.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Inference} & \cellcolor[HTML]{FFFFFF}\parbox[c][43.050bp][c]{624.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Sáu checkpoint + RMS/scaler + cấu hình giải mã} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][43.050bp][c]{213.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Đầu ra} & \cellcolor[HTML]{FFFFFF}\parbox[c][43.050bp][c]{624.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}CSV: stream\_id, t\_start, t\_end, score} \\ \hline
+\cellcolor[HTML]{FFFFFF}\parbox[c][43.050bp][c]{213.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Đánh giá đã xác minh} & \cellcolor[HTML]{FFFFFF}\parbox[c][43.050bp][c]{624.825bp}{\raggedright\fontsize{18.00}{21.60}\selectfont\color[HTML]{374151}Mean event \(F_1\) = 0,83204 trên validation} \\ \hline
+\end{tabular}}
+\end{textblock*}
+\begin{textblock*}{876.000bp}(42.000bp,370.500bp)
+{\raggedright\fontsize{20.25}{24.30}\selectfont\color[HTML]{2B6388}\bfseries Tín hiệu theo thời gian cung cấp bằng chứng.\\
+CNN--TCN và context học khả năng té.\\
+Decoder và event rescue quyết định các khoảng cuối cùng.\par}
+\end{textblock*}
+\begin{textblock*}{49.500bp}(868.500bp,506.250bp)
+{\raggedright\fontsize{12.00}{14.40}\selectfont\color[HTML]{374151}24/24\par}
+\end{textblock*}
+\note{\small Tóm lại, ta xử lý một stream radar dài bằng các cửa sổ có ngữ cảnh, học xác suất té theo frame, ghép sáu mô hình rồi biến đường xác suất thành các event. Nhánh context và rescue giúp bổ sung một phần sự kiện còn thiếu. Sản phẩm cuối là CSV đúng các trường mà bài toán yêu cầu. Notebook 04 là bản train đầy đủ của recipe tốt nhất, còn bundle có sáu checkpoint, scaler, cấu hình decoder, inference và evaluator. Việc nạp bundle không cần train lại. Ta chưa gửi submission và chưa báo điểm test.\par\vspace{0.7em}\noindent Nguồn đối chiếu trong dự án:\\
+- notebooks/baselines/04\_latest\_083204\_train.ipynb\\
+- notebooks/cells/latest083\_fusion\_export.py}
+\end{frame}
+\end{document}

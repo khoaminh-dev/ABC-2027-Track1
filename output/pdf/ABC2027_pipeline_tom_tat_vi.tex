@@ -1,0 +1,261 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setsansfont{Arial}
+\definecolor{ink}{HTML}{233240}
+\definecolor{blue}{HTML}{1F648D}
+\definecolor{bluepale}{HTML}{EAF3F8}
+\definecolor{orange}{HTML}{F39A43}
+\definecolor{orangepale}{HTML}{FFF1E3}
+\definecolor{green}{HTML}{2E8B72}
+\definecolor{greenpale}{HTML}{E4F3EE}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=blue}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{\vspace{0.25cm}\insertframetitle\par\vspace{0.08cm}\color{blue}\rule{\linewidth}{0.7pt}}
+\setbeamertemplate{footline}{\hspace{0.55cm}\scriptsize ABC 2027 Track 1\hfill\insertframenumber/10\hspace{0.55cm}\vspace{0.18cm}}
+\newcommand{\pill}[2]{\tikz[baseline=(X.base)]\node[rounded corners=5pt,fill=#1,inner xsep=7pt,inner ysep=3pt] (X) {\scriptsize\bfseries #2};}
+\newcommand{\card}[4]{\begin{tikzpicture}\node[rounded corners=7pt,fill=#1,draw=#2,minimum width=#3,minimum height=2.15cm,text width=#3-0.45cm,align=center] {#4};\end{tikzpicture}}
+
+\begin{document}
+
+\begin{frame}{Phát hiện té ngã trên stream radar liên tục}
+\centering
+\begin{tikzpicture}[node distance=0.55cm,>=Latex]
+\node[rounded corners=7pt,draw=blue,fill=bluepale,minimum width=3.4cm,minimum height=2.5cm,align=center] (in) {\textbf{3 radar UWB}\\50 Hz $\cdot$ 368 bin\\stream nhiều hoạt động};
+\node[rounded corners=7pt,draw=orange,fill=orangepale,minimum width=4.5cm,minimum height=2.5cm,align=center,right=of in] (m) {\textbf{CNN--TCN + context}\\ensemble 6 mô hình\\decoder theo thời gian};
+\node[rounded corners=7pt,draw=green,fill=greenpale,minimum width=3.4cm,minimum height=2.5cm,align=center,right=of m] (out) {\textbf{Event té ngã}\\$[t_{\mathrm{start}},t_{\mathrm{end}})$\\score xếp hạng};
+\draw[->,very thick,blue] (in)--(m); \draw[->,very thick,blue] (m)--(out);
+\end{tikzpicture}
+\vspace{0.65cm}
+
+\large\color{blue}\textbf{Hiểu nhanh: mô hình phải tự tìm cú té trong toàn bộ stream, không nhận clip đã cắt sẵn.}
+\end{frame}
+
+\begin{frame}{Dữ liệu và cách tạo cửa sổ}
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\begin{block}{Train chính thức}
+13 stream $\cdot$ 6,1819 giờ\\186 té evaluable $\cdot$ 173 event ignored
+\end{block}
+\column{0.49\textwidth}
+\begin{block}{Validation development}
+5 stream $\cdot$ 2,0488 giờ\\67 té evaluable $\cdot$ 52 event ignored
+\end{block}
+\end{columns}
+\vspace{0.4cm}
+\centering
+\begin{tikzpicture}
+\node[rounded corners=5pt,draw=blue,fill=bluepale,minimum width=3.4cm,minimum height=1.2cm] (l) {2 s ngữ cảnh trước};
+\node[rounded corners=5pt,draw=orange,fill=orangepale,minimum width=6.3cm,minimum height=1.55cm,right=0cm of l,align=center] (c) {\textbf{4 s trung tâm $=200$ frame}\\chỉ vùng này tính loss và giữ dự đoán};
+\node[rounded corners=5pt,draw=blue,fill=bluepale,minimum width=3.4cm,minimum height=1.2cm,right=0cm of c] (r) {2 s ngữ cảnh sau};
+\end{tikzpicture}
+
+\vspace{0.45cm}
+$\mathbf X\in\mathbb R^{B\times3\times2\times400\times368}$\\[0.22cm]
+\small\color{blue}\textbf{Hiểu nhanh: giống đọc một từ cùng phần câu đứng trước và sau để tránh hiểu sai ngữ cảnh.}
+\end{frame}
+
+\begin{frame}{Tiền xử lý tín hiệu}
+\begin{columns}[T,onlytextwidth]
+\column{0.32\textwidth}
+\begin{block}{EMA residual}
+\small
+\begin{align*}
+b_n&=(1-\alpha)b_{n-1}+\alpha x_n,\\
+r_n&=x_n-b_n.
+\end{align*}
+Kênh này biểu diễn sai khác giữa tín hiệu hiện tại và nền thay đổi chậm.
+\end{block}
+\column{0.32\textwidth}
+\begin{alertblock}{Frame difference}
+\small
+\begin{align*}
+d_n&=x_n-x_{n-1},\\
+d_0&=0.
+\end{align*}
+Kênh này nhấn mạnh những thay đổi nhanh giữa hai frame liên tiếp.
+\end{alertblock}
+\column{0.32\textwidth}
+\begin{exampleblock}{Train-only RMS}
+\scriptsize
+\[
+z_{n,r,c,k}=\operatorname{arsinh}\!\left(\frac{u_{n,r,c,k}}{s_{r,c}}\right)
+\]
+\small
+RMS chỉ được ước lượng trên tập train rồi giữ cố định khi validation và test.
+\end{exampleblock}
+\end{columns}
+\vspace{0.12cm}
+\begin{beamercolorbox}[rounded=true,sep=0.18cm]{block body}
+\scriptsize
+\textbf{Ký hiệu:} $x_n$ là tín hiệu gốc; $b_n$ là nền EMA; $r_n$ là residual; $d_n$ là sai phân; $u\in\{r,d\}$; $s_{r,c}$ là RMS fit trên train của radar $r$, kênh $c$.\\
+$\alpha\approx0{,}00664$: tại mỗi frame, nền chỉ dịch khoảng $0{,}664\%$ về $x_n$; $\tau=3\,\mathrm{s}$ điều khiển tốc độ thích nghi. Hàm $\operatorname{arsinh}$ gần tuyến tính quanh 0, giữ dấu và nén trị tuyệt đối lớn.
+\end{beamercolorbox}
+\vspace{0.08cm}
+\centering
+\scriptsize
+\[
+\alpha=1-\exp\!\left(-\frac{1}{f_s\tau}\right),\qquad f_s=50\,\mathrm{Hz},\quad\tau=3\,\mathrm{s}.
+\]
+\end{frame}
+
+\begin{frame}{Backbone CNN--TCN}
+\centering
+\begin{tikzpicture}[node distance=0.35cm,>=Latex,every node/.style={align=center}]
+\node[rounded corners=5pt,draw=blue,fill=bluepale,minimum width=2.05cm,minimum height=1.5cm] (a) {\textbf{CNN/radar}\\$2\to12\to24\to32$};
+\node[rounded corners=5pt,draw=blue,fill=bluepale,minimum width=2.05cm,minimum height=1.5cm,right=of a] (b) {\textbf{Ghép radar}\\384 feature};
+\node[rounded corners=5pt,draw=blue,fill=bluepale,minimum width=2.05cm,minimum height=1.5cm,right=of b] (c) {\textbf{Project}\\$384\to96$};
+\node[rounded corners=5pt,draw=orange,fill=orangepale,minimum width=2.35cm,minimum height=1.5cm,right=of c] (d) {\textbf{TCN $\times5$}\\$d=1,2,4,8,16$};
+\node[rounded corners=5pt,draw=green,fill=greenpale,minimum width=2.05cm,minimum height=1.5cm,right=of d] (e) {\textbf{Head}\\$96\to1\to p(t)$};
+\foreach \u/\v in {a/b,b/c,c/d,d/e}{\draw[->,thick,blue] (\u)--(\v);}
+\end{tikzpicture}
+\vspace{0.6cm}
+
+\begin{block}{Residual TCN block}
+LayerNorm $\rightarrow$ Conv1D$(k=3,d)$ $\rightarrow$ GELU $\rightarrow$ Dropout $\rightarrow$ Conv1D $\rightarrow$ cộng residual
+\end{block}
+\centering 327.213 tham số $\cdot$ dropout 0,15\\[0.25cm]
+\color{blue}\textbf{Hiểu nhanh: CNN nhận ra hình dạng; TCN đọc câu chuyện chuyển động theo thời gian.}
+\end{frame}
+
+\begin{frame}{Nhánh ngữ cảnh}
+\begin{columns}[T,onlytextwidth]
+\column{0.44\textwidth}
+\begin{block}{129 đặc trưng/frame}
+\begin{tabular}{r l}
+\textbf{24} & năng lượng theo dải range\\
+\textbf{6} & entropy theo range\\
+\textbf{3} & tỷ phần chuyển động theo radar\\
+\textbf{96} & so sánh trước/sau 1--2--4 s
+\end{tabular}
+\end{block}
+\column{0.52\textwidth}
+\begin{alertblock}{Mã hóa và fusion}
+\centering
+$129\to32$ $\rightarrow$ TCN nhỏ $(d=1,2)$ $\rightarrow$ $32\to96$
+\[
+\mathbf F_{\mathrm{fused}}
+=\mathbf F_{\mathrm{radar}}+g\,\mathbf F_{\mathrm{context}}
+\]
+$g$ học được, khởi tạo $0,1$.
+\end{alertblock}
+\end{columns}
+\vspace{0.4cm}
+\centering\color{blue}\small\textbf{Context mô tả diễn biến, không sử dụng nhãn làm đầu vào.}
+\end{frame}
+
+\begin{frame}{Ensemble và giải mã event}
+\begin{columns}[T,onlytextwidth]
+\column{0.44\textwidth}
+\begin{block}{Ensemble 6 mô hình}
+\small
+\begin{align*}
+p_{\mathrm{old},n}&=\frac14\sum_{m=1}^{4}p_n^{(\mathrm{old},m)},\\
+p_{\mathrm{ctx},n}&=\frac12\sum_{m=1}^{2}p_n^{(\mathrm{ctx},m)}.
+\end{align*}
+\scriptsize
+\[
+p_{\mathrm{blend},n}=0.75p_{\mathrm{old},n}+0.25p_{\mathrm{ctx},n}
+\]
+\end{block}
+\column{0.52\textwidth}
+\begin{exampleblock}{Anchor + rescue}
+\textbf{E35 trên blend:} high 0,80; low 0,30; gap 0,40 s; min 0,20 s.\\[0.15cm]
+\textbf{D08 trên context:} high 0,35; low 0,20; gap 0,20 s; min 0,60 s.\\[0.15cm]
+Rescue cần cả hai model context có ít nhất 20\% frame với $p\ge0,35$.
+\end{exampleblock}
+\end{columns}
+\centering\small\color{blue}\textbf{Hiểu nhanh: anchor là kết luận chính; rescue là ca được hai model context cùng xác nhận.}\\[0.12cm]
+\color{ink}Score dùng để xếp hạng matching, không phải xác suất đã hiệu chuẩn.
+\end{frame}
+
+\begin{frame}{Điểm số được tính như thế nào?}
+\begin{columns}[T,onlytextwidth]
+\column{0.47\textwidth}
+\begin{block}{Temporal IoU}
+\[
+\operatorname{tIoU}(I,\widehat I)
+=\frac{|I\cap\widehat I|}{|I\cup\widehat I|}
+\]
+Ví dụ: GT $[10,12]$, dự đoán $[10{,}5,12{,}5]$.\\
+Giao $=1{,}5$ s, hợp $=2{,}5$ s, nên tIoU $=0{,}60$.
+\end{block}
+\column{0.49\textwidth}
+\begin{alertblock}{Mean event F1}
+\[
+F_1(\theta)=\frac{2\mathrm{TP}_\theta}{2\mathrm{TP}_\theta+\mathrm{FP}_\theta+\mathrm{FN}_\theta}
+\]
+\[
+\overline F_1=\frac13\sum_{\theta\in\{0.1,0.3,0.5\}}F_1(\theta)
+\]
+Ngưỡng cao hơn yêu cầu biên thời gian chính xác hơn.
+\end{alertblock}
+\end{columns}
+\vspace{0.25cm}
+\centering\color{blue}\textbf{0,83204 là event F1 trung bình, không phải accuracy 83,204\%.}
+\end{frame}
+
+\begin{frame}{Kết quả tốt nhất hiện tại}
+\centering
+{\color{blue}\fontsize{38}{42}\selectfont\textbf{0,83204}}\\[-0.05cm]
+\large Mean event F1
+\vspace{0.38cm}
+
+\begin{tabular}{>{\centering\arraybackslash}p{2.5cm}>{\centering\arraybackslash}p{2.5cm}>{\centering\arraybackslash}p{2.5cm}}
+\toprule
+\textbf{F1@0,1} & \textbf{F1@0,3} & \textbf{F1@0,5}\\
+0,89922 & 0,85271 & 0,74419\\
+\bottomrule
+\end{tabular}
+\vspace{0.45cm}
+
+\begin{tabular}{cccc}
+\textbf{TP/FP/FN @0,3} & \textbf{Precision} & \textbf{Recall} & \textbf{FA/h}\\
+55/7/12 & 88,71\% & 82,09\% & 3,42
+\end{tabular}
+\vspace{0.5cm}
+
+\begin{alertblock}{Diễn giải đúng}
+Kết quả development trên validation đã dùng để chọn checkpoint/cấu hình; chưa phải điểm test độc lập.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Vì sao pipeline có hiệu quả?}
+\small
+\begin{tabular}{>{\bfseries}p{2.8cm}p{5.0cm}p{4.2cm}}
+\toprule
+Thành phần & Giúp giải quyết & Giới hạn còn lại\\
+\midrule
+EMA + sai phân & Tách thay đổi chậm và nhanh & Nền vẫn có thể nhiễu\\
+CNN--TCN & Học mẫu range và diễn biến thời gian & Có thể overfit do dữ liệu ít\\
+Context & Bổ sung so sánh trước--sau & Dùng ngữ cảnh hai phía: offline\\
+Ensemble & Giảm sai số riêng từng seed/model & Tốn inference hơn\\
+Anchor + rescue & Tăng recall nhưng kiểm soát FP & Ngưỡng chọn trên validation\\
+\bottomrule
+\end{tabular}
+\vspace{0.5cm}
+
+\centering\color{blue}\textbf{Kết quả mạnh trên development; cần test/hold-out độc lập để xác nhận tổng quát hóa.}
+\end{frame}
+
+\begin{frame}{Pipeline hoàn chỉnh — bốn ý cần nhớ}
+\centering
+\begin{tikzpicture}[node distance=0.25cm,>=Latex,every node/.style={align=center}]
+\node[rounded corners=6pt,draw=blue,fill=bluepale,minimum width=3.0cm,minimum height=2.1cm] (a) {\textbf{1. Tín hiệu}\\EMA residual\\+ sai phân + RMS};
+\node[rounded corners=6pt,draw=orange,fill=orangepale,minimum width=3.0cm,minimum height=2.1cm,right=of a] (b) {\textbf{2. Biểu diễn}\\CNN theo range\\+ TCN đa tỉ lệ};
+\node[rounded corners=6pt,draw=blue,fill=bluepale,minimum width=3.0cm,minimum height=2.1cm,right=of b] (c) {\textbf{3. Ngữ cảnh}\\129 feature\\trước/sau 1--2--4 s};
+\node[rounded corners=6pt,draw=green,fill=greenpale,minimum width=3.0cm,minimum height=2.1cm,right=of c] (d) {\textbf{4. Quyết định}\\6-model ensemble\\+ anchor/rescue};
+\foreach \u/\v in {a/b,b/c,c/d}{\draw[->,thick,blue] (\u)--(\v);}
+\end{tikzpicture}
+\vspace{0.75cm}
+
+\begin{exampleblock}{Trạng thái hiện tại}
+\centering Mean event F1 $=0,83204$. Bước xác nhận tiếp theo: test/hold-out độc lập.
+\end{exampleblock}
+\end{frame}
+
+\end{document}

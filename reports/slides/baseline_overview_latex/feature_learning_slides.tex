@@ -1,0 +1,70 @@
+% Section III, part 1. The three drawn applications reuse ONE parameter set.
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={text=black,align=center,font=\fontsize{8}{10}\selectfont,inner sep=1mm},
+ bx/.style={rectangle,draw=black!70,line width=.5pt,fill=white,minimum height=8mm},
+ ar/.style={-{Latex[length=1.4mm,width=1mm]},draw=black!75,line width=.6pt}]
+\node[anchor=north west,inner sep=0,font=\fontsize{12}{14.5}\selectfont\bfseries] at (10,7)
+ {III. Trích xuất đặc trưng và dự đoán té ngã};
+\draw[black!45,line width=.5pt] (10,16) -- (150,16);
+\node[anchor=north west,inner sep=0,font=\fontsize{10}{12}\selectfont\bfseries] at (10,20)
+ {1. CNN dùng chung cho ba radar};
+\node[anchor=north west,inner sep=0,align=left,text width=140mm] at (10,28)
+ {Mỗi radar được xử lý độc lập bằng \textbf{cùng một bộ trọng số} $\theta$.
+ Chưa kết hợp tín hiệu giữa các radar ở bước này.};
+\node[bx,text width=25mm] (win) at (24,53)
+ {Một cửa sổ 8 giây\\$[3,2,400,368]$};
+\foreach \r/\yy in {1/41,2/53,3/65}{
+ \node[bx,text width=26mm] (r\r) at (65,\yy) {Radar \r\\$F_{\r}:[2,400,368]$};
+ \node[bx,fill=black!5,text width=20mm] (cnn\r) at (103,\yy) {CNN$_\theta$};
+ \node[text width=24mm] (h\r) at (137,\yy) {$H_{\r}$\\$[32,400,4]$};
+ \draw[ar] (win.east) -- (44,53) |- (r\r.west);
+ \draw[ar] (r\r.east) -- (cnn\r.west);
+ \draw[ar] (cnn\r.east) -- (h\r.west);
+}
+\draw[black!45,dashed,line width=.5pt] (90.5,35.5) rectangle (115.5,70.5);
+\node[anchor=north,font=\fontsize{7}{8.5}\selectfont] at (103,71) {Cùng $\theta$ cho cả ba};
+\node[anchor=north west,inner sep=0,font=\fontsize{10}{12}\selectfont] at (10,75)
+ {$H_r=\mathrm{CNN}_\theta(F_r),\quad r\in\{1,2,3\}$};
+\node[anchor=north west,inner sep=0,align=left,text width=140mm,font=\fontsize{7.3}{9}\selectfont] at (10,83)
+ {Ba ô CNN minh họa ba lần áp dụng cùng một mạng, \textbf{không phải ba mạng có trọng số khác nhau}.
+ Đầu ra là đặc trưng, chưa phải xác suất té.};
+\end{scope}
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={text=black,anchor=north west,align=left,inner sep=0,font=\fontsize{8}{10}\selectfont}]
+\node[font=\fontsize{12}{14.5}\selectfont\bfseries] at (10,7)
+ {III. Trích xuất đặc trưng và dự đoán té ngã};
+\draw[black!45,line width=.5pt] (10,16) -- (150,16);
+\node[font=\fontsize{10}{12}\selectfont\bfseries] at (10,20)
+ {1. CNN dùng chung / Biến đổi tensor của một radar};
+\node[text width=140mm] at (10,28)
+ {\textbf{Conv2D} dùng bộ lọc học được để tìm mẫu cục bộ trên trục thời gian và trục tín hiệu.
+ \textbf{GELU} là hàm kích hoạt phi tuyến sau mỗi phép tích chập.};
+\node at (10,39) {
+ \renewcommand{\arraystretch}{1.35}
+ \begin{tabular}{@{}p{42mm}p{25mm}p{24mm}p{40mm}@{}}
+ \textbf{Bước xử lý} & \textbf{Kernel} & \textbf{Stride} & \textbf{Tensor đầu ra}\\\hline
+ Hai kênh chuyển động & -- & -- & $2\times400\times368$\\
+ Conv2D + GELU & $3\times9$ & $1\times4$ & $12\times400\times92$\\
+ Conv2D + GELU & $3\times7$ & $1\times4$ & $24\times400\times23$\\
+ Conv2D + GELU & $1\times5$ & $1\times2$ & $32\times400\times12$\\
+ Adaptive average pooling & -- & -- & $32\times400\times4$\\\hline
+ \end{tabular}};
+\node[text width=140mm,font=\fontsize{7.5}{9.5}\selectfont] at (10,69)
+ {\textbf{Ví dụ lớp đầu:} mỗi bộ lọc nhìn 3 frame $\times$ 9 vị trí tín hiệu trên cả 2 kênh;
+ trượt 1 frame và 4 vị trí tín hiệu. Có 12 bộ lọc nên tạo 12 bản đồ đặc trưng.};
+\node[text width=140mm,font=\fontsize{7.2}{9}\selectfont] at (10,79)
+ {Thứ tự tensor: \textbf{kênh $\times$ thời gian $\times$ vị trí tín hiệu} (bỏ chiều batch).
+ Stride thời gian bằng 1 cùng padding giữ 400 frame.\\
+ 368 thành phần I/Q biểu diễn 184 complex bins; 4 là vị trí sau pooling, \textbf{không phải 4 range bins vật lý}.};
+\end{scope}
+\end{tikzpicture}
+\end{frame}

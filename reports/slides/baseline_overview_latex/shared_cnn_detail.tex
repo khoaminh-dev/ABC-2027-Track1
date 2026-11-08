@@ -1,0 +1,67 @@
+% Editable, representative per-radar encoder; n is the window index.
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={text=Navy,align=center,font=\fontsize{3.2}{3.9}\selectfont,inner sep=.5mm,execute at begin node={\everymath{\scriptstyle}}},
+ cb/.style={rectangle,draw=Navy,line width=.25pt,fill=white},
+ ca/.style={-{Latex[length=.65mm,width=.45mm]},draw=Navy,line width=.25pt}]
+\draw[black!30,line width=.3pt] (4,46) rectangle (156,88.5);
+\node[anchor=west,font=\fontsize{3.6}{4.3}\selectfont\bfseries] at (6,47.5) {(B) FEATURE LEARNING};
+\node[anchor=east,font=\fontsize{2.9}{3.5}\selectfont] at (154,47.5) {Per-window shapes; batch axis omitted; $n$: window index};
+\filldraw[fill=PaleBlue,draw=Navy,line width=.35pt] (6,49) rectangle (154,75.5);
+\node[font=\fontsize{3.8}{4.5}\selectfont\bfseries] at (80,50.3) {SHARED PER-RADAR CNN ENCODER};
+\node[cb,text width=22mm,minimum height=5mm] (cnninput) at (19,55)
+ {Normalized input window\\\resizebox{20mm}{!}{\fontsize{7}{8}\selectfont\everymath{}$F_{\mathrm{win}}\in\mathbb{R}^{3\times2\times400\times368}$}};
+\node[cb,text width=10mm,minimum height=5mm] (splitradar) at (38,55) {Split\\radar axis};
+\draw[ca] (cnninput.east) -- (splitradar.west);
+\foreach \r/\yy in {1/52.7,2/55,3/57.3}{
+ \node[cb,text width=30mm,inner sep=.2mm,font=\fontsize{2.8}{3.3}\selectfont] (rin\r) at (64,\yy)
+ {Radar \r: \resizebox{!}{1.2mm}{\fontsize{7}{8}\selectfont\everymath{}$F_{n,\r}\in\mathbb{R}^{2\times400\times368}$}};
+ \draw[ca] (splitradar.east) -- (46,55) |- (rin\r.west);
+ \draw[Navy,line width=.25pt] (rin\r.east) -- (81,\yy);
+}
+\draw[Navy,line width=.25pt] (81,52.7) -- (81,57.3);
+\node[anchor=west,align=left,font=\fontsize{3.1}{3.8}\selectfont] at (84,54.4)
+ {\textbf{One encoder, shared weights}\\
+ \resizebox{!}{1.2mm}{\fontsize{7}{8}\selectfont\everymath{}$H_{n,r}=\varphi_\theta(F_{n,r}),\quad r\in\{1,2,3\}$}\\
+ Radars processed independently; no interaction here.};
+\node[anchor=west,font=\fontsize{2.8}{3.3}\selectfont\bfseries] at (9,59)
+ {Representative per-radar path};
+\draw[ca] (81,57.3) -- (81,58.1) -- (7.2,58.1) -- (7.2,65) -- (9,65);
+\node[cb,fill=Blue!13,text width=17mm,minimum height=7.4mm] (pin) at (18,65)
+ {\textbf{Per-radar input}\\$2\times400\times368$\\
+ EMA residual + frame difference\\(2 hand-engineered channels)};
+\node[cb,text width=20mm,minimum height=7.4mm,font=\fontsize{3.6}{4.5}\selectfont] (convone) at (41,65)
+ {\textbf{Conv2D + GELU}\\kernel $3\times9$\\stride $1\times4$};
+\node[cb,text width=20mm,minimum height=7.4mm,font=\fontsize{3.6}{4.5}\selectfont] (convtwo) at (65,65)
+ {\textbf{Conv2D + GELU}\\kernel $3\times7$\\stride $1\times4$};
+\node[cb,text width=20mm,minimum height=7.4mm,font=\fontsize{3.6}{4.5}\selectfont] (convthree) at (89,65)
+ {\textbf{Conv2D + GELU}\\kernel $1\times5$\\stride $1\times2$};
+\node[cb,text width=23mm,minimum height=7.4mm,font=\fontsize{3.6}{4.5}\selectfont] (pool) at (114.5,65)
+ {\textbf{Adaptive average pooling}\\Range axis only\\No learned parameters};
+\foreach \a/\b in {pin/convone,convone/convtwo,convtwo/convthree,convthree/pool}{\draw[ca] (\a.east) -- (\b.west);}
+% Flat stacked rectangles denote tensors, not stored datasets.
+\foreach \xx/\shape in {41/{12\times400\times92},65/{24\times400\times23},89/{32\times400\times12},114.5/{32\times400\times4}}{
+ \draw[draw=Blue!60,fill=white,line width=.2pt] (\xx-7.4,67.6) rectangle (\xx+8.6,69.4);
+ \draw[draw=Blue!60,fill=white,line width=.2pt] (\xx-7.7,67.9) rectangle (\xx+8.3,69.7);
+ \node[cb,text width=15mm,inner sep=.15mm,font=\fontsize{3.2}{3.7}\selectfont] at (\xx,69) {$\shape$};
+}
+\foreach \r/\yy in {1/61.9,2/65,3/68.1}{
+ \draw[draw=Blue!60,fill=white,line width=.2pt] (131,\yy-1.3) rectangle (151,\yy+.7);
+ \node[cb,text width=19mm,inner sep=.2mm,font=\fontsize{2.8}{3.3}\selectfont] (hout\r) at (140.5,\yy)
+ {\resizebox{!}{1.3mm}{\fontsize{7}{8}\selectfont\everymath{}$H_{n,\r}\in\mathbb{R}^{32\times400\times4}$}};
+ \draw[ca] (pool.east) -- (128.5,65) |- (hout\r.west);
+}
+% One aligned annotation strip replaces scattered/repeated prose.
+\draw[Blue!30,line width=.2pt] (9,70.7) -- (151,70.7);
+\draw[Blue!30,line width=.2pt] (52,71.5) -- (52,74.7);
+\draw[Blue!30,line width=.2pt] (104,71.5) -- (104,74.7);
+\node[anchor=west,align=left,font=\fontsize{3}{3.6}\selectfont] at (9,73)
+ {\textcolor{Blue}{Feature channels: $2\to12\to24\to32\to32$}\\
+ \textcolor{Orange!85!black}{Time positions: $400\to400\to400\to400\to400$}\\
+ \textcolor{Green}{Range positions: $368\to92\to23\to12\to4$}};
+\node[anchor=west,align=left,font=\fontsize{3}{3.6}\selectfont] at (55,73)
+ {12, 24, 32: learned feature maps.\\
+ Range-axis resolution decreases;\\the observed radar range is preserved.};
+\node[anchor=west,align=left,font=\fontsize{3}{3.6}\selectfont] at (107,73)
+ {\texttt{pooled\_range\_bins = 4}: fixed setting.\\
+ 4 pooled positions,\\not 4 original physical range bins.};
+\end{scope}

@@ -232,6 +232,9 @@ def colour_table(m):
 
 body = re.sub(r"(\\begin\{table\*?\}(?:\[[^\]]*\])?)(.*?\\end\{table\*?\})", colour_table, body, flags=re.S)
 t = PDFTEX_ANON + head + r"\begin{document}" + body
+# close a red group before the paragraph break, not after it: a group that ends in vertical mode
+# leaves a colour special there, which adds a page-break point before the next heading
+t = re.sub(r"(\n[ \t]*\n)\}", r"}\1", t)
 (work / "red.tex").write_text(t, encoding="utf-8", newline="\n")
 print(f"  {n_del} deletion blocks removed, {n_add} \\DIFadd groups, tables in red: {', '.join(red_tables)}")
 

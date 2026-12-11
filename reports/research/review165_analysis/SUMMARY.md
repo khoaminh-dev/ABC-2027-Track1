@@ -100,3 +100,7 @@ ngưỡng gate (R1, R4).
 1. Abstract/Conclusion: báo cáo 0,832 kèm CI và con số đã hiệu chỉnh (≈ 0,81–0,82); nói rõ không phân giải được thống kê.
 2. Thêm bảng A5 và nói thẳng union+NMS đạt ngang/hơn; định vị đóng góp là ràng buộc có đảm bảo + kiểm soát FA/h.
 3. Dùng A7 (vùng phẳng), A8 (shortcut âm tính), A6 (look-ahead) cho R1/R2/R4.
+
+## A10. Replication with retrained context members
+
+Frozen base members, decoders, blend weights and gate; context members replaced by each of the 10 pairs of the five retrained context networks (never used for selection). Dual-support gate vs ungated rescue: +1.78 pp, better in 9/10 pairs. Final vs blend: -0.43 pp, better in 4/10 pairs (range -2.23 to +1.65). The submitted row reproduces the paper (0.819 / 0.824 / 0.810 / 0.832).

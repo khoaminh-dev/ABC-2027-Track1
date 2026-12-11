@@ -41,6 +41,9 @@ Intervals with 60, 120 and 300~s blocks and with falls as the resampling unit; t
 \input{tables/A8_occlusion_cpu.tex}
 \section{Rejected proposals that match falls (A9)}
 \input{tables/A9_rejected_proposals.tex}
+\section{Replication with retrained context members (A10)}
+Decoders, blend weights and gate were chosen with the two submitted context networks. Here they are replaced by each pair of the five context networks retrained for the ablations (checkpoints chosen by the fixed proposal-decoder rule), which took no part in any selection; the four base members, decoders, blend weights and gate are unchanged. The gate beats ungated rescue in 9 of 10 pairs (mean $+1.78$ points), whereas the final system beats the blend in 4 of 10 pairs (mean $-0.43$ points).
+\input{tables/A10_replication.tex}
 \clearpage
 \section{All retrained ablation runs}
 The 26 models of Table~3 of the paper, retrained on one GPU type with the original recipe. Because retraining on different hardware is not bit-reproducible, they are compared only with each other. Code: \texttt{code/ablation/} (\texttt{abl\_prepare.py}, \texttt{abl\_train.py}, \texttt{abl\_queue.py}, \texttt{abl\_aggregate.py}, \texttt{make\_table.py}).

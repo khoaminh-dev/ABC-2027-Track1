@@ -1,0 +1,95 @@
+% Figure 1 of paper 165: offline pipeline (replaces the reportlab drawing).
+% Build: python scripts/review165_figures/build_figures.py fig01
+% Drawn at the text width of main.tex (345 pt = 12.17 cm), so \includegraphics[width=\linewidth]
+% keeps the 7 pt box text at its true size.
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{fig_style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% ------------------------------------------------------------------ columns
+% A: 0.00--2.85 | gap (z junction x=3.00) | B: 3.20--5.90 | gap (p_C trunk x=6.25) |
+% C: lane C1 6.60--9.35 (proposal path), lane C2 9.50--12.10 (anchor path)
+\colband{0.00}{2.85}{-7.30}{(A) Signal features}
+\colband{3.15}{5.95}{-7.30}{(B) Networks}
+\colband{6.55}{12.15}{-7.30}{(C) Ensemble and event fusion}
+
+% ------------------------------------------------------------------ (A)
+\node[prep, anchor=north west, minimum width=2.73cm, minimum height=0.95cm, text width=2.60cm]
+  (radar) at (0.06,-0.60)
+  {\ttl{3 UWB radars}\\ $x_{r,t,k}$ at 50 Hz\\ $k$: 184 I $\mid$ 184 Q};
+
+\node[prep, anchor=north west, minimum width=2.51cm, minimum height=1.25cm, text width=2.40cm]
+  (prep) at (0.28,-1.95)
+  {\ttl{Motion channels}\\ EMA residual $e$\\ frame difference $d$\\ $z=\asinh(f/s_{r,c})$};
+
+\node[ctx, anchor=north west, minimum width=2.73cm, minimum height=1.65cm, text width=2.60cm]
+  (desc) at (0.06,-3.95)
+  {\ttl{129 descriptors $c_t$}\\ energy $E$ of $f$\\ profile $U$ of $x$\\ cross-radar terms\\ past/future 1, 2, 4 s};
+
+% x feeds the motion channels and, directly, the profile descriptors U
+\draw[arr] (1.595,-1.55) -- node[lab, right] {$x$} (1.595,-1.95);
+\draw[arr] (0.16,-1.55) -- node[lab, right, pos=0.10] {$x$} (0.16,-3.95);
+\draw[carr] (1.595,-3.20) -- node[lab, right] {$f=(e,d)$} (1.595,-3.95);
+
+% ------------------------------------------------------------------ (B)
+\node[base, anchor=north west, minimum width=2.70cm, minimum height=2.60cm, text width=2.56cm]
+  (basen) at (3.20,-0.60)
+  {\ttl{Base networks}\\[2pt] 4 CNN--TCNs:\\ shared radar CNN,\\ radar fusion, TCN\\ 327,213 parameters\\[2pt] mean $\rightarrow p_B$};
+
+\node[ctxnet, anchor=north west, minimum width=2.70cm, minimum height=2.10cm, text width=2.56cm]
+  (ctxn) at (3.20,-3.65)
+  {\ttl{Context networks}\\[2pt] 2 CNN--TCNs with\\[1pt] $\tilde f_t=f_t+\gamma\,g(c_t)$\\ 347,278 parameters\\ members $p^{(c)}_1,\,p^{(c)}_2$\\[2pt] mean $\rightarrow p_C$};
+
+% z to both network families (junction in the A|B gap)
+\draw[arr] (2.79,-2.575) -- node[lab, above, pos=0.42] {$z$} (3.20,-2.575);
+\fill[black!75] (3.00,-2.575) circle (0.9pt);
+\draw[arr] (3.00,-2.575) -- (3.00,-3.95) -- (3.20,-3.95);
+% c_t to the context networks only
+\draw[carr] (2.79,-5.00) -- node[lab, above, pos=0.45] {$c_t$} (3.20,-5.00);
+
+% ------------------------------------------------------------------ (C)
+\node[evt, anchor=north west, minimum width=2.60cm, minimum height=1.15cm, text width=2.46cm]
+  (blend) at (9.50,-0.60)
+  {\ttl{Blend}\\ $p_A=0.75\,p_B$\\ $+\,0.25\,p_C$};
+
+\node[evt, anchor=north west, minimum width=2.75cm, minimum height=1.15cm, text width=2.62cm]
+  (pdec) at (6.60,-2.05)
+  {\ttl{Proposal decoder}\\ input $p_C$\\ high/low 0.35/0.20};
+
+\node[evt, anchor=north west, minimum width=2.60cm, minimum height=1.15cm, text width=2.46cm]
+  (adec) at (9.50,-2.05)
+  {\ttl{Anchor decoder}\\ input $p_A$\\ high/low 0.80/0.30};
+
+\node[evt, anchor=north west, minimum width=2.75cm, minimum height=1.50cm, text width=2.62cm]
+  (gate) at (6.60,-3.65)
+  {\ttl{Dual-support gate}\\ $u_j(Q)$: share of $Q$\\ with $p^{(c)}_j\ge 0.35$;\\ pass: $\min_j u_j\ge 0.20$};
+
+\node[outbox, anchor=north west, minimum width=5.50cm, minimum height=1.40cm, text width=5.30cm]
+  (fuse) at (6.60,-5.80)
+  {\ttl{Anchor-preserving fusion}\\ keep anchors unchanged; add a passed $Q$\\ only if it overlaps no retained interval;\\ scores $s_A(r)>s_Q$ rank every anchor first};
+
+% p_B to the blend, straight across the empty top of lane C1
+\draw[arr] (5.90,-0.95) -- node[lab, above, pos=0.07] {$p_B$} (9.50,-0.95);
+% p_C: one dashed trunk in the B|C gap with taps to the blend and the proposal decoder
+\draw[carr] (5.90,-3.90) -- (6.25,-3.90) -- (6.25,-1.45) -- (9.50,-1.45);
+\node[lab, above] at (7.95,-1.45) {$p_C$};
+\fill[ctxc] (6.25,-2.625) circle (0.9pt);
+\draw[carr] (6.25,-2.625) -- (6.60,-2.625);
+% individual context probabilities to the gate
+\draw[carr] (5.90,-5.00) -- (6.60,-5.00);
+\node[lab, above, align=center, yshift=1pt] at (6.25,-5.00) {$p^{(c)}_1$\\[2pt] $p^{(c)}_2$};
+
+% decoder and gate outputs
+\draw[arr] (10.80,-1.75) -- (10.80,-2.05);
+\draw[arr] (7.975,-3.20) -- node[lab, right] {proposals $\mathcal{Q}$} (7.975,-3.65);
+\draw[arr] (7.975,-5.15) -- node[lab, right] {passed $Q$} (7.975,-5.80);
+\draw[arr] (10.10,-3.20) -- node[lab, right, align=left, pos=0.45] {anchors $\mathcal{A}$,\\ boundaries\\ unchanged} (10.10,-5.80);
+
+\end{tikzpicture}
+\end{document}

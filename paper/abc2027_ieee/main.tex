@@ -67,8 +67,8 @@ We describe the data and signal preparation, the networks, the probability and e
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.72\linewidth]{fig01_pipeline_ijabc.pdf}
-\caption{Offline pipeline. Each network shares its CNN across radars; the six networks have separate weights. Dashed paths carry context information. The anchor decoder (E35) decodes the blend $p_A$, and the proposal decoder (D08) decodes the context mean $p_C$. The gate uses the individual context probabilities $p_1,p_2$.}
+\includegraphics[width=\linewidth]{fig01_pipeline_ijabc.pdf}
+\caption{Pipeline and acceptance example. Anchors decoded from the blend $p_A$ are kept unchanged; a proposal decoded from $p_C$ is added only if both context networks support it and it overlaps no retained interval.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -85,8 +85,8 @@ The shared per-radar CNN uses channels $2\!\rightarrow\!12\!\rightarrow\!24\!\ri
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.75\linewidth]{fig02_architecture_clean.pdf}
-\caption{Implemented CNN--TCN and context architecture. The shared radar encoder is applied independently to the three radar tensors. The context branch is present in two of the six networks and is added before the main temporal stack.}
+\includegraphics[width=\linewidth]{fig02_architecture_clean.pdf}
+\caption{One network. The radar CNN is shared by the three radars; in the two context networks, the branch adds $\gamma\,g(c_t)$ to the fused features before the TCN. Inset: one of the five residual blocks.}
 \label{fig:architecture}
 \end{figure}
 
@@ -320,6 +320,7 @@ We studied an offline CNN--TCN ensemble with a multiscale signal-context branch 
 
 The evidence does not show a significant, replicated or test-confirmed gain over the blend, or suitability for online alarms. Future work concerns causal descriptors with latency evaluation, a magnitude front end, more diverse context members for \texttt{Chute04}, boundary refinement and independent data.
 
+\clearpage % references start on page 16 (body: 15 pages)
 \bibliographystyle{unsrt}
 \bibliography{references}
 \end{document}

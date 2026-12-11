@@ -2,7 +2,8 @@
 
 Sources: paper/abc2027_ieee/figures/fig01_pipeline_ijabc.tex, fig02_architecture_clean.tex
 (shared style fig_style.tex). Each is compiled with pdflatex in a temporary folder, and the PDF
-replaces the file of the same name next to the source, so main.tex needs no change.
+replaces the file of the same name next to the source. main.tex includes both at width=\\linewidth,
+which is scale 1 because both are drawn 345 pt wide.
 Previews (PNG, 300 dpi) go to scripts/review165_figures/previews/.
 
 Usage:  python scripts/review165_figures/build_figures.py [fig01 fig02 ...]
@@ -61,9 +62,9 @@ def build(stem: str) -> None:
         shutil.copy2(pdf, FIG_DIR / pdf.name)
         PREVIEW_DIR.mkdir(exist_ok=True)
         run(["pdftoppm", "-r", "300", "-png", "-singlefile", str(pdf), str(PREVIEW_DIR / stem)], tmp)
-        width = page_width_pt(FIG_DIR / pdf.name)
+        width = page_width_pt(FIG_DIR / pdf.name) * 72.27 / 72.0  # pdfinfo reports bp
         print(f"{stem}.pdf: width {width:.1f} pt (text width {TEXT_WIDTH_PT:.0f} pt, "
-              f"scale in paper {TEXT_WIDTH_PT / width:.3f})")
+              f"scale at width=\\linewidth {TEXT_WIDTH_PT / width:.3f})")
 
 
 def main(argv: list[str]) -> None:

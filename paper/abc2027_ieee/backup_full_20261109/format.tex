@@ -1,0 +1,40 @@
+% Formatting adapted from the user-supplied Template_IJABC.zip.
+% Keep the article class's paper size, text width, and margins.
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{makeidx}
+\usepackage{multicol}
+\usepackage[export]{adjustbox}
+\usepackage[justification=centering,font=normalsize]{caption}
+\DeclareCaptionLabelFormat{ijabc}{\textbf{#1}~#2}
+\captionsetup{labelformat=ijabc}
+\usepackage{chngcntr}
+\counterwithout{figure}{section}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\pagestyle{fancy}
+\fancyhead{}
+\lhead{\small\textit{IJABC: International Journal of Activity and Behavior Computing}}
+\rhead{\thepage}
+\let\origtitle\title
+\renewcommand{\title}[1]{%
+  \lfoot{\parbox[t]{\textwidth}{\small\itshape #1}}%
+  \origtitle{\textbf{#1}}}
+\cfoot{}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+\setlength{\footskip}{34pt}
+\renewcommand{\sectionmark}[1]{\markboth{}{}}
+\renewcommand{\thesection}{\arabic{section}}
+\date{}
+\setlength{\emergencystretch}{1.5em}
+% Allow figures and tables to share a page with nearby discussion.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}

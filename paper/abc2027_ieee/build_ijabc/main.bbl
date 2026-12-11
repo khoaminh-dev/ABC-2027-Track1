@@ -1,0 +1,66 @@
+\begin{thebibliography}{1}
+
+\bibitem{readme}
+{ABC2027 UWB Fall Detection Challenge Organizers}.
+\newblock {ABC2027} {UWB} fall detection challenge: {README}, version 1.1,
+  2026.
+\newblock Organizer-supplied challenge documentation, October 2026.
+
+\bibitem{challenge}
+{ABC2027 UWB Fall Detection Challenge Organizers}.
+\newblock {UWB} fall detection challenge: Dataset and tutorial.
+\newblock
+  \url{https://sites.google.com/view/abc2027-uwbfalltrack-challenge/dataset-and-tutorial},
+  2026.
+\newblock Accessed: Nov. 3, 2026.
+
+\bibitem{hybrid2025}
+Shadi Abudalfa and Kevin Bouchard.
+\newblock \href{https://doi.org/10.1007/s10489-024-06156-9}{A hybrid vision
+  transformer and residual neural network model for fall detection using {UWB}
+  radars}.
+\newblock {\em Applied Intelligence}, 55(3), 2025.
+\newblock Art. no. 222.
+
+\bibitem{transfer2025}
+Shadi Abudalfa and Kevin Bouchard.
+\newblock \href{https://doi.org/10.1016/j.trpro.2025.03.039}{Transfer Learning
+  using Computer Vision Models for Fall Detection from {UWB} Radars}.
+\newblock {\em Transportation Research Procedia}, 84:19--26, 2025.
+
+\bibitem{bai2018}
+Shaojie Bai, J.~Zico Kolter, and Vladlen Koltun.
+\newblock \href{https://arxiv.org/abs/1803.01271}{An Empirical Evaluation of
+  Generic Convolutional and Recurrent Networks for Sequence Modeling}.
+\newblock {\em arXiv preprint arXiv:1803.01271}, 2018.
+
+\bibitem{imbeault2023}
+Thomas Imbeault-Nepton, Julien Ma{\^i}tre, K{\'e}vin Bouchard, and
+  S{\'e}bastien Gaboury.
+\newblock \href{https://doi.org/10.1145/3582515.3609535}{Fall Detection from
+  {UWB} Radars: A Comparative Analysis of Deep Learning and Classical Machine
+  Learning Techniques}.
+\newblock In {\em Proceedings of the 2023 ACM Conference on Information
+  Technology for Social Good}, pages 197--204, 2023.
+
+\bibitem{li2020bilstm}
+Haobo Li, Aman Shrestha, Hadi Heidari, Julien~Le Kernec, and Francesco
+  Fioranelli.
+\newblock \href{https://doi.org/10.1109/JSEN.2019.2946095}{{Bi-LSTM} Network
+  for Multimodal Continuous Human Activity Recognition and Fall Detection}.
+\newblock {\em IEEE Sensors Journal}, 20(3):1191--1201, 2020.
+
+\bibitem{adamw}
+Ilya Loshchilov and Frank Hutter.
+\newblock \href{https://arxiv.org/abs/1711.05101}{Decoupled Weight Decay
+  Regularization}.
+\newblock In {\em International Conference on Learning Representations}, 2019.
+
+\bibitem{maitre2021}
+Julien Ma{\^i}tre, K{\'e}vin Bouchard, and S{\'e}bastien Gaboury.
+\newblock \href{https://doi.org/10.1109/JBHI.2020.3027967}{Fall Detection With
+  {UWB} Radars and {CNN-LSTM} Architecture}.
+\newblock {\em IEEE Journal of Biomedical and Health Informatics},
+  25(4):1273--1283, 2021.
+
+\end{thebibliography}

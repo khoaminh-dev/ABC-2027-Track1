@@ -80,7 +80,7 @@
   {\textbullet\quad \texttt{T}: toàn bộ frame của stream;};
 \node[anchor=west,text=black,font=\fontsize{8.7}{10.5}\selectfont]
   at ([xshift=12mm,yshift=-72mm]current page.north west)
-  {\textbullet\quad \texttt{368}: 368 range bins của mỗi radar;};
+  {\textbullet\quad \texttt{368}: 368 thành phần I/Q lưu trữ của mỗi radar (184 complex bins);};
 \node[anchor=west,text=black,font=\fontsize{8.7}{10.5}\selectfont]
   at ([xshift=12mm,yshift=-78.5mm]current page.north west)
   {\textbullet\quad Tần số lấy mẫu: \textbf{50 frame/s}.};
@@ -109,7 +109,7 @@
 
 \node[anchor=south,text=black,rotate=90,font=\fontsize{5.8}{7}\selectfont]
   at ([xshift=77.5mm,yshift=-53mm]current page.north west)
-  {368 range bins};
+{368 stored I/Q components};
 
 % Direct annotations for axes and encoded values
 \node[anchor=north,text=black,font=\fontsize{5.8}{7}\selectfont]
@@ -214,7 +214,7 @@
  {\includegraphics[width=94mm]{assets/ema_range_bin_train_01_0055.png}};
 \node[anchor=north west,text=black,font=\fontsize{5.8}{7}\selectfont]
  at ([xshift=59mm,yshift=-75mm]current page.north west)
- {\texttt{train\_01\_0055} (Chute03) / radar 29444 / range bin 194 (đếm từ 0).};
+{\texttt{train\_01\_0055} (Chute03) / radar 29444 / stored component 194 (đếm từ 0).};
 \node[anchor=north west,text=black,text width=140mm,align=left,font=\fontsize{7.2}{9}\selectfont]
  at ([xshift=10mm,yshift=-79mm]current page.north west)
  {$R_t\in\mathbb{R}^{3\times368}$ mỗi frame: \textbf{kênh chuyển động thứ nhất}, giữ cả dấu và độ lớn.
@@ -243,7 +243,7 @@
  {\includegraphics[width=126mm]{assets/frame_diff_single_bin.png}};
 \node[anchor=north west,text=black,font=\fontsize{5.8}{7}\selectfont]
  at ([xshift=10mm,yshift=-75mm]current page.north west)
- {Cùng dữ liệu thật: \texttt{train\_01\_0055}, radar 29444, range bin 194. Vùng hồng: khoảng té được gán nhãn.};
+{Cùng dữ liệu thật: \texttt{train\_01\_0055}, radar 29444, stored component 194. Vùng hồng: khoảng té được gán nhãn.};
 \node[anchor=north west,text=black,text width=140mm,align=left,font=\fontsize{7.6}{9.5}\selectfont]
  at ([xshift=10mm,yshift=-79mm]current page.north west)
  {\textbf{Khác nhau:} $R_t$ so với nền gần đây; $D_t$ so với frame liền trước.
@@ -262,10 +262,10 @@
 \draw[black!45,line width=.5pt] ([xshift=10mm,yshift=-16mm]current page.north west) --
  ([xshift=-10mm,yshift=-16mm]current page.north east);
 \node[anchor=north west,text=black,font=\fontsize{10}{12}\selectfont\bfseries]
- at ([xshift=10mm,yshift=-20mm]current page.north west) {4. Cắt cửa sổ 8 giây / overlap 50\% khi suy luận};
+at ([xshift=10mm,yshift=-20mm]current page.north west) {4. Cắt cửa sổ 8 giây / chồng 50\% phần input khi suy luận};
 \node[anchor=north west,text=black,font=\fontsize{8.5}{10.5}\selectfont]
  at ([xshift=10mm,yshift=-28mm]current page.north west)
- {400 frame = 8 giây; trượt 200 frame = 4 giây; hai cửa sổ chung 4/8 giây = 50\%.};
+{400 frame = 8 giây; trượt 200 frame = 4 giây; hai cửa sổ input chung 4/8 giây = 50\%; chỉ giữ core 4 giây một lần.};
 
 % Widths are proportional to the exact 100:200:100 partition.
 \begin{scope}[shift={([xshift=10mm,yshift=-36mm]current page.north west)},x=1mm,y=1mm]
@@ -295,7 +295,7 @@
  {$[400,3,2,368]\quad\longrightarrow\quad[B,3,2,400,368]$};
 \node[anchor=north west,text=black,font=\fontsize{7}{9}\selectfont]
  at ([xshift=10mm,yshift=-82mm]current page.north west)
- {$B$: batch; $3$: radar; $2$: kênh $R,D$; $400$: thời gian; $368$: range bins.};
+{$B$: batch; $3$: radar; $2$: kênh $R,D$; $400$: thời gian; $368$: stored I/Q components.};
 \end{tikzpicture}
 \end{frame}
 

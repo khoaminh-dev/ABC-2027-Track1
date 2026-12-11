@@ -1,0 +1,72 @@
+{
+  "paper_id": 165,
+  "pages": 15,
+  "cited_references": 24,
+  "author_metadata": null,
+  "main_sections": [
+    "Introduction",
+    "Related Works",
+    "Methodology",
+    "Results",
+    "Discussion",
+    "Conclusion"
+  ],
+  "reference_columns": 1,
+  "tables_unchanged": true,
+  "main_pdf": "output/pdf/165.pdf",
+  "supplementary_zip": "releases/165.zip",
+  "supplementary_payloads_verified": 69,
+  "checkpoint_count": 6,
+  "source_zip": "paper/165_source.zip",
+  "abstract_characters": 1188,
+  "artifacts": {
+    "output/pdf/165.pdf": {
+      "bytes": 212984,
+      "sha256": "5ab23eb711cdb3edbdefb9ca3ae718196c58fc22ea2c9058c406baa06d262ce8"
+    },
+    "releases/165.zip": {
+      "bytes": 16659512,
+      "sha256": "1d39d06bc8b05df53b26e31d2c5a51fc78c100c4eef815e9b557ca2027fdad3b"
+    },
+    "paper/165_source.zip": {
+      "bytes": 108130,
+      "sha256": "0130d3603d0b7c3f3f3b85325f428aefdc28b5c24ad8a5e5befbdda4fdd7690a"
+    }
+  },
+  "cmt_upload_performed": false,
+  "cmt_author_list_verified": false,
+  "extracted_package_verification": "PASS: 69 packaged files match MANIFEST.sha256",
+  "figures_byte_identical_to_20261110": false,
+  "related_work_topics": [
+    "Radar Representations for Fall Recognition",
+    "Continuous Recognition and Event Localization",
+    "Temporal Convolutions and Multiscale Context",
+    "Ensemble Prediction and Event Acceptance"
+  ],
+  "unchanged_outside_related_works": false,
+  "final_compile_warnings": 0,
+  "latest_revision_scope": [
+    "Round the displayed replay F1 to 0.83204, matching the abstract/results/conclusion"
+  ],
+  "unchanged_since_related_work_revision": [
+    "Related Works",
+    "result tables",
+    "method parameters and rules",
+    "references.bib",
+    "format.tex",
+    "Figure 1",
+    "Figure 3",
+    "runnable supplementary payloads"
+  ],
+  "adamw_letter_W_font": "LMRoman10-Regular (not bold)",
+  "figure2_bounds_pt": [
+    504,
+    135
+  ],
+  "rendered_pages": 15,
+  "display_precision": {
+    "primary_f1_prose": "0.83204",
+    "primary_f1_tables": "0.8320",
+    "full_precision_experimental_records_unchanged": true
+  }
+}

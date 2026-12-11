@@ -1,0 +1,48 @@
+{
+  "paper_id": 165,
+  "pages": 15,
+  "cited_references": 24,
+  "author_metadata": null,
+  "main_sections": [
+    "Introduction",
+    "Related Works",
+    "Methodology",
+    "Results",
+    "Discussion",
+    "Conclusion"
+  ],
+  "reference_columns": 1,
+  "tables_unchanged": true,
+  "main_pdf": "output/pdf/165.pdf",
+  "supplementary_zip": "releases/165.zip",
+  "supplementary_payloads_verified": 69,
+  "checkpoint_count": 6,
+  "source_zip": "paper/165_source.zip",
+  "abstract_characters": 1188,
+  "artifacts": {
+    "output/pdf/165.pdf": {
+      "bytes": 213597,
+      "sha256": "350d10f0b49a045410fe5c6fe19f1b4725ce87536cc5d18d302a363f5a6f8bde"
+    },
+    "releases/165.zip": {
+      "bytes": 16659512,
+      "sha256": "1d39d06bc8b05df53b26e31d2c5a51fc78c100c4eef815e9b557ca2027fdad3b"
+    },
+    "paper/165_source.zip": {
+      "bytes": 108181,
+      "sha256": "59bf1229d4f588d8d0ab5581488debd8feaecd56047f8c8bc43c493aeb7982d0"
+    }
+  },
+  "cmt_upload_performed": false,
+  "cmt_author_list_verified": false,
+  "extracted_package_verification": "PASS: 69 packaged files match MANIFEST.sha256",
+  "figures_byte_identical_to_20261110": true,
+  "related_work_topics": [
+    "Radar Representations for Fall Recognition",
+    "Continuous Recognition and Event Localization",
+    "Temporal Convolutions and Multiscale Context",
+    "Ensemble Prediction and Event Acceptance"
+  ],
+  "unchanged_outside_related_works": true,
+  "final_compile_warnings": 0
+}

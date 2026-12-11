@@ -1,0 +1,52 @@
+{
+ "fit": {
+  "epochs": 30,
+  "samples_per_epoch": 2048,
+  "batch_size": 8,
+  "learning_rate": 0.0003,
+  "minimum_learning_rate": 3e-05,
+  "warmup_epochs": 2,
+  "weight_decay": 0.0001,
+  "gradient_clip_norm": 5.0,
+  "seed": 4242,
+  "arm": "context"
+ },
+ "model_cfg": {
+  "input_frames": 400,
+  "core_frames": 200,
+  "context_frames_each_side": 100,
+  "range_channels": [
+   12,
+   24,
+   32
+  ],
+  "pooled_range_bins": 4,
+  "hidden_channels": 96,
+  "temporal_dilations": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "dropout": 0.15,
+  "initial_positive_probability": 0.1,
+  "in_channels": 2,
+  "bins": 368,
+  "use_context": true,
+  "context_features": 129,
+  "context_width": 32
+ },
+ "arm_spec": {
+  "rep": "concat",
+  "context": "full"
+ },
+ "parameters": 347278,
+ "device": "cuda",
+ "gpu": "NVIDIA L4",
+ "torch": "2.14.1+cu130",
+ "val_batch": 32,
+ "train_workers": 1,
+ "val_workers": 1,
+ "cache_manifest_common_sha256": "9669bb732bf8dad76992445a8f8502ea5e02b1d65a0423fee9122725a0da4c4f"
+}

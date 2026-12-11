@@ -67,3 +67,6 @@ Thumbs.db
 *.nav
 *.snm
 *.vrb
+
+# Colab ablation archive (results are unpacked in runs/)
+reports/research/review165_ablation/abl_results.tgz

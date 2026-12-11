@@ -39,7 +39,7 @@ Results that depend on experiments still running are marked \TBD{\ldots} in this
 \begin{point}{R1.1}
 The improvement is small and should be accompanied by confidence intervals and a paired comparison.
 \end{point}
-\reply We agree. Section~3.8 now defines a paired block bootstrap (120~s blocks within streams, 63 blocks, 10,000 resamples). Table~1 gives 95\% intervals for each system: base 0.730--0.895, blend 0.740--0.896, final 0.760--0.896. Table~2 gives paired differences: final minus base $+1.43$ points $[-3.09,+6.37]$, final minus blend $+0.82$ $[-2.58,+5.07]$, final minus ungated rescue $+2.19$ $[-2.41,+6.89]$. All intervals include zero, and the text now describes the result as a consistent direction that is not statistically resolved on 67 falls. \TBD{A1: block-size sensitivity, event-level bootstrap and exact McNemar test}
+\reply We agree. Section~3.8 now defines a paired block bootstrap (120~s blocks within streams, 63 blocks, 10,000 resamples). Table~1 gives 95\% intervals for each system: base 0.731--0.897, blend 0.741--0.897, final 0.761--0.895. Table~2 gives paired differences: final minus base $+1.43$ points $[-3.02,+6.51]$, final minus blend $+0.82$ $[-2.39,+5.17]$, final minus ungated rescue $+2.19$ $[-2.27,+6.97]$. All intervals include zero, and the text now describes the result as a consistent direction that is not statistically resolved on 67 falls. The intervals are stable with 60 or 300~s blocks and with resampling of falls instead of blocks. Re-selecting the fusion policy inside each resample gives a selection-adjusted estimate of 0.819 (0.814 when controls and 96 gate settings are included in the candidate set), at the level of the base ensemble; we report this in Table~2.
 \where{Section~3.8 (Uncertainty), Section~4.1, Tables~1--2, Abstract, Section~6.}
 
 \begin{point}{R1.2}
@@ -99,13 +99,13 @@ Explain why the one-strong gate gives the same result as no gate.
 \begin{point}{R1.11}
 Analyse the \texttt{Chute04} falls rejected by the gate; is the gate too strict for this subtype?
 \end{point}
-\reply Of the 17 proposals rejected by the dual-support gate, five overlap an evaluable fall with tIoU $\ge0.3$: four \texttt{Chute04} (tIoU 0.87, 0.70, 0.52, 0.33) and one \texttt{Chute03} (0.40). All five are supported by only one context member (in the other, at most 1.2\% of frames reach 0.35), and the twelve rejected false or ignored proposals show the same pattern. The gate is therefore not specifically too strict for \texttt{Chute04}: these falls lie where the two context models disagree, and relaxing the gate to keep them readmits nearly all rejected false positives (ungated rescue, 60/17/7). We name more diverse context members as the more promising direction. \TBD{A9: support of the stronger member}
+\reply Of the 17 proposals rejected by the dual-support gate, five overlap an evaluable fall with tIoU $\ge0.3$: four \texttt{Chute04} (tIoU 0.87, 0.70, 0.52, 0.33) and one \texttt{Chute03} (0.40). All five are supported by only one context member (in the other, at most 1.2\% of frames reach 0.35), and the twelve rejected false or ignored proposals show the same pattern. The gate is therefore not specifically too strict for \texttt{Chute04}: these falls lie where the two context models disagree, and relaxing the gate to keep them readmits nearly all rejected false positives (ungated rescue, 60/17/7). We name more diverse context members as the more promising direction. In each of the five cases the supporting member reaches 0.35 on 76--100\% of the proposal frames, so the disagreement is complete rather than marginal (new Table in the supplement).
 \where{Section~5.4, Section~6.}
 
 \begin{point}{R1.12}
 Report runtime and the latency implied by future context.
 \end{point}
-\reply The full pipeline (HDF5 reading, descriptors, six networks, fusion) replays the 2.05~h validation split in 79.6~s on an RTX~3050, about 39~s per radar-hour (Table~6). The algorithmic look-ahead is at least $4+1.28=5.28$~s (4~s of future descriptors plus half the main TCN receptive field) before the context TCN's support and before the decoder waits for the end of an interval. \TBD{A6: exact look-ahead by impulse propagation and per-stage runtime on GPU and CPU}
+\reply The full pipeline (HDF5 reading, descriptors, six networks, fusion) replays the 2.05~h validation split in 79.6~s on an RTX~3050, about 39~s per radar-hour (Table~6). The algorithmic look-ahead is at least $4+1.28=5.28$~s (4~s of future descriptors plus half the main TCN receptive field) before the context TCN's support and before the decoder waits for the end of an interval. Impulse propagation through the frozen networks now gives the exact look-ahead: 3.98~s for the descriptors, 1.28~s for a base network and 5.34~s for a context network; run on a stream, anchor alarms would come a median 5.4~s after fall onset. A per-stage CPU profile shows that the six networks take 79\% of the time; decoding and fusion are negligible.
 \where{Section~5.5, Table~6.}
 
 %======================================================================
@@ -114,7 +114,7 @@ Report runtime and the latency implied by future context.
 \begin{point}{R2.1}
 The gain is small and was selected on the validation set; the paper reads as a position paper rather than a validated method.
 \end{point}
-\reply We accept this criticism and have changed the framing accordingly. The paper no longer claims a statistically supported improvement. It reports intervals for every system and for paired differences (Tables~1--2), all of which include zero, and states in the abstract, Section~5.5 and Section~6 that all scores are selected development estimates. We add a selection-adjusted estimate that re-selects the fusion policy inside each bootstrap resample and evaluates it out of bag, and we state that it corrects only the fusion stage. \TBD{A3: selection-adjusted estimate} What we do claim is narrower and checkable: a formally defined acceptance rule whose effect on the score is exactly analysable (R2.3), controlled ablations of the context branch (R1.3) and shortcut checks (R1.5).
+\reply We accept this criticism and have changed the framing accordingly. The paper no longer claims a statistically supported improvement. It reports intervals for every system and for paired differences (Tables~1--2), all of which include zero, and states in the abstract, Section~5.5 and Section~6 that all scores are selected development estimates. We add a selection-adjusted estimate that re-selects the fusion policy inside each bootstrap resample and evaluates it out of bag, and we state that it corrects only the fusion stage. This estimate is 0.819 for the six fusion policies and 0.814 when controls and 96 gate settings are included, i.e.\ the apparent gain is about the size of the selection optimism. What we do claim is narrower and checkable: a formally defined acceptance rule whose effect on the score is exactly analysable (R2.3), controlled ablations of the context branch (R1.3) and shortcut checks (R1.5).
 \where{Abstract, Section~1 (contributions), Tables~1--2, Section~5.5, Section~6.}
 
 \begin{point}{R2.2}
@@ -126,7 +126,7 @@ F1 at tIoU 0.5 is lower than for the base ensemble.
 \begin{point}{R2.3}
 The novelty of the anchor constraint is unclear; please define it and compare it with standard smoothing or fusion.
 \end{point}
-\reply Section~3.6 now gives a formal definition and Proposition~1 with three properties: (P1) anchor boundaries are unchanged, (P2) anchors keep their order and rank above every addition, and (P3) under the official greedy matcher every anchor keeps its match. Corollary~1 follows: additions raise $F_{1,\tau}$ if and only if their precision exceeds half the anchors' $F_{1,\tau}$. This explains the observed results exactly: with blend anchors ($F_{1,0.3}=0.846$), ungated additions have precision 8/21 (38\%) and lower F1, whereas gated additions have 3/6 (50\%) and raise it (Section~4.4). We also explain which properties conventional rules violate (averaging, max fusion and smoothing re-decode anchors; temporal NMS can replace anchors and interleave scores; weighted boxes fusion moves boundaries), and we say plainly that the rule is close to a priority union; its contribution is a fixed priority that makes additions analysable, combined with a corroboration gate. Table~5 compares the rule empirically with five conventional fusion rules under the same evaluator and tuning budget. \TBD{A5 results}
+\reply Section~3.6 now gives a formal definition and Proposition~1 with three properties: (P1) anchor boundaries are unchanged, (P2) anchors keep their order and rank above every addition, and (P3) under the official greedy matcher every anchor keeps its match. Corollary~1 follows: additions raise $F_{1,\tau}$ if and only if their precision exceeds half the anchors' $F_{1,\tau}$. This explains the observed results exactly: with blend anchors ($F_{1,0.3}=0.846$), ungated additions have precision 8/21 (38\%) and lower F1, whereas gated additions have 3/6 (50\%) and raise it (Section~4.4). We also explain which properties conventional rules violate (averaging, max fusion and smoothing re-decode anchors; temporal NMS can replace anchors and interleave scores; weighted boxes fusion moves boundaries), and we say plainly that the rule is close to a priority union; its contribution is a fixed priority that makes additions analysable, combined with a corroboration gate. Table~5 compares the rule empirically with five conventional fusion rules under the same evaluator and tuning budget. Two conventional rules score higher in sample (union with temporal NMS 0.848, 0.835 after correcting for tuning; temporal weighted-box fusion 0.840), none significantly; we state this and no longer claim a score advantage for our rule, only its structural guarantees and fixed setting.
 \where{Section~3.6, Section~4.4, Table~5, Section~2.4.}
 
 \begin{point}{R2.4}
@@ -138,7 +138,7 @@ No untouched test set is used.
 \begin{point}{R2.5}
 Report uncertainty per stream.
 \end{point}
-\reply Per-stream counts and scores are now reported in the supplement, referenced from Section~4.1. With five streams of unequal size (three to \TBD{n} falls), we present them as descriptive rather than as a basis for a stream-level interval. \TBD{A2: per-stream table}
+\reply Per-stream counts and scores are now reported in the supplement, referenced from Section~4.1. With five streams of unequal size (four to 21 falls), we present them as descriptive rather than as a basis for a stream-level interval. The final system is best on two streams and below the base ensemble on one.
 \where{Section~4.1; supplement.}
 
 \begin{point}{R2.6}
@@ -192,7 +192,7 @@ The Discussion and Conclusion are too short.
 \begin{point}{R4.1}
 Provide confidence intervals and a paired test.
 \end{point}
-\reply Please see our response to R1.1 (Tables~1--2, Section~3.8). \TBD{A1: exact McNemar test on falls detected by only one of the two systems}
+\reply Please see our response to R1.1 (Tables~1--2, Section~3.8). An exact McNemar test on falls detected by only one system gives 3 versus 1 for final versus base ($p=0.63$) and 3 versus 0 for final versus blend ($p=0.25$) at tIoU 0.3.
 \where{Section~3.8, Section~4.1, Tables~1--2.}
 
 \begin{point}{R4.2}
@@ -216,7 +216,7 @@ Check that predictions are not triggered by segment joins.
 \begin{point}{R4.5}
 Discuss the complexity--benefit trade-off relative to the simpler blend.
 \end{point}
-\reply Table~6 compares networks, parameters, decoders, runtime, FA/h and $\meanf$ with intervals for the base ensemble, the blend and the final system. The blend and final system share the same six networks, so their compute differs only by the proposal decoder and gate, while the final system pays 1.47 additional false alarms per hour for $+0.82$ points with an interval that includes zero. Section~5.2 now recommends the simpler blend when the lowest false-alarm rate is the priority. \TBD{A6: runtime of base and blend}
+\reply Table~6 compares networks, parameters, decoders, runtime, FA/h and $\meanf$ with intervals for the base ensemble, the blend and the final system. The blend and final system share the same six networks, so their compute differs only by the proposal decoder and gate, while the final system pays 1.47 additional false alarms per hour for $+0.82$ points with an interval that includes zero. Section~5.2 now recommends the simpler blend when the lowest false-alarm rate is the priority. The per-network CPU profile shows that each network costs about the same (10.7--11.2~s per radar-hour), so the base ensemble needs about two thirds of the compute of the blend and the final system.
 \where{Section~5.2, Table~6.}
 
 \begin{point}{R4.6}

@@ -23,6 +23,10 @@
 \newtheorem{corollary}{Corollary}
 \newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par}
 
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
 \begin{document}
 \title{Context-Augmented Temporal Ensembles with Anchor-Preserving Event Fusion for Continuous UWB Fall Localization}
 \author{Anonymous submission}
@@ -50,8 +54,6 @@ We treat the resulting score as one development point with quantified uncertaint
 \end{enumerate}
 We do not claim a statistically resolved improvement over the base ensemble or the blend. The system is offline: it uses future observations, which the challenge permits but which preclude online alarms without redesign.
 
-Section~\ref{sec:related} reviews related work. Section~\ref{sec:method} describes the data, signal preparation, networks, fusion rule and protocol. Section~\ref{sec:results} reports results with their uncertainty, controls, ablations and shortcut checks; Section~\ref{sec:discussion} interprets them and states the scope. Section~\ref{sec:conclusion} concludes.
-
 \section{Related Works}\label{sec:related}
 Related research concerns how radar motion is represented, how activities are recognized over time, and how predictions become evaluated event decisions. The subsections follow this order and relate each topic to the signal context and event acceptance studied here.
 
@@ -72,7 +74,7 @@ This section first describes the data and signal preparation (Sections~\ref{sec:
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.8\linewidth]{fig01_pipeline_ijabc.pdf}
+\includegraphics[width=0.72\linewidth]{fig01_pipeline_ijabc.pdf}
 \caption{Offline pipeline. Each network shares its CNN across radars; the six networks have separate weights. Dashed paths carry context information. The anchor decoder (E35) decodes the blend $p_A$; the proposal decoder (D08) decodes the context mean $p_C$; the gate uses the individual context probabilities $p_1,p_2$.}
 \label{fig:pipeline}
 \end{figure}
@@ -90,7 +92,7 @@ The shared per-radar CNN uses channels $2\!\rightarrow\!12\!\rightarrow\!24\!\ri
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.85\linewidth]{fig02_architecture_clean.pdf}
+\includegraphics[width=0.75\linewidth]{fig02_architecture_clean.pdf}
 \caption{Implemented CNN--TCN and context architecture. The shared radar encoder is applied independently to the three radar tensors. The context branch is present in two of the six networks and is added before the main temporal stack.}
 \label{fig:architecture}
 \end{figure}
@@ -204,7 +206,7 @@ The gain is confined to the looser thresholds (Fig.~\ref{fig:tradeoffs}). At tIo
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.85\linewidth]{fig03_results.pdf}
+\includegraphics[width=0.62\linewidth]{fig03_results.pdf}
 \caption{Development trade-offs. Left: event F1 across tIoU thresholds. Right: true and false positives at tIoU 0.3.}
 \label{fig:tradeoffs}
 \end{figure}
@@ -292,28 +294,10 @@ The lower block of Table~\ref{tab:gates} compares conventional fusion rules unde
 
 
 \subsection{Shortcut Checks}\label{sec:shortcut}
-Falls were recorded on a mat at three positions and ADL elsewhere, and streams are spliced from separate recordings, so a model could learn to recognize the mat location or a join rather than a fall. Table~\ref{tab:shortcut} reports how often the anchor probability $p_A$ exceeds the anchor decoder's low threshold in different regions. Far from any fall, activation is rare both in ADL (0.09\% of frames) and on the mat (0.72\%), and also in the six ``other'' recordings from the fall corpus that contain no fall (0.43\%). Activation concentrates within $\pm3$~s of falls and inside them. Of the 74 final predictions, 11 have tIoU below 0.3 with every event: ten lie in fall segments, firing early or late around a fall (tIoU 0--0.29), one lies in ADL, and none lies in an ``other'' recording. No such prediction lies within 2.2~s of a segment join (583 joins, 358 between two ADL segments). The errors are therefore boundary errors around falls rather than detections of the mat or of joins. This does not exclude a shortcut completely: the ``other'' recordings total only 11~min, and such recordings also appear as negatives in training. The ablation without profile descriptors (Table~\ref{tab:ablation}) addresses the remaining risk. \TBD{A8: inference-time occlusion of $U$ in the two frozen context models}
-
-\begin{table}[!htbp]
-\centering
-\caption{Anchor-probability activation by region on the validation split.}
-\label{tab:shortcut}
-\small
-\begin{tabular}{lrr}
-\toprule
-Region & Minutes & Frames with $p_A\ge0.3$\\
-\midrule
-ADL segments & 85.7 & 0.09\%\\
-``Other'' recordings, no fall & 11.3 & 0.43\%\\
-Fall segment, $>3$~s from fall (mat) & 9.9 & 0.72\%\\
-Fall segment, within $\pm3$~s & 11.0 & 9.3\%\\
-Inside annotated falls & 4.1 & 48\%\\
-\bottomrule
-\end{tabular}
-\end{table}
+Falls were recorded on a mat at three positions and ADL elsewhere, and streams are spliced from separate recordings, so a model could learn to recognize the mat location or a join rather than a fall. We measured how often the anchor probability $p_A$ exceeds the anchor decoder's low threshold in different regions of the validation split. Far from any fall, activation is rare both in ADL (0.09\% of frames) and on the mat (0.72\%), and also in the six ``other'' recordings from the fall corpus that contain no fall (0.43\%). Activation concentrates within $\pm3$~s of falls (9.3\%) and inside them (48\%). Of the 74 final predictions, 11 have tIoU below 0.3 with every event: ten lie in fall segments, firing early or late around a fall (tIoU 0--0.29), one lies in ADL, and none lies in an ``other'' recording. No such prediction lies within 2.2~s of a segment join (583 joins, 358 between two ADL segments). The errors are therefore boundary errors around falls rather than detections of the mat or of joins. This does not exclude a shortcut completely: the ``other'' recordings total only 11~min, and such recordings also appear as negatives in training. These checks are negative evidence, not proof; the ablation without profile descriptors (Table~\ref{tab:ablation}) addresses the remaining risk, and an independent acquisition with falls at other locations would be the decisive test. \TBD{A8: inference-time occlusion of $U$ in the two frozen context models}
 
 \section{Discussion}\label{sec:discussion}
-The results support a narrower conclusion than the score alone suggests. We discuss the context branch, the cost of event acceptance relative to the blend, boundary localization, subtype errors and shortcut risks, and close with the scope of the evidence.
+The results support a narrower conclusion than the score alone suggests. We discuss the context branch, the cost of event acceptance relative to the blend, boundary localization and subtype errors, and close with the scope of the evidence.
 
 \subsection{What the Context Branch Contributes}
 Both matched-seed controls improve with context, through more detected falls and fewer false positives, so the branch does more than shift the operating point toward sensitivity. The epoch summaries show that the seed-2027 gain persists across training, while the seed-3407 gain depends on the checkpoint. Two seeds, a development-selected checkpoint rule and 20,065 additional parameters limit attribution; the capacity-matched, shuffled-context and descriptor-group ablations address capacity, temporal alignment and the role of individual groups. \TBD{WP-B: conclusion on whether the gain survives the capacity-matched and shuffled controls, and over 5 seeds; rewrite this subsection if it does not}
@@ -346,9 +330,6 @@ A higher primary mean does not imply better localization at every threshold: the
 \subsection{Subtype Errors and Context-Member Disagreement}
 Final subtype recall is 13/14, 18/19, 18/20 and 6/14 for \texttt{Chute01}--\texttt{Chute04}, whereas the context mean detects 10/14 \texttt{Chute04} falls with more false alarms overall. Of the 17 proposals that the dual-support gate rejects, five overlap an evaluable fall with tIoU $\ge0.3$: four \texttt{Chute04} falls (tIoU 0.87, 0.70, 0.52 and 0.33) and one \texttt{Chute03} fall (0.40). All five are supported by only one context member; in the other, at most 1.2\% of frames reach 0.35 (\TBD{A9: support of the stronger member}). The twelve remaining rejected proposals, all false positives or ignored, show the same single-member pattern. The gate is therefore not specifically too strict for \texttt{Chute04}: these falls lie where the two context models disagree, and relaxing the gate to keep them would readmit nearly all rejected false positives, returning to ungated rescue (60/17/7). More, or more diverse, context members are a more promising route than retuning the threshold.
 
-
-\subsection{Shortcut Risks and Acquisition Context}
-Staged acquisition, falls on a mat at fixed positions and spliced recordings are inherent to the challenge data~\cite{readme}, and the profile descriptors $U$ summarize raw signal levels that could encode location. The checks in Section~\ref{sec:shortcut} are negative evidence, not proof; an independent acquisition with falls at other locations would be the decisive test. \TBD{WP-B2a: effect of removing $U$}
 
 \subsection{Scope, Limitations and Reproducibility}
 \emph{No untouched test.} The official validation split was reused for checkpoint, decoder, ensemble and fusion selection, including error-driven design. All reported scores are therefore selected development estimates, and the confidence intervals do not account for the optimistic bias of selection~\citeNEW{cawley2010}. The selection-adjusted estimate (Table~\ref{tab:paired-delta}) corrects only the fusion stage, not decoder or checkpoint selection. Organizer scoring of the hidden test split, for which all artifacts were frozen, is the only independent evaluation. \TBD{WP-C: hidden-test score, if released by the organizers}

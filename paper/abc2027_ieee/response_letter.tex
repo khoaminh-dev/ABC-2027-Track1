@@ -27,7 +27,7 @@ We thank the four reviewers for careful and constructive reviews. All reviewers 
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
 \item \textbf{Uncertainty and softened claims.} Block-bootstrap confidence intervals for every system and paired differences (Tables~1--2, Section~3.8). All intervals for the differences include zero, and the abstract, introduction, discussion and conclusion now say so. The abstract states early that the system is offline and non-causal, that F1 at tIoU 0.5 does not improve, and that FA/h rises from 1.95 to 3.42 relative to the blend.
 \item \textbf{Ablations.} Checkpoint-robustness summaries over all epochs (Table~3) and a new ablation study (Section~4.3, Table~4): a capacity-matched wider control, a shuffled-context control, four descriptor-group ablations, three additional seeds and two I/Q representations. \TBD{WP-B results summary}
-\item \textbf{Shortcut checks.} A new subsection (Section~4.5, Table~6) tests whether the model detects the fall mat or segment joins.
+\item \textbf{Shortcut checks.} A new subsection (Section~4.5) tests whether the model detects the fall mat or segment joins.
 \item \textbf{Formal definition of anchor-preserving acceptance} (Section~3.6): three properties with a proof under the official greedy matcher and an exact condition under which additions raise F1, plus a comparison with conventional fusion rules (Section~4.4, Table~5).
 \item \textbf{Presentation.} Redrawn figures, references in order of appearance and extended from 24 to 44 (six from ABC/IJABC), transition text under every section, an expanded Discussion (six subsections) and Conclusion (two paragraphs), and three decimals throughout.
 \end{enumerate}
@@ -64,7 +64,7 @@ Context and control checkpoints were selected at different epochs; this should b
 The model could exploit recording-specific cues, such as the mat location where falls were recorded.
 \end{point}
 \reply We added a shortcut-check subsection. Far from any fall, the anchor probability exceeds 0.3 on 0.09\% of ADL frames and on only 0.72\% of mat frames more than 3~s from a fall; in fall-corpus recordings without a fall it does so on 0.43\% of frames. Activation concentrates within $\pm3$~s of falls (9.3\%) and inside them (48\%). Of the 11 final predictions with tIoU below 0.3 to every event, ten fire early or late around a fall and one lies in ADL. We state that this is negative evidence and not proof, and test the remaining risk with an ablation without the profile descriptors. \TBD{WP-B2a and A8: effect of removing or occluding $U$}
-\where{Section~4.5, Table~6, Section~5.5.}
+\where{Section~4.5.}
 
 \begin{point}{R1.6}
 Please justify convolving along the concatenated I/Q axis, or compare it with magnitude or two-channel I/Q inputs.
@@ -105,8 +105,8 @@ Analyse the \texttt{Chute04} falls rejected by the gate; is the gate too strict 
 \begin{point}{R1.12}
 Report runtime and the latency implied by future context.
 \end{point}
-\reply The full pipeline (HDF5 reading, descriptors, six networks, fusion) replays the 2.05~h validation split in 79.6~s on an RTX~3050, about 39~s per radar-hour (Table~7). The algorithmic look-ahead is at least $4+1.28=5.28$~s (4~s of future descriptors plus half the main TCN receptive field) before the context TCN's support and before the decoder waits for the end of an interval. \TBD{A6: exact look-ahead by impulse propagation and per-stage runtime on GPU and CPU}
-\where{Section~5.6, Table~7.}
+\reply The full pipeline (HDF5 reading, descriptors, six networks, fusion) replays the 2.05~h validation split in 79.6~s on an RTX~3050, about 39~s per radar-hour (Table~6). The algorithmic look-ahead is at least $4+1.28=5.28$~s (4~s of future descriptors plus half the main TCN receptive field) before the context TCN's support and before the decoder waits for the end of an interval. \TBD{A6: exact look-ahead by impulse propagation and per-stage runtime on GPU and CPU}
+\where{Section~5.5, Table~6.}
 
 %======================================================================
 \section*{Reviewer 2}
@@ -114,8 +114,8 @@ Report runtime and the latency implied by future context.
 \begin{point}{R2.1}
 The gain is small and was selected on the validation set; the paper reads as a position paper rather than a validated method.
 \end{point}
-\reply We accept this criticism and have changed the framing accordingly. The paper no longer claims a statistically supported improvement. It reports intervals for every system and for paired differences (Tables~1--2), all of which include zero, and states in the abstract, Section~5.6 and Section~6 that all scores are selected development estimates. We add a selection-adjusted estimate that re-selects the fusion policy inside each bootstrap resample and evaluates it out of bag, and we state that it corrects only the fusion stage. \TBD{A3: selection-adjusted estimate} What we do claim is narrower and checkable: a formally defined acceptance rule whose effect on the score is exactly analysable (R2.3), controlled ablations of the context branch (R1.3) and shortcut checks (R1.5).
-\where{Abstract, Section~1 (contributions), Tables~1--2, Section~5.6, Section~6.}
+\reply We accept this criticism and have changed the framing accordingly. The paper no longer claims a statistically supported improvement. It reports intervals for every system and for paired differences (Tables~1--2), all of which include zero, and states in the abstract, Section~5.5 and Section~6 that all scores are selected development estimates. We add a selection-adjusted estimate that re-selects the fusion policy inside each bootstrap resample and evaluates it out of bag, and we state that it corrects only the fusion stage. \TBD{A3: selection-adjusted estimate} What we do claim is narrower and checkable: a formally defined acceptance rule whose effect on the score is exactly analysable (R2.3), controlled ablations of the context branch (R1.3) and shortcut checks (R1.5).
+\where{Abstract, Section~1 (contributions), Tables~1--2, Section~5.5, Section~6.}
 
 \begin{point}{R2.2}
 F1 at tIoU 0.5 is lower than for the base ensemble.
@@ -132,8 +132,8 @@ The novelty of the anchor constraint is unclear; please define it and compare it
 \begin{point}{R2.4}
 No untouched test set is used.
 \end{point}
-\reply We agree that this is the main limitation and state it first in Section~5.6. The challenge segments do not allow a clean held-out split to be built after the fact, since the supplied segments contain both training and validation material. All artifacts were frozen, with checksums in the supplement, before the organizers' hidden-test inference, which is the only independent evaluation. \TBD{WP-C: organizer hidden-test score, if released}
-\where{Section~5.6.}
+\reply We agree that this is the main limitation and state it first in Section~5.5. The challenge segments do not allow a clean held-out split to be built after the fact, since the supplied segments contain both training and validation material. All artifacts were frozen, with checksums in the supplement, before the organizers' hidden-test inference, which is the only independent evaluation. \TBD{WP-C: organizer hidden-test score, if released}
+\where{Section~5.5.}
 
 \begin{point}{R2.5}
 Report uncertainty per stream.
@@ -145,7 +145,7 @@ Report uncertainty per stream.
 Runtime and the latency of future context are not reported.
 \end{point}
 \reply Please see our response to R1.12; we also train a past-only (causal) context variant (Table~4) as a first step toward an online version.
-\where{Section~5.6, Tables~4 and~7.}
+\where{Section~5.5, Tables~4 and~6.}
 
 %======================================================================
 \section*{Reviewer 3}
@@ -172,7 +172,7 @@ References should be numbered in order of appearance in the main body.
 At least 30 references are expected, preferably including ABC/IJABC papers.
 \end{point}
 \reply The reference list grows from 24 to 44 entries, all checked against DOI or publisher records. Six are ABC or IJABC papers (on ambient fall detection, activity-model error handling, inertial action localization, ensemble recovery of minority classes and HMM decoding in the ABC2026 challenge). Each new reference supports a specific statement in Sections~1, 2, 3.8 or~5.6.
-\where{Sections~1, 2, 3.8, 5.6; bibliography.}
+\where{Sections~1, 2, 3.8, 5.5; bibliography.}
 
 \begin{point}{R3.5}
 Add introductory text between a section heading and its first subsection.
@@ -183,7 +183,7 @@ Add introductory text between a section heading and its first subsection.
 \begin{point}{R3.6}
 The Discussion and Conclusion are too short.
 \end{point}
-\reply The Discussion now has six subsections: the context branch (with the ablations and epoch analysis), event acceptance and its false-alarm and complexity cost relative to the blend, boundary localization and F1 at tIoU 0.5, subtype errors and context-member disagreement, shortcut risks, and scope and limitations. The Conclusion has two paragraphs, on what the evidence shows and what it does not, followed by concrete next steps.
+\reply The Discussion now has five subsections: the context branch (with the ablations and epoch analysis), event acceptance and its false-alarm and complexity cost relative to the blend, boundary localization and F1 at tIoU 0.5, subtype errors and context-member disagreement, and scope and limitations. The Conclusion has two paragraphs, on what the evidence shows and what it does not, followed by concrete next steps.
 \where{Sections~5 and~6.}
 
 %======================================================================
@@ -211,18 +211,18 @@ State that F1 at tIoU 0.5 does not improve and that the gain comes from looser t
 Check that predictions are not triggered by segment joins.
 \end{point}
 \reply No final prediction with tIoU below 0.3 to every event lies within 2.2~s of a segment join (583 joins, 358 between two ADL segments); ten of the eleven such predictions fire early or late around a fall, and none lies in a fall-corpus recording without a fall.
-\where{Section~4.5, Table~6.}
+\where{Section~4.5.}
 
 \begin{point}{R4.5}
 Discuss the complexity--benefit trade-off relative to the simpler blend.
 \end{point}
-\reply Table~7 compares networks, parameters, decoders, runtime, FA/h and $\meanf$ with intervals for the base ensemble, the blend and the final system. The blend and final system share the same six networks, so their compute differs only by the proposal decoder and gate, while the final system pays 1.47 additional false alarms per hour for $+0.82$ points with an interval that includes zero. Section~5.2 now recommends the simpler blend when the lowest false-alarm rate is the priority. \TBD{A6: runtime of base and blend}
-\where{Section~5.2, Table~7.}
+\reply Table~6 compares networks, parameters, decoders, runtime, FA/h and $\meanf$ with intervals for the base ensemble, the blend and the final system. The blend and final system share the same six networks, so their compute differs only by the proposal decoder and gate, while the final system pays 1.47 additional false alarms per hour for $+0.82$ points with an interval that includes zero. Section~5.2 now recommends the simpler blend when the lowest false-alarm rate is the priority. \TBD{A6: runtime of base and blend}
+\where{Section~5.2, Table~6.}
 
 \begin{point}{R4.6}
 State in the abstract that the system is offline and non-causal.
 \end{point}
-\reply The second sentence of the abstract now says so, and Sections~1 and~5.6 quantify the look-ahead.
-\where{Abstract, Section~1, Section~5.6.}
+\reply The second sentence of the abstract now says so, and Sections~1 and~5.5 quantify the look-ahead.
+\where{Abstract, Section~1, Section~5.5.}
 
 \end{document}

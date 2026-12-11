@@ -19,7 +19,7 @@
 Paper 165: \emph{Context-Augmented Temporal Ensembles with Anchor-Preserving Event Fusion for Continuous UWB Fall Localization}
 \end{center}
 
-Reviewer comments are quoted verbatim from CMT (long comments are split where one comment contains several requests). Section, table and figure numbers refer to the revised manuscript; tables numbered S1--S18 are in the revision supplement.
+Reviewer comments are quoted verbatim from CMT (long comments are split where one comment contains several requests). Section, table and figure numbers refer to the revised manuscript above, in which all new or changed text is marked in red (because the reviews asked for new analyses and a more cautious framing, most sections were rewritten, so the Change line under each response gives the exact location); tables numbered S1--S18 are in the revision supplement (second file).
 
 We thank the four reviewers for careful and constructive reviews. All reviewers made the same central point: the reported gain of 1.43 percentage points (about two true positives on 67 falls) was selected and reported on the same development split. We agree, and we have revised the paper around this point. Instead of claiming that the method raises the score, the revision presents a controlled and transparent analysis of separating \emph{proposal generation} from \emph{event acceptance}, in which the score of 0.832 is one development point with fully reported uncertainty. The main changes are:
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
@@ -27,7 +27,7 @@ We thank the four reviewers for careful and constructive reviews. All reviewers 
 \item \textbf{Ablations.} Checkpoint-robustness summaries over all epochs (Section~4.2) and a new ablation study (Section~4.3, Table~3): a capacity-matched wider control, a shuffled-context control, four descriptor-group ablations, three additional seeds and two I/Q representations (26 retrained models). Context outperforms its paired control in five of five seeds (mean $+4.49$ points, 95\% $t$-interval $+1.54$ to $+7.44$); the capacity-matched control and shuffled descriptors do not; the gain survives removing the profile descriptors $U$ but not restricting the context to the past.
 \item \textbf{Shortcut checks.} A new subsection (Section~4.5) tests whether the model detects the fall mat or segment joins.
 \item \textbf{Formal definition of anchor-preserving acceptance} (Section~3.6): three properties with a proof under the official greedy matcher and an exact condition under which additions raise F1, plus a comparison with conventional fusion rules (Section~4.4, Table~4) and a replication with retrained context members that played no part in selection.
-\item \textbf{Presentation.} Redrawn figures, references in order of appearance and extended from 24 to 44 (six from ABC/IJABC), transition text under every section, an expanded Discussion (five subsections) and Conclusion (two paragraphs), and three decimals throughout.
+\item \textbf{Presentation.} Section titles that state their content, abbreviations defined at first use, shorter sentences, redrawn figures, references in order of appearance and extended from 24 to 44 (six from ABC/IJABC), transition text under every section, an expanded Discussion (five subsections) and Conclusion (two paragraphs), and three decimals throughout.
 \end{enumerate}
 
 %======================================================================

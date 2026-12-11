@@ -1,33 +1,46 @@
 % Shared TikZ style for Figures 1 and 2 of paper 165 (included by fig01/fig02 *.tex).
-% Fonts: Computer Modern with T1 encoding, as in main.tex. Box text is \scriptsize (7 pt
-% at scale 1; both figures are drawn at the 12.17 cm text width and included unscaled).
-\newcommand{\asinh}{\operatorname{asinh}}
-\newcommand{\ttl}[1]{{\bfseries #1}}
-
-\definecolor{prepc}{RGB}{90,90,90}
-\definecolor{basec}{RGB}{38,84,140}
-\definecolor{ctxc}{RGB}{112,48,160}
-\definecolor{evtc}{RGB}{176,96,16}
-\definecolor{outc}{RGB}{30,110,70}
+% Both figures are drawn at the final printed size: 345 pt wide (\textwidth of main.tex) and
+% included with \includegraphics[width=\linewidth], i.e. at scale 1. Box and label text is
+% \footnotesize (8 pt), so sub- and superscripts are 6 pt. Coordinates are in pt.
+%
+% Visual language (same in both figures):
+%   blue   = base path        purple = context only     orange = event acceptance
+%   green  = output           grey   = input / rejected
+%   solid arrow = path shared by all networks; dashed purple arrow = context networks only.
+\definecolor{inc}{RGB}{96,96,96}
+\definecolor{basec}{RGB}{31,86,150}
+\definecolor{ctxc}{RGB}{118,52,168}
+\definecolor{evtc}{RGB}{204,102,0}
+\definecolor{outc}{RGB}{24,122,64}
+\definecolor{rejc}{RGB}{150,150,150}
 
 \tikzset{
-  every node/.style={font=\scriptsize, inner sep=2pt},
-  box/.style={draw, rounded corners=1.5pt, line width=0.5pt, align=flush center,
-              inner sep=2.5pt, font=\scriptsize\linespread{0.95}\selectfont},
-  prep/.style={box, draw=prepc, fill=prepc!7},
-  base/.style={box, draw=basec, fill=basec!7},
-  ctx/.style={box, draw=ctxc, fill=ctxc!6, dashed, dash pattern=on 2.2pt off 1.4pt},
-  ctxnet/.style={box, draw=ctxc, fill=ctxc!6},
-  evt/.style={box, draw=evtc, fill=evtc!7},
-  outbox/.style={box, draw=outc, fill=outc!7, line width=0.7pt},
-  arr/.style={-{Stealth[length=3.6pt,width=2.8pt]}, line width=0.55pt, draw=black!75},
-  carr/.style={arr, draw=ctxc, dash pattern=on 2.2pt off 1.4pt},
-  lab/.style={font=\scriptsize, inner sep=1.2pt},
-  zoom/.style={draw=black!40, line width=0.4pt, dash pattern=on 0.6pt off 1.2pt},
-  band/.style={fill=black!3, draw=none, rounded corners=2pt},
+  x=1pt, y=1pt,
+  every node/.style={font=\footnotesize, inner sep=0pt, outer sep=0pt},
+  box/.style={draw, rounded corners=2pt, line width=0.6pt, align=center,
+              font=\footnotesize\linespread{0.92}\selectfont},
+  inbox/.style={box, draw=inc, fill=inc!8},
+  base/.style={box, draw=basec, fill=basec!9},
+  ctx/.style={box, draw=ctxc, fill=ctxc!8},
+  evt/.style={box, draw=evtc, fill=evtc!10},
+  outbox/.style={box, draw=outc, fill=outc!10, line width=0.9pt},
+  arr/.style={-{Stealth[length=4pt,width=3.2pt]}, line width=0.6pt, draw=black!80},
+  carr/.style={arr, draw=ctxc, dash pattern=on 2.6pt off 1.6pt},
+  lab/.style={font=\footnotesize, inner sep=0pt},
+  clab/.style={lab, text=ctxc},
+  sumnode/.style={draw=black!80, circle, line width=0.6pt, minimum size=11pt, fill=white},
 }
-% \colband{x0}{x1}{ybottom}{title}: light column background with its heading on top.
-\newcommand{\colband}[4]{%
-  \fill[band] (#1,0.05) rectangle (#2,#3);
-  \node[anchor=north west, font=\footnotesize\bfseries, inner sep=0pt] at (#1+0.08,-0.08) {#4};
-}
+% \sumsign{node}: the plus of a summation node
+\newcommand{\sumsign}[1]{%
+  \draw[line width=0.6pt, black!80] ([yshift=-3pt]#1.north) -- ([yshift=3pt]#1.south)
+    ([xshift=3pt]#1.west) -- ([xshift=-3pt]#1.east);}
+% Legend items, drawn left to right from the x position \lgx (pt), which each item advances.
+\newdimen\lgdim
+\newcommand{\lgnext}{\pgfextractx{\lgdim}{\pgfpointanchor{lgtmp}{east}}%
+  \pgfmathsetmacro{\lgx}{\lgdim+10}}
+\newcommand{\lgline}[3]{% style, text, y
+  \draw[#1, -] (\lgx,#3) -- (\lgx+13,#3);
+  \node[lab, anchor=base west] (lgtmp) at (\lgx+16,#3-2.6) {#2};\lgnext}
+\newcommand{\lgswatch}[3]{% style, text, y
+  \draw[#1, rounded corners=1pt, line width=0.6pt] (\lgx,#3-3.5) rectangle (\lgx+10,#3+3.5);
+  \node[lab, anchor=base west] (lgtmp) at (\lgx+13,#3-2.6) {#2};\lgnext}

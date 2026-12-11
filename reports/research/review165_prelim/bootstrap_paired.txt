@@ -1,0 +1,17 @@
+old__E35                         0.8177 [[56, 5, 11], [53, 8, 14], [48, 13, 19]]
+context__D08                     0.8194 [[65, 12, 2], [61, 16, 6], [51, 26, 16]]
+blend__E35                       0.8238 [[54, 2, 13], [52, 4, 15], [46, 10, 21]]
+old_rescue_none                  0.8118 [[65, 15, 2], [61, 19, 6], [53, 27, 14]]
+old_rescue_single_strong         0.8118 [[65, 15, 2], [61, 19, 6], [53, 27, 14]]
+old_rescue_dual_moderate         0.8259 [[60, 7, 7], [56, 11, 11], [50, 17, 17]]
+blend_rescue_none                0.8102 [[64, 13, 3], [60, 17, 7], [51, 26, 16]]
+blend_rescue_single_strong       0.8102 [[64, 13, 3], [60, 17, 7], [51, 26, 16]]
+blend_rescue_dual_moderate       0.8320 [[58, 4, 9], [55, 7, 12], [48, 14, 19]]
+CI old__E35 [0.73039216 0.89506281]
+CI blend__E35 [0.73999148 0.89583333]
+CI blend_rescue_dual_moderate [0.75955525 0.89583333]
+diff blend_rescue_dual_moderate - old__E35 (np.float64(0.014333010335917273), array([-0.03086487,  0.06373246]), np.float64(0.2913))
+diff blend_rescue_dual_moderate - blend__E35 (np.float64(0.008193105186865779), array([-0.02583816,  0.05072691]), np.float64(0.3482))
+diff blend_rescue_dual_moderate - blend_rescue_none (np.float64(0.021856158484065413), array([-0.02405486,  0.06894639]), np.float64(0.1725))
+diff blend__E35 - old__E35 (np.float64(0.006139905149051494), array([-0.02941679,  0.03847385]), np.float64(0.3698))
+n blocks 63

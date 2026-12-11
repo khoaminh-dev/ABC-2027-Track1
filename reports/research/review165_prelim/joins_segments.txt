@@ -1,0 +1,19 @@
+{'adl': 463, 'fall': 119, 'other': 6}
+       sid        s        e  best_tiou seg_kind  near_join_s        join status
+8   val_00   809.58   812.40       0.19     fall         4.43  fall->fall  nonTP
+18  val_00  1714.60  1716.70       0.00     fall         4.57   adl->fall  nonTP
+21  val_00   307.08   308.88       0.00      adl         2.22    adl->adl  nonTP
+35  val_01  1335.10  1336.52       0.00     fall         2.91  fall->fall  nonTP
+42  val_01  1234.32  1236.06       0.00     fall         4.43   adl->fall  nonTP
+51  val_02   776.14   777.32       0.25     fall         5.33   adl->fall  nonTP
+55  val_02  1304.40  1307.76       0.09     fall         4.60   adl->fall  nonTP
+62  val_02  1696.02  1697.08       0.00     fall         5.31   adl->fall  nonTP
+63  val_02  1753.92  1758.66       0.21     fall         5.25   adl->fall  nonTP
+66  val_03  1070.70  1072.90       0.00     fall         4.16  fall->fall  nonTP
+69  val_03  1492.24  1495.28       0.29     fall         3.34   adl->fall  nonTP
+status  seg_kind
+TP-ish  fall        63
+nonTP   adl          1
+        fall        10
+dtype: int64
+n joins 583 ADL-ADL joins 358

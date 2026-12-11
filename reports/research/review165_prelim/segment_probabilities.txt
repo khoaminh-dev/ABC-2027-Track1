@@ -1,0 +1,12 @@
+     stream_id                                      path  label  t_start    t_end
+1834    val_00  falls/Dataset 3/Test_P3_8/Empty_270.json  Empty   905.76  1022.76
+1975    val_01  falls/Dataset 3/Test_P3_9/Empty_280.json  Empty   762.68   844.68
+2133    val_02     falls/Dataset 1/Test_P1_8/Autre8.json  Autre   942.52  1062.52
+2229    val_03     falls/Dataset 1/Test_P1_9/Autre9.json  Autre   412.16   532.16
+2234    val_03      falls/Dataset 2/Test_P2_8/Autre.json  Autre   584.36   704.36
+2239    val_03      falls/Dataset 2/Test_P2_9/Autre.json  Autre   740.60   860.60
+adl                frames= 257113 (85.7 min)  mean pA=0.0007 pC=0.0006  frac pA>=.3=0.0009 frac pC>=.2=0.0012
+other              frames=  33813 (11.3 min)  mean pA=0.0037 pC=0.0009  frac pA>=.3=0.0043 frac pC>=.2=0.0016
+fall_margin_far    frames=  29797 (9.9 min)  mean pA=0.0050 pC=0.0043  frac pA>=.3=0.0072 frac pC>=.2=0.0080
+fall_margin_near   frames=  32965 (11.0 min)  mean pA=0.0714 pC=0.0633  frac pA>=.3=0.0934 frac pC>=.2=0.0925
+event              frames=  12366 (4.1 min)  mean pA=0.4155 pC=0.4274  frac pA>=.3=0.4810 frac pC>=.2=0.5027

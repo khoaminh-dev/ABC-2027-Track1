@@ -1,0 +1,22 @@
+% English abstract preview for the IEEE manuscript.
+% Copy the abstract and keyword blocks after \maketitle in the main paper.
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{amsmath}
+
+\title{Context-Augmented Temporal Ensembles with Anchor-Preserving Event Fusion for Continuous UWB Fall Localization}
+\author{\IEEEauthorblockN{Anonymous submission}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Continuous ultra-wideband (UWB) radar fall detection and localization is substantially more challenging than classifying pre-segmented signals: a system must detect each event, estimate its temporal boundaries, and suppress false alarms during activities of daily living. We propose a context-augmented CNN--TCN system for this setting. Signals from three radars are processed continuously into an exponential-moving-average background residual and a frame-to-frame difference. A shared CNN encoder extracts per-radar representations, while a temporal convolutional network models their evolution over time. In parallel, a context branch uses 129 label-free descriptors that summarize motion energy, profile changes, and cross-radar agreement over multiple intervals before and after the current frame. The system combines four base models with two context models. During inference, stable detections are retained as anchors; complementary proposals are accepted only when both context models provide sufficient support and the proposal does not overlap an existing anchor. On the ABC2027 development split, the method achieves a mean event F1 of $0.83204$ averaged over tIoU thresholds $0.1$, $0.3$, and $0.5$, compared with $0.81771$ for the selected base ensemble.
+\end{abstract}
+
+\begin{IEEEkeywords}
+ultra-wideband radar, fall detection, temporal event localization, temporal convolutional network, context features, event fusion
+\end{IEEEkeywords}
+
+\end{document}

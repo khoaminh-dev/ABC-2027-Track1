@@ -4,11 +4,24 @@
 \usepackage{cite}
 \usepackage{array}
 \usepackage{url}
+\usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdfauthor={},pdftitle={Context-Augmented Temporal Ensembles with Anchor-Preserving Event Fusion for Continuous UWB Fall Localization},pdfsubject={Anonymous challenge submission},pdfkeywords={UWB radar, fall detection, temporal localization, temporal convolutional network, event fusion}}
 \graphicspath{{figures/}}
 \newcommand{\meanf}{\overline{F}_1}
 \newcommand{\asinh}{\operatorname{asinh}}
+% Revision placeholders: every red item depends on pending work (GPU ablations WP-B,
+% post-hoc analyses A1-A9, new references). Replace, then delete these macros.
+\newcommand{\TBD}[1]{\textcolor{red}{\textbf{[TBD:}~#1\textbf{]}}}
+% New references live in references.bib on branch claude/p165-refs-999cc9. Until that
+% branch is merged, \citeNEW prints the keys in red; after merging, set \refsmergedtrue.
+\newif\ifrefsmerged \refsmergedfalse
+\ifrefsmerged\newcommand{\citeNEW}[1]{\cite{#1}}\else\newcommand{\citeNEW}[1]{\textcolor{red}{[\texttt{#1}]}}\fi
+\newcommand{\tbd}{\textcolor{red}{TBD}}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par}
 
 \begin{document}
 \title{Context-Augmented Temporal Ensembles with Anchor-Preserving Event Fusion for Continuous UWB Fall Localization}
@@ -17,139 +30,122 @@
 \thispagestyle{fancy}
 
 \begin{abstract}
-Continuous ultra-wideband (UWB) radar fall localization requires temporal recognition and false-alarm control. This paper presents an offline CNN--TCN ensemble with multiscale context and anchor-preserving event fusion. Models process three radar streams, with a context branch adding 129 descriptors of motion, profile changes, and cross-radar agreement before and after each frame to the learned features. Four base and two context models provide conservative anchors and complementary proposals. Additional proposals must receive sufficient temporal support from both context models and overlap no retained interval; anchor boundaries and matching priority remain unchanged. On the official validation split, the selected configuration achieves a mean event F1 of 0.83204, compared with 0.81771 for the base ensemble, a gain of 1.43 percentage points. Context improves both matched-seed controls, increasing true positives and reducing false positives under fixed decoding. Ungated additions reduce mean F1, whereas dual-support selection improves the balance between recovered falls and false alarms. These findings support separate control of proposal generation and event acceptance.
+Continuous ultra-wideband (UWB) radar fall localization requires both temporal recognition and false-alarm control. We study an \emph{offline, non-causal} CNN--TCN ensemble: it uses several seconds of future signal and is therefore not an online alarm system. Two of its six networks receive 129 label-free descriptors of motion, profile change and cross-radar agreement over 1--4~s past and future horizons, and an anchor-preserving fusion rule adds context proposals only when they overlap no retained interval and are supported by both context networks. On the official validation split (67 falls), which was also used for model and policy selection, the selected configuration reaches a mean event F1 of 0.832 (95\% block-bootstrap CI 0.760--0.896), compared with 0.818 for the base ensemble and 0.824 for a simpler probability blend. The direction is consistent, but the paired differences are not statistically resolved on 67 falls (final minus base: $+1.43$ points, CI $-3.09$ to $+6.37$). The gain comes from tIoU 0.1 and 0.3: F1 at tIoU 0.5 does not improve, and false alarms rise from 1.95 to 3.42 per hour relative to the blend. Relative to ungated addition of the same proposals, the support rule removes 10 of 13 added false positives at the cost of 5 of 8 recovered falls. We show that the fusion rule leaves every anchor match unchanged under the official greedy matcher, so that additions raise F1 exactly when their precision exceeds half the anchors' F1. Capacity-matched and shuffled-context controls, descriptor-group ablations and shortcut checks \TBD{one-sentence summary of WP-B ablations}.
 \end{abstract}
 
 \noindent\textbf{Keywords:} ultra-wideband radar; fall detection; temporal event localization; temporal convolutional network; event fusion.
 
 \section{Introduction}\label{sec:introduction}
-Timely fall detection can support assistance when a person falls while alone. In homes and care environments, a monitoring system must also accommodate privacy and the practical burden of continuously wearing a sensor. Radar provides contactless motion sensing without recording visual images, motivating its use for in-home fall monitoring~\cite{amin2016,ma2020room}. Current fall-detection research spans wearable and unobtrusive sensing, as summarized by Hrub\'y et al.~\cite{hruby2026review}. This paper considers continuous ultra-wideband (UWB) radar streams containing both falls and activities of daily living (ADL).
+Timely fall detection can support assistance when a person falls while alone. In homes and care environments, a monitoring system must also respect privacy and avoid the burden of continuously worn sensors. Radar provides contactless motion sensing without recording images, motivating its use for in-home fall monitoring~\cite{amin2016,ma2020room}\citeNEW{gurbuz2019}; current research spans wearable and unobtrusive sensing~\cite{hruby2026review}, and reviews identify real-life performance, privacy and the scarcity of recorded real falls as open problems~\citeNEW{igual2013}. This paper considers continuous UWB radar streams containing both falls and activities of daily living (ADL).
 
-Continuous monitoring requires detecting an event, estimating its start and end times, and suppressing false alarms during ordinary movements. The ABC2027 challenge evaluates these requirements using three synchronized radars~\cite{challenge,readme}. Its primary score averages event F1 over temporal intersection-over-union (tIoU) thresholds 0.1, 0.3, and 0.5, coupling recognition with temporal overlap. A system can recognize a plausible fall motion yet fail this evaluation if the predicted interval is misplaced or excessively long.
+Continuous monitoring requires detecting an event, estimating its start and end times, and suppressing false alarms during ordinary movements. The ABC2027 challenge evaluates these requirements with three synchronized radars~\cite{challenge,readme}. Its primary score averages event F1 over temporal intersection-over-union (tIoU) thresholds 0.1, 0.3 and 0.5, following untrimmed-video activity detection~\citeNEW{heilbron2015activitynet}, so a system that recognizes a fall but misplaces or over-extends the interval is penalized. Event-level evaluation exposes fragmented, merged and offset events that frame-level scores hide~\citeNEW{ward2011}, and in a continuous monitor long ADL periods dominate the false-alarm budget, which is why ABC work on ambient fall detection reports false alarms per hour~\citeNEW{tanaka2024abc}.
 
-Two design questions guide the method. First, summaries of motion and signal-profile changes before and after a movement may complement features learned from a local temporal neighborhood. Second, a more sensitive detector may recover missed falls while generating additional false alarms. These questions motivate a multiscale context branch and a separate acceptance rule for complementary event proposals. Development error analysis, including misses in the \texttt{Chute04} subtype, informed their investigation.
+Two design questions guide this work. First, summaries of motion and signal-profile change before and after a movement may complement features learned from a local temporal neighbourhood. Second, a more sensitive detector may recover missed falls while generating additional false alarms. These questions motivate a multiscale context branch and a separate acceptance rule for complementary event proposals. Development error analysis, including misses in the \texttt{Chute04} subtype, informed both.
 
-The proposed framework combines 129 signal-derived context descriptors with anchor-preserving dual-support fusion. Conservative detections become anchors; a complementary proposal must overlap no retained interval and receive sufficient temporal support from both context models. Anchor boundaries and their evaluation priority are preserved. The contribution lies in this combination of explicit context and controlled event augmentation. Matched-seed controls evaluate the context branch, and acceptance-rule comparisons test the value of corroboration. The selected system reaches mean event F1 of 0.83204 versus 0.81771 for the base ensemble on the official validation split. Future observations make the system offline.
+We treat the resulting score as one development point with quantified uncertainty, and focus on separating \emph{proposal generation} from \emph{event acceptance}. Conservative detections from an \emph{anchor decoder} (code E35 in the supplement) applied to a probability blend become anchors; a more sensitive \emph{proposal decoder} (code D08) applied to the two context models supplies candidates, which are accepted only if they overlap no retained interval and receive temporal support from both context models. The contributions are:
+\begin{enumerate}
+\item a multiscale context branch of 129 label-free descriptors, evaluated with matched-seed controls, checkpoint-robustness summaries, capacity-matched and shuffled-context controls and descriptor-group ablations (Sections~\ref{sec:controls}--\ref{sec:ablation});
+\item a formal definition of anchor-preserving acceptance with three properties (fixed anchor boundaries, preserved anchor order, unchanged anchor matches under the official greedy matcher) and an exact condition under which additions raise F1, compared empirically with conventional fusion rules (Sections~\ref{sec:acceptance} and~\ref{sec:gates});
+\item a reporting protocol for a small, reused development split: block-bootstrap confidence intervals and paired differences, a selection-adjusted estimate, gate sensitivity, and shortcut checks at segment joins and on the fall mat (Sections~\ref{sec:detection}, \ref{sec:gates} and~\ref{sec:shortcut}).
+\end{enumerate}
+We do not claim a statistically resolved improvement over the base ensemble or the blend. The system is offline: it uses future observations, which the challenge permits but which preclude online alarms without redesign.
 
-Section~\ref{sec:related} reviews radar detection and temporal modeling. Section~\ref{sec:method} describes the data, signal preparation, CNN--TCN backbone, context branch, event fusion, and experimental protocol. Section~\ref{sec:results} presents results; Section~\ref{sec:discussion} interprets the findings and their scope. Section~\ref{sec:conclusion} concludes the paper.
+Section~\ref{sec:related} reviews related work. Section~\ref{sec:method} describes the data, signal preparation, networks, fusion rule and protocol. Section~\ref{sec:results} reports results with their uncertainty, controls, ablations and shortcut checks; Section~\ref{sec:discussion} interprets them and states the scope. Section~\ref{sec:conclusion} concludes.
 
 \section{Related Works}\label{sec:related}
-Related research concerns how radar motion is represented, how activities are recognized over time, and how model predictions become event decisions. The following review connects these topics to explicit signal context and selective event augmentation.
+Related research concerns how radar motion is represented, how activities are recognized over time, and how predictions become evaluated event decisions. The subsections follow this order and relate each topic to the signal context and event acceptance studied here.
 
 \subsection{Radar Representations for Fall Recognition}
-Radar-based fall recognition has progressed from engineered motion descriptors to learned spatial--temporal representations. Wu et al.~\cite{wu2015doppler} detected motion bursts and extracted Doppler time--frequency features for sparse Bayesian classification. Their approach makes signal representation and event triggering explicit parts of the detection process, providing an early example of separating candidate generation from classification in a radar fall detector.
-
-Learned UWB representations reduce reliance on manually specified classification features. Ma et al.~\cite{ma2020room} combined convolutional layers and ConvLSTM for room-level IR-UWB recognition, while Ma\^itre et al.~\cite{maitre2021} investigated a three-radar CNN--LSTM, including leave-one-subject-out evaluation. Both approaches combine local radar structure with temporal processing. Imbeault-Nepton et al.~\cite{imbeault2023} compared a feature-extraction and dimensionality-reduction pipeline followed by Random Forest with a CNN. The CNN performed better under their investigated filtering and evaluation protocol, emphasizing the importance of preprocessing and representation learning alongside classifier choice.
-
-Image-oriented architectures provide another route to radar representation learning. Abudalfa and Bouchard evaluated computer-vision transfer learning~\cite{transfer2025} and a hybrid vision-transformer/residual model~\cite{hybrid2025}. Seflek and Barstu\u{g}an~\cite{seflek2026yolo} compared YOLO architectures on CW-radar micro-Doppler spectrograms for binary and multiclass recognition. These studies motivate learned encoders, but their classification results do not directly measure the temporal boundaries required by the ABC2027 protocol. The present model retains the published I/Q component representation and learns frame-aligned features from three radars, with event localization evaluated separately from frame prediction.
+Radar fall recognition has moved from engineered descriptors, such as Doppler time--frequency features of detected motion bursts classified by a sparse Bayesian model~\cite{wu2015doppler}, to learned representations: convolutional layers with ConvLSTM for room-level IR-UWB recognition~\cite{ma2020room}, a three-radar CNN--LSTM with leave-one-subject-out evaluation~\cite{maitre2021}, a CNN that outperformed a feature-extraction and Random Forest pipeline~\cite{imbeault2023}, transfer learning and hybrid vision-transformer/residual models~\cite{transfer2025,hybrid2025}, and YOLO architectures on micro-Doppler spectrograms~\cite{seflek2026yolo}. The same group recognized 15 activities of daily living in a real apartment from three UWB radars~\citeNEW{maitre2021adl}. These works report classification, whereas the ABC2027 protocol also scores temporal boundaries; we keep the published I/Q representation and evaluate event localization separately from frame prediction.
 
 \subsection{Continuous Recognition and Event Localization}
-Continuous recognition introduces a different decision problem from classifying an already isolated movement: event times must be inferred among unrelated activities. Li et al.~\cite{li2020bilstm} addressed activities of variable duration using a bidirectional LSTM with FMCW radar and three inertial sensors. Their multimodal design illustrates the value of sequence modeling and complementary sensing, although it differs from the radar-only UWB setting considered here.
-
-Within UWB sensing, Thipprachak et al.~\cite{thipprachak2024} used preceding activity states to improve fall detection through continuous human-state classification. Their method provides a direct precedent for incorporating movement history rather than treating each observation independently. Its state-sequence formulation also distinguishes it from the fixed-horizon descriptors considered here, which summarize signal changes before and after every frame without requiring recognized activity labels as inputs.
-
-Yang and Ye~\cite{yang2024continuous} proposed a two-stage continuous detector that screens barycenter descent before applying a range--Doppler--time network combining CNN and TCN processing. Selective activation of the neural stage is used to reduce computation. This establishes both CNN--TCN processing and staged decisions in continuous radar fall detection. The present fusion procedure operates after model inference: conservative event intervals are retained, and complementary proposals are screened for temporal support and overlap. The distinction concerns the final event set and its matching priority, rather than conditional execution of a fall classifier.
+In continuous recognition, event times must be inferred among unrelated activities. Li et al.~\cite{li2020bilstm} handled activities of variable duration with a bidirectional LSTM over FMCW radar and inertial sensors. Thipprachak et al.~\cite{thipprachak2024} used preceding activity states to improve UWB fall detection, a precedent for using movement history; their formulation requires recognized activity states, whereas our descriptors summarize signal change before and after every frame without labels. Yang and Ye~\cite{yang2024continuous} screened barycenter descent before a CNN--TCN range--Doppler--time network, a staged decision before classification; our fusion instead acts after inference, on the final event set and its matching priority. Temporal action localization in video separates proposal generation from proposal scoring, using boundary-matching confidence maps~\citeNEW{lin2019bmn} or single-stage transformers~\citeNEW{zhang2022actionformer}, and has been adapted to wearable inertial signals~\citeNEW{zhao2025ijabc}.
 
 \subsection{Temporal Convolutions and Multiscale Context}
-Temporal convolution offers sequence-aligned prediction with adjustable temporal support. Lea et al.~\cite{lea2017} investigated encoder--decoder and dilated TCNs for action segmentation and detection. Dilated convolutions expand receptive fields without reducing resolution~\cite{yu2016dilated}, while Bai et al.~\cite{bai2018} evaluated residual temporal convolutions as an alternative to recurrent sequence models. These principles motivate the backbone used here, whose noncausal convolutions provide local information on both sides of each frame in the permitted offline setting.
+Dilated and encoder--decoder TCNs have been used for action segmentation and detection~\cite{lea2017}; dilation expands receptive fields without reducing resolution~\cite{yu2016dilated}, residual temporal convolutions compete with recurrent models~\cite{bai2018}, and multi-stage refinement reduces over-segmentation~\cite{mstcn2019}. Within the ABC community, temporal convolutions have been applied to BLE-based location recognition~\cite{badhon2026abc}, and hidden-Markov Viterbi decoding has refined frame probabilities~\citeNEW{dao2026abc}, a probabilistic counterpart of our threshold-and-merge decoders. Our context branch complements a TCN backbone with explicit motion, profile-change and cross-radar summaries at 1, 2 and 4~s horizons, computed continuously from signals, including observations outside the network input window.
 
-Temporal modeling also affects the consistency of predicted segments. MS-TCN~\cite{mstcn2019} applies multiple prediction stages to refine temporal segmentation and address over-segmentation. Within the ABC community, Badhon et al.~\cite{badhon2026abc} applied temporal convolutional modeling to BLE-based location recognition in the ABC2026 challenge. Together, these studies demonstrate temporal convolution across sequence-prediction tasks, although video segmentation and BLE location recognition use different observations and targets from UWB fall localization.
-
-The context branch examined in this paper complements the temporal backbone with explicit motion, profile-change, and cross-radar summaries at several horizons. These descriptors are computed continuously from signals, including observations outside the neural input window, then projected into the learned feature space. The branch makes past/future changes explicit at 1, 2, and 4~s horizons, after which learned temporal blocks process the summaries. This supplies a signal-statistics view of context alongside the activity-state and temporal-convolution approaches discussed above.
-
-\subsection{Ensemble Prediction and Event Acceptance}
-Ensembles combine predictions from separately trained networks to exploit differences among their learned solutions. Lakshminarayanan et al.~\cite{deepensembles2017} developed deep ensembles for predictive uncertainty estimation using combined predictive distributions. Their work motivates combining distinct learned solutions at the probability level. In the present framework, averaging forms the base and context probability families that subsequently feed the event decoders.
-
-Frame-level averaging and event-level selection control different aspects of detection. Averaging changes the probability sequence before decoding; accepting an additional interval changes the set of reported events. A complementary detector may recover falls missed by a conservative blend while also contributing false alarms. Consequently, the usefulness of its proposals depends on their acceptance policy, even when all original detections are retained.
-
-The proposed contribution connects this event-level decision with multiscale signal context. Blended probabilities establish anchor intervals; context probabilities supply complementary proposals. Each addition must overlap no retained interval and receive sufficient temporal support from both context members, while anchor boundaries and ordering remain fixed. This differs from generic probability averaging and from the pre-classification screening of a two-stage detector. Its value is assessed through matched-seed context controls and acceptance-rule comparisons under one event-localization protocol, reporting recovered falls alongside added false alarms.
+\subsection{Ensembles, Event Fusion and Evaluation}
+Deep ensembles~\cite{deepensembles2017} combine predictive distributions of separately trained networks; here averaging forms the base and context probability families. Event-level fusion is a different operation: (soft) non-maximum suppression keeps or down-weights overlapping detections by score~\citeNEW{bodla2017softnms}, and weighted boxes fusion averages their boundaries~\citeNEW{solovyev2021wbf}. Both change the retained intervals or their ranking; the rule studied here keeps both fixed (Section~\ref{sec:acceptance}). In ABC work, erroneous outputs of activity models have been handled explicitly before downstream decisions~\citeNEW{kadono2025ijabc}, and ensemble voting with minority boosting has recovered under-represented classes~\citeNEW{khandaker2026ijabc}; event acceptance plays this role here. Small evaluation sets also call for uncertainty estimates and paired tests~\citeNEW{efron1993,dietterich1998}, caution about selection on the evaluation data and seed variance~\citeNEW{cawley2010,bouthillier2021}, and checks for shortcuts, cues that separate classes in a benchmark but not in deployment~\citeNEW{geirhos2020} (Section~\ref{sec:shortcut}).
 
 \section{Methodology}\label{sec:method}
-Figure~\ref{fig:pipeline} outlines the framework. A CNN--TCN backbone estimates frame-level probabilities, augmented by a multiscale context branch. Probability fusion establishes anchors and complementary proposals; dual-support acceptance selects additions while retaining anchor boundaries and priority.
+This section first describes the data and signal preparation (Sections~\ref{sec:data}--\ref{sec:preparation}), then the networks (Sections~\ref{sec:backbone}--\ref{sec:context}), the probability and event fusion (Sections~\ref{sec:fusion}--\ref{sec:acceptance}), and finally the training and evaluation protocol. Figure~\ref{fig:pipeline} outlines the framework: a CNN--TCN backbone estimates frame probabilities, two of six networks add a context branch, an anchor decoder produces anchors from a probability blend, and a proposal decoder with a dual-support gate selects additions.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{fig01_pipeline_ijabc.pdf}
-\caption{Offline pipeline. Each network shares its CNN across radars; the six networks have separate weights. Dashed paths carry context information. The gate uses individual context probabilities; D08 decodes their mean.}
+\includegraphics[width=0.8\linewidth]{fig01_pipeline_ijabc.pdf}
+\caption{Offline pipeline. Each network shares its CNN across radars; the six networks have separate weights. Dashed paths carry context information. The anchor decoder (E35) decodes the blend $p_A$; the proposal decoder (D08) decodes the context mean $p_C$; the gate uses the individual context probabilities $p_1,p_2$.}
 \label{fig:pipeline}
 \end{figure}
 
 \subsection{Data Characteristics}\label{sec:data}
-The organizer-supplied streams originate from recordings in a 40~m$^2$ apartment using three synchronized Novelda XeThru X4M200 UWB radars at 50~Hz. Each radar frame stores 184 in-phase followed by 184 quadrature components. The challenge streams concatenate recorded falls and ADL segments with a 0.2~s crossfade at joins. Fall segments include random margins around the annotated event so that joins do not directly mark falls. Falls were simulated on a mat at three fixed positions, while ADL was recorded elsewhere in the apartment~\cite{readme}. Four fall-subtype labels are used only for diagnostic analysis.
-
-The supplied split is retained. According to the organizer documentation, subjects are disjoint across partitions within each source corpus; the fall and ADL corpora have no shared subject identifier~\cite{readme}. Training and validation contain 13 and 5 streams (6.18 and 2.05~h), with 186 and 67 evaluable falls, respectively. Validation is termed the \emph{development split} because it is used for model and policy selection. Evaluable fall frames constitute only 1.62\% and 1.83\% of the respective partitions. Flagged events follow the organizer's ignore policy.
+The organizer-supplied streams come from three synchronized Novelda XeThru X4M200 UWB radars at 50~Hz in a 40~m$^2$ apartment; each frame stores 184 in-phase followed by 184 quadrature components. Streams concatenate recorded falls and ADL segments with a 0.2~s crossfade at joins, and fall segments include random margins so that joins do not mark falls. Falls were simulated on a mat at three fixed positions, while ADL was recorded elsewhere~\cite{readme}. Four fall-subtype labels are used only for diagnosis. We keep the supplied split, whose subjects are disjoint across partitions within each source corpus~\cite{readme}: training and validation contain 13 and 5 streams (6.18 and 2.05~h) with 186 and 67 evaluable falls, and fall frames are only 1.62\% and 1.83\% of them. Validation is called the \emph{development split} because it is used for model and policy selection. Flagged events follow the organizer's ignore policy.
 
 \subsection{Continuous Signal Preparation}\label{sec:preparation}
-Let $x_{r,t,k}$ denote the input signal from radar $r$ at frame $t$ and stored component $k$. The background estimate, residual, and frame difference are defined as
-\begin{align}
-b_{r,t,k}&=(1-\alpha)b_{r,t-1,k}+\alpha x_{r,t,k},\\
-e_{r,t,k}&=x_{r,t,k}-b_{r,t,k},\qquad d_{r,t,k}=x_{r,t,k}-x_{r,t-1,k},
-\end{align}
-where $\alpha=1-\exp[-1/(50\cdot3)]$, $b_{r,0,k}=x_{r,0,k}$, and $d_{r,0,k}=0$. The residual measures deviation from the evolving background, while the difference captures changes between adjacent frames. They form channels $f_{r,0,t,k}=e_{r,t,k}$ and $f_{r,1,t,k}=d_{r,t,k}$. Each channel is normalized as
-\begin{equation}
-z_{r,c,t,k}=\asinh\!\left(f_{r,c,t,k}/s_{r,c}\right),
-\end{equation}
-where $s_{r,c}$ is its RMS over training frames and stored components. The six RMS values are frozen for development and official test inference. Each stream is processed independently. EMA states persist across network windows to avoid window-dependent background estimates and reset at stream boundaries.
-
-Inputs span 400 frames (8 s); loss and predictions use the central 200-frame core. Inference advances by 200 frames, trims the final core, and zero-pads missing normalized boundary context, retaining each output frame exactly once.
+Let $x_{r,t,k}$ denote the signal from radar $r$ at frame $t$ and stored component $k$. An EMA background $b_{r,t,k}=(1-\alpha)b_{r,t-1,k}+\alpha x_{r,t,k}$ with $\alpha=1-\exp[-1/(50\cdot3)]$ and $b_{r,0,k}=x_{r,0,k}$ gives the residual $f_{r,0,t,k}=x_{r,t,k}-b_{r,t,k}$, and the frame difference gives $f_{r,1,t,k}=x_{r,t,k}-x_{r,t-1,k}$ (zero at $t=0$). Each channel is normalized as $z_{r,c,t,k}=\asinh(f_{r,c,t,k}/s_{r,c})$, where $s_{r,c}$ is its RMS over training frames and components. Streams are processed independently; EMA states persist across network windows and reset at stream boundaries. Inputs span 400 frames (8~s); loss and predictions use the central 200-frame core, and inference advances by 200 frames with zero padding at stream ends, so each output frame is produced once.
 
 \subsection{CNN--TCN Backbone}\label{sec:backbone}
-The shared per-radar CNN uses channels $2\!\rightarrow\!12\!\rightarrow\!24\!\rightarrow\!32$, kernels $(3,9)$, $(3,7)$, $(1,5)$, strides $(1,4)$, $(1,4)$, $(1,2)$, and GELU activations~\cite{gelu2016}. Padding preserves time. The component axis decreases from 368 to 92, 23, and 12, then adaptive average pooling reduces it to four positions. Concatenating the three radar representations gives 384 features per frame; a pointwise convolution projects these to width 96 (Fig.~\ref{fig:architecture}).
+The shared per-radar CNN uses channels $2\!\rightarrow\!12\!\rightarrow\!24\!\rightarrow\!32$, kernels $(3,9)$, $(3,7)$, $(1,5)$, strides $(1,4)$, $(1,4)$, $(1,2)$ and GELU~\cite{gelu2016}; padding preserves time. The component axis shrinks from 368 to 92, 23 and 12, and adaptive average pooling reduces it to four positions. The three radars give 384 features per frame, projected to width 96 (Fig.~\ref{fig:architecture}). Five residual TCN blocks~\cite{lea2017,bai2018} with dilations $1,2,4,8,16$~\cite{yu2016dilated} each contain two sequences of layer normalization~\cite{layernorm2016}, width-three convolution, GELU and dropout~\cite{dropout2014}; a pointwise $96\!\rightarrow\!1$ convolution gives logits. The base network has 327,213 parameters and a receptive field of 129 frames (2.58~s), excluding the EMA history.
 
-The temporal backbone follows TCN sequence-modeling principles~\cite{lea2017,bai2018}. Five residual blocks use dilations $1,2,4,8,16$ to expand temporal support without downsampling, following the dilated-convolution principle~\cite{yu2016dilated}. Each block contains two sequences of channel-wise layer normalization~\cite{layernorm2016}, width-three convolution, GELU, and dropout~\cite{dropout2014}, with an additive skip connection. A final normalization and pointwise $96\!\rightarrow\!1$ convolution produce logits. The base network has 327,213 parameters and a convolutional receptive field of 129 frames (2.58 s). This excludes the longer history carried by the EMA.
+\emph{I/Q layout.} The CNN convolves along the stored axis $[I\,|\,Q]$ rather than along range with I and Q as channels or as a magnitude. We kept this layout because the submitted weights were trained on it. Its consequences are limited: after the strides and pooling, the four positions approximate I-near, I-far, Q-near and Q-far summaries; at each layer only the few windows straddling component 184 mix the halves; and I/Q relations are learned after pooling, where the projection combines all positions and radars. Amplitude and phase are therefore not computed explicitly. Section~\ref{sec:ablation} compares a magnitude input $\sqrt{I^2+Q^2}$ (184 bins) and I/Q as channels.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{fig02_architecture_clean.pdf}
+\includegraphics[width=0.85\linewidth]{fig02_architecture_clean.pdf}
 \caption{Implemented CNN--TCN and context architecture. The shared radar encoder is applied independently to the three radar tensors. The context branch is present in two of the six networks and is added before the main temporal stack.}
 \label{fig:architecture}
 \end{figure}
 
 \subsection{Multiscale Context Branch}\label{sec:context}
-The system computes 129 descriptors at every frame from signals, without event labels or segment metadata. Four contiguous groups of 92 stored components define
+The system computes 129 descriptors per frame from signals, without labels or segment metadata. Four contiguous groups $g$ of 92 stored components define
 \begin{equation}
 E_{r,c,g}(t)=\frac{1}{92}\sum_{k\in g}\left(\frac{f_{r,c,t,k}}{s_{r,c}}\right)^2,\qquad
-U_{r,g}(t)=\frac{1}{92s_{r,0}}\sum_{k\in g}x_{r,t,k}.
+U_{r,g}(t)=\frac{1}{92s_{r,0}}\sum_{k\in g}x_{r,t,k};
 \end{equation}
-These are component groups, not four distinct physical range bands, because I and Q occupy separate halves of the stored vector.
+these are component groups, not range bands, because I and Q occupy separate halves. The 33 instantaneous descriptors are 24 log-energies $\log(1+E_{r,c,g}(t))$, six group-energy entropies normalized by $\log4$ and three cross-radar shares of difference energy. For each horizon $h\in\{1,2,4\}$~s, intervals $[t-50h,t)$ and $[t,t+50h)$ supply 32 features: six log past/future motion means and three ratios $\log[(\mu_{\rm future}+0.01)/(\mu_{\rm past}+0.01)]$, twelve profile changes $\asinh(\bar U_{\rm future}-\bar U_{\rm past})$, six log past/future profile variances, three pairwise radar correlations of log motion, and two available-duration fractions; motion is group-averaged difference energy. The total is $33+3\times32=129$. Descriptors are computed continuously with prefix sums before window extraction and standardized with training statistics (floor $10^{-4}$, clipping to $[-8,8]$); stabilizers and clipping are defined in the supplementary code.
 
-The 24 instantaneous log-energy descriptors are defined by
+The standardized vector $c_t$ passes through a pointwise $129\!\rightarrow\!32$ convolution, two residual temporal blocks (dilations 1, 2) and a $32\!\rightarrow\!96$ projection, giving $g(c_t)$. The main temporal stack receives $\tilde f_t=f_t+\gamma g(c_t)$, with $f_t$ the projected CNN representation and $\gamma$ learned from 0.1. Each context network has 347,278 parameters (20,065 more than the base network).
+
+\subsection{Probability Fusion and Decoders}\label{sec:fusion}
+Following deep ensembles~\cite{deepensembles2017}, let $p_B$ and $p_C$ denote the means of four separately trained base models and of two separately trained context models $p^{(c)}_1,p^{(c)}_2$. The blend is
 \begin{equation}
-L_{r,c,g}(t)=\log\!\left(1+E_{r,c,g}(t)\right).
+p_A(t)=0.75p_B(t)+0.25p_C(t),
 \end{equation}
-They are accompanied by six group-energy entropies normalized by $\log4$ and three shares of difference energy across radars. Proportions use an additive $10^{-8}$ stabilizer. For each horizon $h\in\{1,2,4\}$ seconds, clipped intervals $[t-50h,t)$ and $[t,t+50h)$ supply another 32 features:
-six log-transformed past/future motion means and three log ratios $\log[(\mu_{\rm future}+0.01)/(\mu_{\rm past}+0.01)]$; twelve profile changes $\asinh(\bar U_{\rm future}-\bar U_{\rm past})$; six past/future profile variances, averaged over groups and transformed by $v\mapsto\log(1+v)$; three pairwise radar correlations of log motion; and two available-duration fractions. Motion is group-averaged difference energy; correlations use the combined past/future interval.
-Thus the total is $33+3\times32=129$. Variances are clipped below at zero; correlation denominators are floored at $10^{-8}$ and correlations clipped to $[-1,1]$. At the first frame, unavailable-past ratios and profile changes are zero. Prefix sums compute interval moments efficiently. Descriptors are standardized using training population means and standard deviations, with a $10^{-4}$ standard-deviation floor and clipping to $[-8,8]$. They are computed continuously before window extraction.
+accumulated in float64 (0.1875 per base member, 0.125 per context member) and cast to float32. Each decoder retains contiguous runs above a low threshold only if they reach a high threshold, merges runs within a gap, and applies a minimum duration. The \emph{anchor decoder} (E35) decodes $p_A$ with high/low thresholds 0.80/0.30, merge gap 0.40~s and minimum duration 0.20~s. The \emph{proposal decoder} (D08) decodes $p_C$ with 0.35/0.20, 0.20~s and 0.60~s. Event scores are mean probabilities over the final intervals; intervals are half-open and converted at 50~Hz.
 
-Let $c_t$ denote the standardized context vector. A pointwise $129\!\rightarrow\!32$ convolution and GELU, two residual temporal blocks with dilations 1 and 2, and normalization followed by a $32\!\rightarrow\!96$ projection produce $g(c_t)$. The main temporal stack receives $\tilde f_t=f_t+\gamma g(c_t)$, where $f_t$ is the projected CNN representation and $\gamma$ is learned from initialization 0.1. Each context network has 347,278 parameters. Descriptors use up to four seconds of future signals, followed by noncausal temporal processing; four seconds is therefore not the complete system look-ahead.
-
-\subsection{Probability and Event Fusion}\label{sec:fusion}
-Following the probability-averaging principle of deep ensembles~\cite{deepensembles2017}, let $p_B$ and $p_C$ denote the means of four separately trained base models and two separately trained context models. This averaging combines their predictions; the event policy below determines which additional intervals are retained. The anchor probability is
+\subsection{Anchor-Preserving Event Acceptance}\label{sec:acceptance}
+\begin{definition}[Anchor-preserving acceptance]
+Let $\mathcal{A}=(A_1,\ldots,A_N)$ be the anchor intervals in descending anchor-decoder score, and $\mathcal{Q}=(Q_1,\ldots,Q_M)$ the proposals in descending proposal score. For the frames $T_Q$ of a proposal, the support from context member $j$ and the dual-support gate are
 \begin{equation}
-p_A(t)=0.75p_B(t)+0.25p_C(t).
+u_j(Q)=\frac{1}{|T_Q|}\sum_{t\in T_Q}\mathbf{1}\!\left[p_j^{(c)}(t)\geq0.35\right],\quad g(Q)=\mathbf{1}\!\left[\min\{u_1(Q),u_2(Q)\}\geq0.20\right].
 \end{equation}
-The weighted probability sum is accumulated in float64 (0.1875 per base member, 0.125 per context member), then cast to float32.
-
-Each decoder retains contiguous runs above a low threshold only if they reach a high threshold, merges runs within a specified gap, then applies a minimum-duration filter. The anchor decoder (E35) decodes $p_A$ using high/low thresholds 0.80/0.30, merge gap 0.40 s, and minimum duration 0.20 s. The proposal decoder (D08) decodes $p_C$ using 0.35/0.20, 0.20 s, and 0.60 s. Initial event scores are mean probabilities over the final intervals, including merged gaps; frame intervals are half-open and converted at 50 Hz.
-
-Anchors are retained unchanged. Proposals are considered in descending original-score order and rejected if they overlap any anchor or accepted proposal for positive duration. Touching endpoints are allowed. For the frames $T_Q$ in proposal $Q$, support from context member $j$ is
+With $R_0=\emptyset$, set $R_m=R_{m-1}\cup\{Q_m\}$ if $g(Q_m)=1$ and $|Q_m\cap I|=0$ for every $I\in\mathcal{A}\cup R_{m-1}$, and $R_m=R_{m-1}$ otherwise. The output is $F(\mathcal{A},\mathcal{Q})=\mathcal{A}\cup R_M$ with scores
 \begin{equation}
-u_j(Q)=\frac{1}{|T_Q|}\sum_{t\in T_Q}\mathbf{1}[p_j^{(c)}(t)\geq0.35].
+s_A(r)=0.5+0.5\,\frac{N-r}{N+1},\qquad s_Q=0.49\,\bar p_C(Q),
 \end{equation}
-A proposal passes only if $\min(u_1(Q),u_2(Q))\geq0.20$. Support need not occur on identical frames in both models.
+where $r\in\{0,\ldots,N-1\}$ is the anchor's stable rank and $\bar p_C(Q)$ the proposal's mean context probability.
+\end{definition}
+Overlap means intersection of positive duration; touching endpoints are allowed, and support need not occur on the same frames in both members. The ungated variant uses $g\equiv1$; the one-strong variant requires one member to reach 0.80 on at least 20\% of proposal frames. Exported scores encode priority, not calibrated probabilities.
 
-For $N$ anchors, stable descending rank $r\in\{0,\ldots,N-1\}$ determines
+\begin{proposition}\label{prop:anchor}
+$F$ has three properties. (P1) Every anchor is output with unchanged endpoints. (P2) Anchors keep their relative order, and every anchor ranks above every addition. (P3) At every threshold $\tau$, the official matcher gives each anchor the same event, or the same false-positive or ignored status, as when $\mathcal{A}$ is evaluated alone.
+\end{proposition}
+\begin{proof}
+P1 holds because anchors are copied. For P2, $s_A(r)$ decreases strictly in $r$ and $s_A(r)\ge0.5+0.5/(N+1)>0.5>0.49\ge s_Q$. For P3, the matcher (Section~\ref{sec:evaluation}) visits predictions in descending score and assigns each to the unused evaluable event with the highest tIoU $\ge\tau$; the decision depends only on the prediction and the set of already used events. By P2 the first $N$ predictions visited are the anchors, in the same order as when $\mathcal{A}$ is evaluated alone. By induction on $k$, the used-event set before the $k$-th anchor is identical in both evaluations, so the $k$-th anchor receives the same event. Unmatched predictions are classified as false positive or ignored only by their overlap with ignore zones, independently of other predictions.
+\end{proof}
+
+\begin{corollary}\label{cor:f1}
+Let $\mathrm{TP},\mathrm{FP},\mathrm{FN}$ be the anchors' counts at $\tau$, and let $a$ and $b$ be the numbers of accepted additions that become true and false positives (ignored additions count in neither). Then
 \begin{equation}
-s_A(r)=0.5+0.5\frac{N-r}{N+1},\qquad s_Q=0.49\bar p_C(Q),
+F_{1,\tau}(F)=\frac{2(\mathrm{TP}+a)}{2\mathrm{TP}+\mathrm{FP}+\mathrm{FN}+a+b}>F_{1,\tau}(\mathcal{A})
+\iff \frac{a}{a+b}>\frac{F_{1,\tau}(\mathcal{A})}{2}.
 \end{equation}
-where $\bar p_C(Q)$ is the proposal's mean context probability. Every anchor ranks above every addition, preserving its original order under the official per-stream greedy matcher. Additions cannot preempt anchor matches under this evaluator, but their true- and false-positive counts determine whether F1 improves. Exported scores encode ranking priority, not calibrated probabilities.
+\end{corollary}
+The corollary follows from P3 by direct substitution. Anchor preservation alone therefore does not guarantee a higher F1: the gate must keep the precision of additions above half the anchors' F1. Conventional fusion rules do not have these properties. Averaging, max fusion or smoothing change $p_A$ and re-decode the anchors (P1 fails); temporal NMS over the union of anchors and proposals can replace an anchor with a higher-scored proposal (P1 fails) and interleaves scores, so a proposal can take an event that an anchor would have matched (P2 and P3 fail); weighted boxes fusion averages overlapping boundaries (P1 fails). The rule is close to a priority union; what it adds is a fixed priority that makes the effect of additions exactly analysable, combined with a corroboration gate that controls their precision. Section~\ref{sec:gates} compares it empirically with these alternatives.
 
 \subsection{Training Protocol}\label{sec:training}
-Events flagged as ignored, low quality, or requiring review follow the official policy~\cite{readme}; their training intervals are expanded by two seconds on each side and assigned $y_t=-1$. Evaluable positives take priority in overlaps. Other frames have binary targets. Each epoch samples 2,048 windows in batches of eight, half event-centered with up to one second of jitter and half uniformly over valid core starts. Uniform sampling may include falls. Weighted binary cross-entropy is computed only on valid core frames.
+Ignored, low-quality and review-flagged events follow the official policy~\cite{readme}: their intervals, widened by 2~s per side, receive $y_t=-1$, and evaluable positives take priority. Each epoch samples 2,048 windows in batches of eight, half event-centred (jitter up to 1~s) and half uniform; weighted binary cross-entropy uses valid core frames. AdamW~\cite{adamw} uses learning rate $3\times10^{-4}$, two warm-up epochs, cosine decay to $3\times10^{-5}$, weight decay $10^{-4}$ and gradient clipping at five, for at most 30 epochs. The base pool spans seeds $\{2027,3407\}$, positive weights $\{1,1.5,2\}$ and dropout $\{0.15,0.30\}$; 276 decoder configurations per model were evaluated and the top four members ensembled: dropout 0.15 with $(\mathrm{seed},w_+)=(3407,1),(2027,1.5),(3407,2),(2027,1)$, early stopping after at least ten epochs with patience eight.
 
-AdamW~\cite{adamw} uses learning rate $3\times10^{-4}$, two warm-up epochs, cosine decay to $3\times10^{-5}$, weight decay $10^{-4}$, and gradient-norm clipping at five. Training is float32 and capped at 30 epochs. The base pool spans seeds $\{2027,3407\}$, positive weights $\{1,1.5,2\}$, and dropout $\{0.15,0.30\}$. Development search evaluated 276 decoder configurations per model and ensembles from the top four. The selected base members use dropout 0.15 and $(\mathrm{seed},w_+)=(3407,1),(2027,1.5),(3407,2),(2027,1)$. Base early stopping uses a minimum of ten epochs, patience eight, and improvement tolerance $10^{-4}$.
-
-Context/control pairs use seeds 2027 and 3407, positive weight one, dropout 0.15, and identical sampled windows within each pair. Each runs 30 epochs with fixed-D08 checkpoint selection; context epochs 21 and 26 are retained. Pairing controls window sampling, while optimization randomness may differ. RMS values and descriptor scalers are fitted on training signals only, and network weights use training labels only. Development labels select checkpoints, decoders, ensemble composition, and event policies. All artifacts are frozen before test inference.
+Context/control pairs use seeds 2027 and 3407, $w_+=1$, dropout 0.15 and identical sampled windows; optimization randomness may still differ. Each runs 30 epochs, and the checkpoint is the epoch with the best development score under the fixed proposal decoder. This rule was fixed before any ablation and is reused unchanged in Section~\ref{sec:ablation}. Normalization statistics use training signals only and network weights training labels only; development labels select checkpoints, decoders, ensemble composition and event policies. All artifacts were frozen before test inference.
 
 \subsection{Evaluation Protocol}\label{sec:evaluation}
 For predicted interval $P$ and annotated interval $G$,
@@ -157,104 +153,217 @@ For predicted interval $P$ and annotated interval $G$,
 \operatorname{tIoU}(P,G)=\frac{|P\cap G|}{|P\cup G|},\qquad
 F_{1,\tau}=\frac{2\mathrm{TP}_{\tau}}{2\mathrm{TP}_{\tau}+\mathrm{FP}_{\tau}+\mathrm{FN}_{\tau}}.
 \end{equation}
-The primary score is $\meanf=(F_{1,0.1}+F_{1,0.3}+F_{1,0.5})/3$. The official evaluator~\cite{readme} performs descending-score, one-to-one matching to evaluable events before excluding unmatched predictions that overlap expanded ignore zones. Counts are pooled across streams; false alarms per hour (FA/h) and subtype recall use tIoU 0.3. Boundary errors are computed on matched events. All reported scores use the official validation split and the ignore-flagged policy.
+The primary score is $\meanf=(F_{1,0.1}+F_{1,0.3}+F_{1,0.5})/3$. The official evaluator~\cite{readme} performs descending-score, one-to-one matching to evaluable events, then excludes unmatched predictions that overlap ignore zones widened by 2~s. Counts are pooled across streams; false alarms per hour (FA/h) and subtype recall use tIoU 0.3. Boundary errors are computed on matched events.
+
+\emph{Uncertainty.} Each stream is cut into non-overlapping 120~s blocks (63 blocks). Matching is computed once; each true positive and false negative is assigned to the block of its event start and each false positive to the block of its prediction start. Blocks are resampled with replacement 10,000 times (a block bootstrap~\citeNEW{kunsch1989}), $\meanf$ is recomputed from pooled counts, and percentile 95\% intervals are reported. Paired differences resample the same blocks for both systems. \TBD{A1: sensitivity to 60 and 300~s blocks; event-level bootstrap; exact McNemar test on discordant falls}
 
 \section{Results}\label{sec:results}
-\subsection{Detection and Localization}
-Table~\ref{tab:results} compares the official energy baseline and the selected learned configurations. The final system achieves $\meanf=0.83204$ on the official validation split, exceeding the base ensemble's 0.81771 by 1.43 percentage points and the blend's 0.82385 by 0.82 points. At tIoU 0.3, the final system has 55 true positives, seven false positives, and 12 false negatives. Precision is 0.8871 and recall is 0.8209; 12 of its 74 predictions are ignored at this threshold.
+The results are organized from the overall score to its parts. Section~\ref{sec:detection} reports detection and localization with uncertainty; Sections~\ref{sec:controls} and~\ref{sec:ablation} examine the context branch; Section~\ref{sec:gates} compares acceptance and fusion rules; and Section~\ref{sec:shortcut} tests for acquisition shortcuts. All scores use the official validation split, which was also used for selection.
+
+\subsection{Detection and Localization}\label{sec:detection}
+Table~\ref{tab:results} compares the official energy baseline and the learned configurations. The final system reaches $\meanf=0.832$ (95\% CI 0.760--0.896), against 0.818 for the base ensemble and 0.824 for the blend. All paired differences have confidence intervals that include zero (Table~\ref{tab:paired-delta}); the probability that the final system is not better than the base ensemble under the block bootstrap is 0.29. At tIoU 0.3 the final system has 55 true positives, seven false positives and 12 false negatives (precision 0.887, recall 0.821); 12 of its 74 predictions are ignored at this threshold.
 
 \begin{table}[!htbp]
 \centering
-\caption{Pooled official-validation results. TP/FP/FN and FA/h use tIoU 0.3.}
+\caption{Pooled official-validation results. TP/FP/FN and FA/h use tIoU 0.3; CI is the 95\% block-bootstrap interval of $\meanf$.}
 \label{tab:results}
 \footnotesize
-\begin{tabular}{lrrrrrr}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrcrrrrr}
 \toprule
-Method & $\meanf$ & $F_{1,0.1}$ & $F_{1,0.3}$ & $F_{1,0.5}$ & TP/FP/FN & FA/h\\
+Method & $\meanf$ & 95\% CI & $F_{1,0.1}$ & $F_{1,0.3}$ & $F_{1,0.5}$ & TP/FP/FN & FA/h\\
 \midrule
-Official energy & 0.3151 & 0.3582 & 0.3383 & 0.2488 & 34/100/33 & 48.81\\
-Base (E35) & 0.8177 & 0.8750 & 0.8281 & 0.7500 & 53/8/14 & 3.90\\
-Context (D08) & 0.8194 & 0.9028 & 0.8472 & 0.7083 & 61/16/6 & 7.81\\
-Blend (E35) & 0.8238 & 0.8780 & 0.8455 & 0.7480 & 52/4/15 & 1.95\\
-Blend + rescue & 0.8320 & 0.8992 & 0.8527 & 0.7442 & 55/7/12 & 3.42\\
+Official energy & 0.315 & \tbd & 0.358 & 0.338 & 0.249 & 34/100/33 & 48.81\\
+Base, anchor decoder & 0.818 & 0.730--0.895 & 0.875 & 0.828 & 0.750 & 53/8/14 & 3.90\\
+Context, proposal decoder & 0.819 & \tbd & 0.903 & 0.847 & 0.708 & 61/16/6 & 7.81\\
+Blend, anchor decoder & 0.824 & 0.740--0.896 & 0.878 & 0.846 & 0.748 & 52/4/15 & 1.95\\
+Final: blend + rescue & 0.832 & 0.760--0.896 & 0.899 & 0.853 & 0.744 & 55/7/12 & 3.42\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Figure~\ref{fig:tradeoffs} reports the threshold profile and event counts. Final $F_{1,0.5}=0.7442$ is below the base ensemble's 0.7500 and the blend's 0.7480. At diagnostic tIoU 0.7, final F1 is 0.5426 versus 0.4688 for the base. Median absolute start error is 0.14~s and mean absolute end error is 0.3811~s over matched events.
+\begin{table}[!htbp]
+\centering
+\caption{Paired block-bootstrap differences in $\meanf$ (percentage points).}
+\label{tab:paired-delta}
+\small
+\begin{tabular}{lrcr}
+\toprule
+Comparison & $\Delta\meanf$ & 95\% CI & $P(\Delta\le0)$\\
+\midrule
+Final $-$ base & $+1.43$ & $[-3.09,\,+6.37]$ & 0.29\\
+Final $-$ blend & $+0.82$ & $[-2.58,\,+5.07]$ & 0.35\\
+Final $-$ blend with ungated rescue & $+2.19$ & $[-2.41,\,+6.89]$ & 0.17\\
+Blend $-$ base & $+0.61$ & $[-2.94,\,+3.85]$ & 0.37\\
+Final, selection-adjusted (A3) & \tbd & \tbd & \tbd\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gain is confined to the looser thresholds (Fig.~\ref{fig:tradeoffs}). At tIoU 0.5 the final system has 48 true positives, as does the base ensemble, but one more false positive; its $F_{1,0.5}=0.744$ is below the base's 0.750 and the blend's 0.748. At the diagnostic tIoU 0.7, final F1 is 0.543 versus 0.469 for the base. Over matched events at tIoU 0.3, absolute start errors have median 0.14~s and mean 0.393~s, and absolute end errors have median 0.22~s and mean 0.381~s. Per-stream counts are reported in the supplement (\TBD{A2: per-stream TP/FP/FN and $\meanf$}); with five streams of unequal size (three to \tbd{} falls), they are descriptive only.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{fig03_results.pdf}
-\caption{Development trade-offs. The left panel shows event F1 across tIoU thresholds; the right panel shows true and false positives at tIoU 0.3.}
+\includegraphics[width=0.85\linewidth]{fig03_results.pdf}
+\caption{Development trade-offs. Left: event F1 across tIoU thresholds. Right: true and false positives at tIoU 0.3.}
 \label{fig:tradeoffs}
 \end{figure}
 
-\subsection{Matched-Seed Context Controls}
-With fixed D08 decoding and paired training-window sampling, context improves mean F1 by 6.31 and 2.06 percentage points for seeds 2027 and 3407 (Table~\ref{tab:paired}). True positives rise from 55 to 57 and from 56 to 57; false positives fall from 21 to 12 and from 13 to 11. Both evaluated seeds therefore show more detected falls and fewer false alarms.
+
+\subsection{Matched-Seed Context Controls and Checkpoint Robustness}\label{sec:controls}
+With the proposal decoder fixed and paired training windows, context improves the selected-checkpoint $\meanf$ by 6.31 and 2.06 percentage points for seeds 2027 and 3407 (Table~\ref{tab:paired}); true positives rise from 55 to 57 and from 56 to 57, and false positives fall from 21 to 12 and from 13 to 11. The selected epochs differ between context and control (21 vs 12 and 26 vs 19), so we also summarize the full training logs. Over epochs 11--30, the context model scores higher than its control in 20 of 20 epochs for seed 2027 and in 15 of 20 for seed 3407, with mean $\meanf$ 0.778 vs 0.709 and 0.776 vs 0.753. At the fixed final epoch 30, context is ahead for seed 2027 (0.748 vs 0.706) and marginally behind for seed 3407 (0.779 vs 0.782). The benefit is therefore not an artefact of a lucky checkpoint for seed 2027, but it is weaker and checkpoint-dependent for seed 3407.
 
 \begin{table}[!htbp]
 \centering
-\caption{Matched-seed controls with fixed D08. Checkpoints are development-selected; TP/FP use tIoU 0.3.}
+\caption{Matched-seed controls with the fixed proposal decoder. Selected checkpoints are development-selected; TP/FP use tIoU 0.3. The last two columns summarize all epochs.}
 \label{tab:paired}
-\begin{tabular}{llrrr}
+\small
+\begin{tabular}{llrrrrr}
 \toprule
-Seed & Model & Epoch & $\meanf$ & TP/FP\\
+Seed & Model & Epoch & $\meanf$ & TP/FP & Mean, ep.\ 11--30 & Epoch 30\\
 \midrule
-2027 & Control & 12 & 0.7506 & 55/21\\
-2027 & Context & 21 & 0.8137 & 57/12\\
-3407 & Control & 19 & 0.7843 & 56/13\\
-3407 & Context & 26 & 0.8049 & 57/11\\
+2027 & Control & 12 & 0.751 & 55/21 & 0.709 & 0.706\\
+2027 & Context & 21 & 0.814 & 57/12 & 0.778 & 0.748\\
+3407 & Control & 19 & 0.784 & 56/13 & 0.753 & 0.782\\
+3407 & Context & 26 & 0.805 & 57/11 & 0.776 & 0.779\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Event-Acceptance Comparison}
-The context mean with D08 detects 61 of 67 events at tIoU 0.3 and produces 16 false positives, compared with 52 detections and four false positives for blend anchors. Table~\ref{tab:gates} compares six anchor/proposal combinations; the three standalone probability families appear in Table~\ref{tab:results}. The alternative ``one strong'' gate requires one context member to reach 0.80 on at least 20\% of proposal frames.
-
-Ungated rescue adds eight true positives, 13 false positives, and two ignored predictions to blend anchors, reducing $\meanf$ from 0.8238 to 0.8102. Dual-support rescue adds three true positives and three false positives, with no additional ignored predictions, reaching 0.8320. Relative to ungated rescue, it yields ten fewer false positives and five fewer true positives at tIoU 0.3. The one-strong gate gives the same evaluated result as ungated rescue in this comparison.
+\subsection{Context Ablations}\label{sec:ablation}
+The controls above differ from the context models in both input information and 20,065 parameters. Table~\ref{tab:ablation} separates these factors with the same recipe, paired windows, fixed proposal decoder and pre-registered checkpoint rule. A wider control without context matches the context network's parameter count; a shuffled-context model keeps the branch and descriptor statistics but permutes descriptors in time across streams, destroying their alignment; descriptor-group ablations remove the profile descriptors $U$, all future intervals (a causal context), the 2 and 4~s horizons, or the cross-radar terms. \TBD{WP-B: one paragraph interpreting capacity-matched vs shuffled vs full context, and which descriptor groups matter}
 
 \begin{table}[!htbp]
 \centering
-\caption{Event-acceptance comparison. E35 supplies anchors and D08 supplies context proposals. Counts use tIoU 0.3.}
-\label{tab:gates}
-\begin{tabular}{llrr}
+\caption{Context ablations (WP-B). $\meanf$ with the fixed proposal decoder at the pre-registered checkpoint; $\Delta$ is the mean paired difference to the control of the same seed.}
+\label{tab:ablation}
+\small
+\begin{tabular}{lrrrr}
 \toprule
-Anchors & Acceptance gate & $\meanf$ & TP/FP/FN\\
+Variant & Params & Seed 2027 & Seed 3407 & $\Delta$ (pp)\\
 \midrule
-Blend & Dual moderate & 0.8320 & 55/7/12\\
-Base & Dual moderate & 0.8259 & 56/11/11\\
-Base & None & 0.8118 & 61/19/6\\
-Base & One strong & 0.8118 & 61/19/6\\
-Blend & None & 0.8102 & 60/17/7\\
-Blend & One strong & 0.8102 & 60/17/7\\
+Control (no context) & 327,213 & 0.751 & 0.784 & ---\\
+Full context & 347,278 & 0.814 & 0.805 & $+4.19$\\
+Wider control, capacity-matched & \tbd & \tbd & \tbd & \tbd\\
+Shuffled context & 347,278 & \tbd & \tbd & \tbd\\
+Context without profile $U$ & \tbd & \tbd & \tbd & \tbd\\
+Past-only (causal) context & \tbd & \tbd & \tbd & \tbd\\
+Single horizon, $h=1$~s & \tbd & \tbd & \tbd & \tbd\\
+Context without cross-radar terms & \tbd & \tbd & \tbd & \tbd\\
+I/Q magnitude input (184 bins) & \tbd & \tbd & \tbd & \tbd\\
+I and Q as separate channels & \tbd & \tbd & \tbd & \tbd\\
+\midrule
+Context $-$ control, 5 seeds & & \multicolumn{3}{r}{\TBD{mean $\Delta$, CI, sign test}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Event-Acceptance and Fusion Comparison}\label{sec:gates}
+The context mean with the proposal decoder detects 61 of 67 falls at tIoU 0.3 with 16 false positives, compared with 52 detections and four false positives for blend anchors. Table~\ref{tab:gates} compares acceptance rules and conventional fusion. Ungated rescue adds eight true positives, 13 false positives and two ignored predictions to blend anchors, lowering $\meanf$ from 0.824 to 0.810; dual-support rescue adds three true and three false positives, reaching 0.832. Corollary~\ref{cor:f1} explains the sign of both changes: with blend anchors, $F_{1,0.3}=0.846$, so additions help at tIoU 0.3 only if more than 42.3\% of them are true positives. Ungated additions reach 8/21 (38\%) and lower $F_{1,0.3}$ to 0.833; gated additions reach 3/6 (50\%) and raise it to 0.853.
+
+The one-strong gate gives exactly the ungated result. Of the 23 proposals that overlap no anchor, all 23 have at least one context member at $p\ge0.80$ on at least 20\% of their frames. This follows from the proposal decoder: it thresholds the \emph{mean} of the two members at 0.35, so a proposal typically arises when one member is near certain, whatever the other predicts, and the one-strong condition is then already satisfied. Only a condition on the \emph{weaker} member, as in the dual-support gate, can filter these proposals. \TBD{A7: gate-sensitivity heatmap over moderate threshold 0.25--0.50 and fraction 0.05--0.40, and whether (0.35, 0.20) lies on a plateau}
+
+\begin{table}[!htbp]
+\centering
+\caption{Event acceptance and conventional fusion from the same six members (tIoU 0.3 counts). Upper block: anchors from the anchor decoder on base or blend probabilities, proposals from the proposal decoder; the one-strong gate gives results identical to no gate. Lower block (A5): conventional rules tuned with the same budget; P1/P2 as in Proposition~\ref{prop:anchor}; $\Delta$ is the paired difference to the final system.}
+\label{tab:gates}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccrcc}
+\toprule
+Anchors & Acceptance / fusion rule & P1 & P2 & $\meanf$ & TP/FP/FN & $\Delta$ (pp) [CI]\\
+\midrule
+Blend & Dual support (final) & \checkmark & \checkmark & 0.832 & 55/7/12 & ---\\
+Base & Dual support & \checkmark & \checkmark & 0.826 & 56/11/11 & \tbd\\
+Base & None / one strong & \checkmark & \checkmark & 0.812 & 61/19/6 & \tbd\\
+Blend & None / one strong & \checkmark & \checkmark & 0.810 & 60/17/7 & $-2.19$ [$-6.89$, $+2.41$]\\
+\midrule
+--- & Mean of six, tuned decoder & -- & -- & \tbd & \tbd & \tbd\\
+Blend & Smoothing, then decoder & -- & -- & \tbd & \tbd & \tbd\\
+--- & Max fusion & -- & -- & \tbd & \tbd & \tbd\\
+Blend & Union + temporal NMS & -- & -- & \tbd & \tbd & \tbd\\
+Blend & Temporal WBF & -- & -- & \tbd & \tbd & \tbd\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The lower block of Table~\ref{tab:gates} compares conventional fusion rules under the same evaluator. \TBD{A5: results and one paragraph on qualitative differences}
+
+
+
+\subsection{Shortcut Checks}\label{sec:shortcut}
+Falls were recorded on a mat at three positions and ADL elsewhere, and streams are spliced from separate recordings, so a model could learn to recognize the mat location or a join rather than a fall. Table~\ref{tab:shortcut} reports how often the anchor probability $p_A$ exceeds the anchor decoder's low threshold in different regions. Far from any fall, activation is rare both in ADL (0.09\% of frames) and on the mat (0.72\%), and also in the six ``other'' recordings from the fall corpus that contain no fall (0.43\%). Activation concentrates within $\pm3$~s of falls and inside them. Of the 74 final predictions, 11 have tIoU below 0.3 with every event: ten lie in fall segments, firing early or late around a fall (tIoU 0--0.29), one lies in ADL, and none lies in an ``other'' recording. No such prediction lies within 2.2~s of a segment join (583 joins, 358 between two ADL segments). The errors are therefore boundary errors around falls rather than detections of the mat or of joins. This does not exclude a shortcut completely: the ``other'' recordings total only 11~min, and such recordings also appear as negatives in training. The ablation without profile descriptors (Table~\ref{tab:ablation}) addresses the remaining risk. \TBD{A8: inference-time occlusion of $U$ in the two frozen context models}
+
+\begin{table}[!htbp]
+\centering
+\caption{Anchor-probability activation by region on the validation split.}
+\label{tab:shortcut}
+\small
+\begin{tabular}{lrr}
+\toprule
+Region & Minutes & Frames with $p_A\ge0.3$\\
+\midrule
+ADL segments & 85.7 & 0.09\%\\
+``Other'' recordings, no fall & 11.3 & 0.43\%\\
+Fall segment, $>3$~s from fall (mat) & 9.9 & 0.72\%\\
+Fall segment, within $\pm3$~s & 11.0 & 9.3\%\\
+Inside annotated falls & 4.1 & 48\%\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Discussion}\label{sec:discussion}
-\subsection{Context and Selective Event Augmentation}
-The matched controls support the complete context branch in the tested setup: gains occur with both increased true positives and reduced false positives. This suggests that its value extends beyond shifting the operating point toward higher sensitivity. The experiment adds 20,065 parameters and wider temporal information, however, so it does not isolate individual descriptor groups from capacity or temporal support.
+The results support a narrower conclusion than the score alone suggests. We discuss the context branch, the cost of event acceptance relative to the blend, boundary localization, subtype errors and shortcut risks, and close with the scope of the evidence.
 
-At the ensemble level, complementary sensitivity is useful only when the acceptance policy controls its false-alarm cost. Ungated additions recover more falls but lower mean F1; requiring moderate support from both context members gives the highest mean among the compared configurations. The result supports separating candidate generation from event acceptance. It does not require statistically independent model errors, and support may occur on different frames in the two members.
+\subsection{What the Context Branch Contributes}
+Both matched-seed controls improve with context, through more detected falls and fewer false positives, so the branch does more than shift the operating point toward sensitivity. The epoch summaries show that the seed-2027 gain persists across training, while the seed-3407 gain depends on the checkpoint. Two seeds, a development-selected checkpoint rule and 20,065 additional parameters limit attribution; the capacity-matched, shuffled-context and descriptor-group ablations address capacity, temporal alignment and the role of individual groups. \TBD{WP-B: conclusion on whether the gain survives the capacity-matched and shuffled controls, and over 5 seeds; rewrite this subsection if it does not}
 
-Anchor preservation and score improvement are distinct properties. The unchanged anchor intervals and ranking retain their earlier assignments under the official greedy matcher. New intervals can still introduce false alarms, so preserving anchors alone does not ensure a higher F1. The gate supplies the empirical precision--recall trade-off that the ordering rule cannot determine by itself.
+\subsection{Event Acceptance, False Alarms and Complexity}
+Complementary sensitivity is useful only when acceptance controls its false-alarm cost. Because anchors keep their matches (Proposition~\ref{prop:anchor}), the score change depends only on the additions, and the gate must keep their precision above half the anchors' F1. The dual-support gate improves the balance relative to ungated rescue, not relative to the blend: against the blend, the final system adds three true and three false positives, and FA/h rises from 1.95 to 3.42.
 
-\subsection{Temporal Boundaries and Subtype Errors}
-The threshold profile shows that a higher primary mean does not imply better localization at every threshold. Event augmentation addresses missed detections while keeping anchor boundaries fixed. Refining proposal boundaries is therefore a separate direction from accepting additional intervals. The boundary-error summaries also exclude missed falls and measure agreement with annotations whose documented uncertainty is approximately $\pm0.5$--1~s~\cite{readme}; they do not measure online alarm latency.
+Table~\ref{tab:complexity} summarizes cost and benefit. The blend and the final system use the same six networks, so their compute differs only by the proposal decoder and gate, which are negligible. The full pipeline runs in about 39~s per radar-hour on an RTX~3050 (79.6~s for the 2.05~h of validation, including HDF5 reading, descriptors, six networks and fusion). The final system's extra benefit is $+0.82$ points with an interval including zero, paid for with 1.47 additional false alarms per hour. Where the lowest false-alarm rate is the priority, the simpler blend is the better choice; the gated rescue is preferable only when recovering additional falls, particularly of the \texttt{Chute04} subtype, justifies that rate.
 
-Final subtype recall is 13/14, 18/19, 18/20, and 6/14 for \texttt{Chute01}--\texttt{Chute04}, respectively. Rescue adds one \texttt{Chute01} and two \texttt{Chute04} matches to blend anchors. Eight of the 12 remaining misses are \texttt{Chute04}, whereas the context mean detects 10/14 of that subtype with more false alarms overall. Examining rejected proposals and their temporal boundaries is a concrete next step. Aggregate counts do not establish a physical cause for these subtype errors.
+\begin{table}[!htbp]
+\centering
+\caption{Complexity and benefit. Runtime is the full replay of the validation split on an RTX~3050.}
+\label{tab:complexity}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+System & Networks & Parameters & Decoders & s/radar-h & FA/h & $\meanf$ [95\% CI]\\
+\midrule
+Base & 4 & 1,308,852 & 1 & \tbd & 3.90 & 0.818 [0.730, 0.895]\\
+Blend & 6 & 2,003,408 & 1 & \tbd & 1.95 & 0.824 [0.740, 0.896]\\
+Final & 6 & 2,003,408 & 2 + gate & $\approx$39 & 3.42 & 0.832 [0.760, 0.896]\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{Scope and Reproducibility}
-The official validation split contains 67 evaluable falls and was reused for checkpoint, decoder, ensemble, and fusion selection, including error-driven design. The reported result is consequently a selected development estimate; organizer scoring of the hidden test split provides the next independent evaluation. Two seeds and no descriptor-group or capacity-matched ablation limit attribution of the branch's benefit. Staged acquisition and the different fall/ADL recording contexts may also influence the signal descriptors~\cite{readme}.
+\subsection{Boundary Localization and F1 at tIoU 0.5}
+A higher primary mean does not imply better localization at every threshold: the final system gains at tIoU 0.1 and 0.3 but not at 0.5. Event augmentation addresses missed detections, while added intervals inherit boundaries from a decoder tuned for sensitivity; refining proposal boundaries is a separate problem from accepting them. Boundary errors exclude missed falls and are measured against annotations with a documented uncertainty of about $\pm0.5$--1~s~\cite{readme}; they do not measure alarm latency.
 
-The system uses future observations and six networks totaling 2,003,408 parameters. It has not been benchmarked for throughput, energy consumption, or causal alarm latency. An online version would require causal feature definitions and a new latency evaluation. The stored I/Q component groups are computational summaries rather than physically aligned complex-bin groups.
+\subsection{Subtype Errors and Context-Member Disagreement}
+Final subtype recall is 13/14, 18/19, 18/20 and 6/14 for \texttt{Chute01}--\texttt{Chute04}, whereas the context mean detects 10/14 \texttt{Chute04} falls with more false alarms overall. Of the 17 proposals that the dual-support gate rejects, five overlap an evaluable fall with tIoU $\ge0.3$: four \texttt{Chute04} falls (tIoU 0.87, 0.70, 0.52 and 0.33) and one \texttt{Chute03} fall (0.40). All five are supported by only one context member; in the other, at most 1.2\% of frames reach 0.35 (\TBD{A9: support of the stronger member}). The twelve remaining rejected proposals, all false positives or ignored, show the same single-member pattern. The gate is therefore not specifically too strict for \texttt{Chute04}: these falls lie where the two context models disagree, and relaxing the gate to keep them would readmit nearly all rejected false positives, returning to ungated rescue (60/17/7). More, or more diverse, context members are a more promising route than retuning the threshold.
 
-The accompanying anonymous supplement includes inference and training code, six frozen checkpoints, preprocessing statistics, decoder settings, and verification reports. The recorded saved-checkpoint replay reproduces $\meanf=0.83204$ from raw validation streams. This verifies restoration of the selected model; it does not substitute for retraining across additional seeds or evaluation in other environments. Official streams are processed independently, and original LIARA source recordings are not used for training or inference.
+
+\subsection{Shortcut Risks and Acquisition Context}
+Staged acquisition, falls on a mat at fixed positions and spliced recordings are inherent to the challenge data~\cite{readme}, and the profile descriptors $U$ summarize raw signal levels that could encode location. The checks in Section~\ref{sec:shortcut} are negative evidence, not proof; an independent acquisition with falls at other locations would be the decisive test. \TBD{WP-B2a: effect of removing $U$}
+
+\subsection{Scope, Limitations and Reproducibility}
+\emph{No untouched test.} The official validation split was reused for checkpoint, decoder, ensemble and fusion selection, including error-driven design. All reported scores are therefore selected development estimates, and the confidence intervals do not account for the optimistic bias of selection~\citeNEW{cawley2010}. The selection-adjusted estimate (Table~\ref{tab:paired-delta}) corrects only the fusion stage, not decoder or checkpoint selection. Organizer scoring of the hidden test split, for which all artifacts were frozen, is the only independent evaluation. \TBD{WP-C: hidden-test score, if released by the organizers}
+
+\emph{Look-ahead and runtime.} The system is non-causal. Descriptors use 4~s of future signal, and the main TCN adds half its 2.58~s receptive field, so a frame's probability depends on at least $4+1.28=5.28$~s of future signal, before the context TCN's own support and before the decoder waits for the end of an interval. \TBD{A6: exact algorithmic look-ahead by impulse propagation, and per-stage runtime on GPU and CPU} An online version would need causal descriptors (the past-only ablation in Table~\ref{tab:ablation} is a first step) and a latency evaluation. Throughput was measured only for the complete pipeline, and energy consumption was not measured.
+
+\emph{Other limitations.} Context attribution rests on two seeds, which indicate a direction rather than the seed distribution~\citeNEW{bouthillier2021} (\TBD{five after WP-B3}). The stored I/Q component groups are computational summaries rather than physically aligned complex-bin groups.
+
+\emph{Reproducibility.} The anonymous supplement includes inference and training code, six frozen checkpoints, preprocessing statistics, decoder settings and verification reports. A replay from the saved checkpoints reproduces the reported score from raw validation streams. This verifies restoration of the selected model, not its behaviour under retraining or in other environments. Official streams are processed independently, and the original LIARA source recordings are not used.
 
 \section{Conclusion}\label{sec:conclusion}
-The proposed offline framework combines multiscale signal context with anchor-preserving dual-support event fusion. Context improves both matched-seed controls, while selective acceptance raises mean event F1 from 0.81771 for the base ensemble to 0.83204 on the official validation split. Ungated additions reduce the score despite recovering more falls, demonstrating the importance of controlling complementary proposals at the event level. Further work will examine rejected proposals, refine temporal boundaries, and evaluate the context representation under independent acquisition conditions.
+This paper studied an offline CNN--TCN ensemble that combines a multiscale signal-context branch with anchor-preserving, dual-support event fusion for continuous UWB fall localization. What the evidence shows is limited but specific. Context improved both matched-seed controls in true and false positives, and the gain for one seed persisted across training epochs. The fusion rule provably leaves anchor matches unchanged, which turns event acceptance into a precision condition on additions; the dual-support gate met that condition where ungated and one-strong rules did not. On the reused development split, the selected system reached a mean event F1 of 0.832 (95\% CI 0.760--0.896), a consistent but statistically unresolved improvement over the base ensemble (0.818) and the blend (0.824), confined to the looser tIoU thresholds and paid for with more false alarms than the blend.
 
-\bibliographystyle{plain}
+What the evidence does not show is a significant or test-confirmed gain, a causal mechanism for the context benefit, or suitability for online alarms. \TBD{WP-B: one sentence on what the ablations add} Future work will develop causal context descriptors and measure alarm latency, add more diverse context members to resolve the disagreement cases behind the \texttt{Chute04} misses, refine proposal boundaries separately from their acceptance, and evaluate the system on independently acquired data.
+
+\bibliographystyle{unsrt}
 \bibliography{references}
 \end{document}

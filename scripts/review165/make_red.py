@@ -107,8 +107,11 @@ for d in ("figures", "tables"):
         shutil.copytree(PAPER / d, work / d)
 old_src = subprocess.run(["git", "show", f"{args.old_rev}:paper/abc2027_ieee/main.tex"], cwd=ROOT,
                          capture_output=True, check=True).stdout.decode("utf-8")
-(work / "old.tex").write_text(old_src, encoding="utf-8")
-new_src = (work / "main.tex").read_text(encoding="utf-8")
+# LF everywhere: a CRLF checkout (core.autocrlf) makes latexdiff leave stray \r inside lines
+old_src = old_src.replace("\r\n", "\n")
+(work / "old.tex").write_text(old_src, encoding="utf-8", newline="\n")
+new_src = (work / "main.tex").read_text(encoding="utf-8").replace("\r\n", "\n")
+(work / "main.tex").write_text(new_src, encoding="utf-8", newline="\n")
 print(f"  old: {args.old_rev}:paper/abc2027_ieee/main.tex, new: {PAPER / 'main.tex'}")
 
 # ---------------------------------------------------------------- 2. latexdiff
@@ -117,7 +120,7 @@ cfg = r"PICTUREENV=(?:picture|DIFnomarkup|tabular|tikzpicture)[\w\d*@]*"
 r = subprocess.run(["perl", args.latexdiff, "--type=CFONT", "--math-markup=whole", "--graphics-markup=none",
                     "--disable-citation-markup", "--config=" + cfg, "old.tex", "main.tex"],
                    cwd=work, capture_output=True, stdin=subprocess.DEVNULL, timeout=600)
-t = r.stdout.decode("utf-8").replace("\r\n", "\n")  # perl on Windows writes CRLF
+t = r.stdout.decode("utf-8").replace("\r", "")  # CRLF from perl or a CRLF checkout of latexdiff-so
 if r"\begin{document}" not in t:
     sys.exit("latexdiff failed:\n" + r.stderr.decode("utf-8", "replace")[-2000:])
 (work / "diff_raw.tex").write_text(t, encoding="utf-8", newline="\n")
@@ -127,7 +130,8 @@ head, body = t.split(r"\begin{document}", 1)
 ADDTEX = (r"\makeatletter" "\n"
           r"\DeclareRobustCommand{\DIFaddtex}[1]{\ifvmode\expandafter\DIF@vadd\else\expandafter\DIF@hadd\fi{#1}}" "\n"
           r"\long\def\DIF@hadd#1{{\color{red}#1}}" "\n"
-          r"\long\def\DIF@vadd#1{{\everypar\expandafter{\the\everypar\color{red}}#1}}" "\n"
+          # keep \clubpenalty set by \@afterheading when the group closes before the paragraph ends
+          r"\long\def\DIF@vadd#1{{\everypar\expandafter{\the\everypar\color{red}}#1\xdef\DIF@cp{\the\clubpenalty}}\clubpenalty\DIF@cp\relax}" "\n"
           r"\makeatother")
 old_add = r"\providecommand{\DIFaddtex}[1]{{\protect\color{blue} \sf #1}} %DIF PREAMBLE"
 old_del = r"\providecommand{\DIFdeltex}[1]{{\protect\color{red} \scriptsize #1}} %DIF PREAMBLE"

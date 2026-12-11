@@ -7,3 +7,4 @@ reports/** -whitespace
 # Preserve sealed checksums across Windows/Linux checkouts.
 supplementary/** -text
 releases/** -text
+scripts/review165/vendor/** text eol=lf

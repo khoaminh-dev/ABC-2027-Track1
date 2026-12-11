@@ -1,0 +1,8 @@
+Yes. The revised paper cites six ABC/IJABC papers (references [10], [33], [23], [28], [34] and [29] of the revised manuscript, in the order listed below):
+
+1. K. Tanaka et al., "Fall Detection by Ambient Sensors on Years-Long Simulation Data," Proc. ABC 2024. doi:10.1109/ABC61795.2024.10651854
+2. Y. Kadono et al., "Bridging Gap Between Human Activity Recognition and Its Applications in Industrial Domains: Case Study of Outlier Detection in Work Processes," IJABC, 2025(1). doi:10.60401/ijabc.47
+3. K. Zhao et al., "Detecting Informative Channels: ActionFormer," IJABC, 2025(1). doi:10.60401/ijabc.53
+4. N. H. Badhon et al., "Temporal Convolutional Network Based Indoor Location Recognition from BLE Beacon Signals in Nursing Care Facility," IJABC, 2026(2). doi:10.60401/ijabc.154
+5. S. Khandaker et al., "A Coverage-Preserving Ensemble Framework with Minority Recovery for Robust Indoor Localization," IJABC, 2026(2). doi:10.60401/ijabc.160
+6. V. A. Dao et al., "Gap-Aware Temporal Segmentation and Random Forest-Hidden Markov Modeling for Bluetooth Low Energy-Based Indoor Localization," Proc. ABC 2026. doi:10.1109/ABC68169.2026.11567074

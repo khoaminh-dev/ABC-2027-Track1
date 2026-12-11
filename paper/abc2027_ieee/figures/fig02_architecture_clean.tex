@@ -1,0 +1,103 @@
+% Figure 2 of paper 165: CNN--TCN and context architecture (replaces the reportlab drawing).
+% Matches supplementary/training_steps/03_backbone.py (FallTemporalNet) and
+% 08_context_model.py (ContextFallNet):
+%   f = fusion(encoder(x)); f = f + context_gain * context_encoder(c); p = sigmoid(head(temporal(f)))
+% Build: python scripts/review165_figures/build_figures.py fig02
+% Drawn at the text width of main.tex (345 pt = 12.17 cm).
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{fig_style.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% ------------------------------------------------------------------ main path (row 1)
+\def\ytop{-0.05}
+\node[base, anchor=north west, minimum width=2.15cm, minimum height=1.00cm, text width=2.02cm]
+  (cnn) at (0.40,\ytop)
+  {\ttl{Radar CNN}\\ weights shared\\ by the 3 radars};
+
+\node[base, anchor=north west, minimum width=2.45cm, minimum height=1.00cm, text width=2.32cm]
+  (fus) at (2.85,\ytop)
+  {\ttl{Radar fusion}\\ concat, 1$\times$1 conv\\ $384{\to}96$, GELU};
+
+\node[draw=black!80, circle, line width=0.6pt, inner sep=0pt, minimum size=0.36cm, fill=white]
+  (add) at (5.85,\ytop-0.50) {};
+\draw[line width=0.6pt] (add.north) -- (add.south) (add.west) -- (add.east);
+
+\node[base, anchor=north west, minimum width=2.30cm, minimum height=1.00cm, text width=2.17cm]
+  (tcn) at (6.40,\ytop)
+  {\ttl{TCN}\\ 5 residual blocks\\ $d=1,2,4,8,16$};
+
+\node[base, anchor=north west, minimum width=2.20cm, minimum height=1.00cm, text width=2.07cm]
+  (head) at (9.00,\ytop)
+  {\ttl{Head}\\ norm, 1$\times$1 conv\\ $96{\to}1$, sigmoid};
+
+\draw[arr] (0.00,\ytop-0.50) -- node[lab, above, pos=0.40] {$z$} (cnn.west);
+\draw[arr] (cnn.east) -- (fus.west);
+\draw[arr] (fus.east) -- node[lab, above] {$f_t$} (add.west);
+\draw[arr] (add.east) -- node[lab, above] {$\tilde f_t$} (tcn.west);
+\draw[arr] (tcn.east) -- (head.west);
+\draw[arr] (head.east) -- (11.55,\ytop-0.50) node[lab, right] {$p(t)$};
+
+% ------------------------------------------------------------------ CNN detail (row 2, left)
+\def\yb{-1.55}
+\draw[zoom] (cnn.south west) -- (0.00,\yb);
+\draw[zoom] (cnn.south east) -- (4.05,\yb);
+\node[base, fill=basec!3, anchor=north west, minimum width=4.05cm, minimum height=2.45cm, text width=3.92cm]
+  (cnnd) at (0.00,\yb)
+  {\ttl{Radar CNN} (one radar)\\ input $2{\times}400{\times}368$ (ch., $T$, $K$)\\[2pt]
+   \setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}%
+   \begin{tabular}{@{}c c r r@{}}
+     kernel & stride & ch. & $K$\\ \hline
+     $3{\times}9$ & $1{\times}4$ & $2{\to}12$ & $368{\to}92$\\
+     $3{\times}7$ & $1{\times}4$ & $12{\to}24$ & $92{\to}23$\\
+     $1{\times}5$ & $1{\times}2$ & $24{\to}32$ & $23{\to}12$\\
+     \multicolumn{3}{@{}l}{adaptive avg.\ pool} & $12{\to}4$
+   \end{tabular}\\[2pt]
+   GELU after each convolution};
+
+% ------------------------------------------------------------------ context branch (row 2, centre)
+\node[ctxnet, anchor=north, minimum width=0.62cm, minimum height=0.40cm, inner sep=1pt]
+  (gain) at (5.85,-1.65) {$\times\gamma$};
+\node[ctxnet, anchor=north, minimum width=3.40cm, minimum height=1.05cm, text width=3.27cm]
+  (cenc) at (5.85,-2.45)
+  {\ttl{Context encoder $g$}\\ 1$\times$1 conv $129{\to}32$, GELU\\ 2 residual blocks, $d=1,2$\\ norm, 1$\times$1 conv $32{\to}96$};
+\node[lab, anchor=north, align=center] (cin) at (5.85,-3.85)
+  {$c_t$: 129 descriptors\\ (context networks only)};
+
+\draw[carr] (cin.north) -- (cenc.south);
+\draw[carr] (cenc.north) -- node[lab, right] {$g(c_t)$} (gain.south);
+\draw[carr] (gain.north) -- node[lab, left, pos=0.50] {$\gamma\,g(c_t)$} (add.south);
+\node[lab, left, align=right, text=ctxc] at (gain.west) {$\gamma$ learned,\\ init.\ 0.1};
+
+% ------------------------------------------------------------------ residual block detail (row 2, right)
+\draw[zoom] (tcn.south west) -- (7.75,\yb);
+\draw[zoom] (tcn.south east) -- (12.15,\yb);
+\node[base, fill=basec!3, anchor=north west, minimum width=4.40cm, minimum height=2.45cm]
+  (resd) at (7.75,\yb) {};
+\node[anchor=north, font=\scriptsize\bfseries, inner sep=0pt] at (9.95,\yb-0.09)
+  {Residual block, dilation $d$};
+\node[box, draw=basec, fill=white, minimum width=2.25cm, text width=2.15cm] (l1) at (9.75,-2.48)
+  {norm, conv $k{=}3$,\\ GELU, dropout};
+\node[box, draw=basec, fill=white, minimum width=2.25cm, text width=2.15cm] (l2) at (9.75,-3.22)
+  {norm, conv $k{=}3$,\\ GELU, dropout};
+\node[draw=black!80, circle, line width=0.5pt, inner sep=0pt, minimum size=0.26cm, fill=white]
+  (radd) at (9.75,-3.80) {};
+\draw[line width=0.5pt] (radd.north) -- (radd.south) (radd.west) -- (radd.east);
+\draw[line width=0.55pt, draw=black!75] (8.30,-2.00) -- (9.75,-2.00);
+\draw[arr] (9.75,-2.00) -- (l1.north);
+\draw[arr] (l1.south) -- (l2.north);
+\draw[arr] (l2.south) -- (radd.north);
+\fill[black!75] (9.75,-2.00) circle (0.8pt);
+\draw[arr] (9.75,-2.00) -- (11.35,-2.00) -- (11.35,-3.80) -- (radd.east);
+\node[lab, right] at (11.35,-2.90) {skip};
+\draw[arr] (radd.west) -- (8.30,-3.80);
+\node[lab, left, inner sep=1pt] at (8.30,-3.80) {out};
+\node[lab, left, inner sep=1pt] at (8.30,-2.00) {in};
+
+\end{tikzpicture}
+\end{document}

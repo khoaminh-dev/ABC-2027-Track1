@@ -1,0 +1,228 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+% Same placeholder convention as main.tex: red items depend on pending work.
+\newcommand{\TBD}[1]{\textcolor{red}{\textbf{[TBD:}~#1\textbf{]}}}
+\newcommand{\meanf}{\overline{F}_1}
+\newcounter{pt}
+\newenvironment{point}[1]{\refstepcounter{pt}\par\medskip\noindent\textbf{Comment #1.}\ \itshape}{\upshape\par}
+\newcommand{\reply}{\par\noindent\textbf{Response.}\ }
+\newcommand{\where}[1]{\par\noindent\textbf{Change:}\ #1\par}
+
+\begin{document}
+\begin{center}
+{\large\bfseries Response to the reviewers}\\[2pt]
+Paper 165: \emph{Context-Augmented Temporal Ensembles with Anchor-Preserving Event Fusion for Continuous UWB Fall Localization}
+\end{center}
+
+\textcolor{red}{Note for the authors (delete before submission): the comment texts below paraphrase the reviews as summarized in the revision plan; replace each with the verbatim CMT text. Section, table and figure numbers refer to the revised manuscript.}
+
+We thank the four reviewers for careful and constructive reviews. All reviewers made the same central point: the reported gain of 1.43 percentage points (about two true positives on 67 falls) was selected and reported on the same development split. We agree, and we have revised the paper around this point. Instead of claiming that the method raises the score, the revision presents a controlled and transparent analysis of separating \emph{proposal generation} from \emph{event acceptance}, in which the score of 0.832 is one development point with fully reported uncertainty. The main changes are:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Uncertainty and softened claims.} Block-bootstrap confidence intervals for every system and paired differences (Tables~1--2, Section~3.8). All intervals for the differences include zero, and the abstract, introduction, discussion and conclusion now say so. The abstract states early that the system is offline and non-causal, that F1 at tIoU 0.5 does not improve, and that FA/h rises from 1.95 to 3.42 relative to the blend.
+\item \textbf{Ablations.} Checkpoint-robustness summaries over all epochs (Table~3) and a new ablation study (Section~4.3, Table~4): a capacity-matched wider control, a shuffled-context control, four descriptor-group ablations, three additional seeds and two I/Q representations. \TBD{WP-B results summary}
+\item \textbf{Shortcut checks.} A new subsection (Section~4.5) tests whether the model detects the fall mat or segment joins.
+\item \textbf{Formal definition of anchor-preserving acceptance} (Section~3.6): three properties with a proof under the official greedy matcher and an exact condition under which additions raise F1, plus a comparison with conventional fusion rules (Section~4.4, Table~5).
+\item \textbf{Presentation.} Redrawn figures, references in order of appearance and extended from 24 to 44 (six from ABC/IJABC), transition text under every section, an expanded Discussion (six subsections) and Conclusion (two paragraphs), and three decimals throughout.
+\end{enumerate}
+Results that depend on experiments still running are marked \TBD{\ldots} in this letter and in the manuscript. \TBD{remove this sentence once all placeholders are filled}
+
+%======================================================================
+\section*{Reviewer 1}
+
+\begin{point}{R1.1}
+The improvement is small and should be accompanied by confidence intervals and a paired comparison.
+\end{point}
+\reply We agree. Section~3.8 now defines a paired block bootstrap (120~s blocks within streams, 63 blocks, 10,000 resamples). Table~1 gives 95\% intervals for each system: base 0.731--0.897, blend 0.741--0.897, final 0.761--0.895. Table~2 gives paired differences: final minus base $+1.43$ points $[-3.02,+6.51]$, final minus blend $+0.82$ $[-2.39,+5.17]$, final minus ungated rescue $+2.19$ $[-2.27,+6.97]$. All intervals include zero, and the text now describes the result as a consistent direction that is not statistically resolved on 67 falls. The intervals are stable with 60 or 300~s blocks and with resampling of falls instead of blocks. Re-selecting the fusion policy inside each resample gives a selection-adjusted estimate of 0.819 (0.814 when controls and 96 gate settings are included in the candidate set), at the level of the base ensemble; we report this in Table~2.
+\where{Section~3.8 (Uncertainty), Section~4.1, Tables~1--2, Abstract, Section~6.}
+
+\begin{point}{R1.2}
+The abstract and discussion should report the costs of the rescue step honestly: FA/h increases from 1.95 to 3.42, F1 at tIoU 0.5 is slightly below the blend, and the improved balance holds only relative to ungated rescue.
+\end{point}
+\reply We agree and have rewritten the abstract around these facts. It now states the FA/h increase relative to the blend, that F1 at tIoU 0.5 does not improve, and that the support rule removes 10 of 13 added false positives \emph{relative to ungated addition}, at the cost of 5 of 8 recovered falls. Section~5.2 states that the gate improves the balance relative to ungated rescue, not relative to the blend, against which the final system adds three true and three false positives.
+\where{Abstract; Section~5.2; Section~4.1.}
+
+\begin{point}{R1.3}
+The context branch needs an ablation: a capacity-matched control, descriptor-group ablations and more seeds.
+\end{point}
+\reply We added Section~4.3 and Table~4. With the same recipe, paired windows, fixed proposal decoder and a checkpoint rule fixed before the ablations, we train (i) a wider control with the same parameter count as the context network, (ii) a shuffled-context model that keeps the branch and descriptor statistics but destroys their temporal alignment, (iii) four descriptor-group ablations (no profile descriptors $U$, past-only context, single 1~s horizon, no cross-radar terms), and (iv) three additional seeds for context and control. \TBD{WP-B: results, and whether the gain survives the capacity-matched and shuffled controls}
+\where{Section~4.3, Table~4, Section~5.1.}
+
+\begin{point}{R1.4}
+Context and control checkpoints were selected at different epochs; this should be discussed.
+\end{point}
+\reply We now summarize the full 30-epoch logs (Table~3, Section~4.2). Over epochs 11--30, the context model scores higher than its control in 20 of 20 epochs for seed 2027 and in 15 of 20 for seed 3407 (mean $\meanf$ 0.778 vs 0.709 and 0.776 vs 0.753). At the fixed final epoch, context is ahead for seed 2027 (0.748 vs 0.706) and marginally behind for seed 3407 (0.779 vs 0.782). We conclude in the paper that the seed-2027 gain is not a lucky checkpoint, but that the seed-3407 gain is weaker and checkpoint-dependent.
+\where{Section~4.2, Table~3, Section~5.1.}
+
+\begin{point}{R1.5}
+The model could exploit recording-specific cues, such as the mat location where falls were recorded.
+\end{point}
+\reply We added a shortcut-check subsection. Far from any fall, the anchor probability exceeds 0.3 on 0.09\% of ADL frames and on only 0.72\% of mat frames more than 3~s from a fall; in fall-corpus recordings without a fall it does so on 0.43\% of frames. Activation concentrates within $\pm3$~s of falls (9.3\%) and inside them (48\%). Of the 11 final predictions with tIoU below 0.3 to every event, ten fire early or late around a fall and one lies in ADL. We state that this is negative evidence and not proof, and test the remaining risk with an ablation without the profile descriptors. \TBD{WP-B2a and A8: effect of removing or occluding $U$}
+\where{Section~4.5.}
+
+\begin{point}{R1.6}
+Please justify convolving along the concatenated I/Q axis, or compare it with magnitude or two-channel I/Q inputs.
+\end{point}
+\reply Section~3.3 now explains the layout and its consequences: after strides 4, 4, 2 and pooling to four positions, the final positions approximate I-near, I-far, Q-near and Q-far summaries; only the few windows straddling the I/Q boundary mix the halves; and I/Q relations are learned after pooling. We kept the layout because the submitted weights were trained on it, and we state that amplitude and phase are not computed explicitly. Table~4 compares a magnitude input (184 bins) and I/Q stacked as channels. \TBD{WP-B4 results}
+\where{Section~3.3 (I/Q layout), Table~4.}
+
+\begin{point}{R1.7}
+The codes E35 and D08 are used before they are explained.
+\end{point}
+\reply We now name them the \emph{anchor decoder} (E35) and the \emph{proposal decoder} (D08) at first use in the Introduction, define them in Section~3.5 and the Figure~1 caption, and use only the names in tables and text.
+\where{Section~1, Section~3.5, Figure~1, Tables~1, 3, 5.}
+
+\begin{point}{R1.8}
+Report start and end errors with the same statistics.
+\end{point}
+\reply Both are now given as median and mean: start 0.14~s and 0.393~s, end 0.22~s and 0.381~s.
+\where{Section~4.1.}
+
+\begin{point}{R1.9}
+Five decimal places are excessive.
+\end{point}
+\reply All scores now use three decimals (e.g.\ 0.832, 0.818, 0.824). Full precision is kept only in the machine-readable records of the supplement.
+\where{Throughout.}
+
+\begin{point}{R1.10}
+Explain why the one-strong gate gives the same result as no gate.
+\end{point}
+\reply All 23 proposals that overlap no anchor have at least one context member at $p\ge0.80$ on at least 20\% of their frames. The proposal decoder thresholds the \emph{mean} of the two members at 0.35, so a proposal typically arises when one member is near certain, and the one-strong condition is then already met. Only a condition on the weaker member, as in the dual-support gate, filters these proposals.
+\where{Section~4.4.}
+
+\begin{point}{R1.11}
+Analyse the \texttt{Chute04} falls rejected by the gate; is the gate too strict for this subtype?
+\end{point}
+\reply Of the 17 proposals rejected by the dual-support gate, five overlap an evaluable fall with tIoU $\ge0.3$: four \texttt{Chute04} (tIoU 0.87, 0.70, 0.52, 0.33) and one \texttt{Chute03} (0.40). All five are supported by only one context member (in the other, at most 1.2\% of frames reach 0.35), and the twelve rejected false or ignored proposals show the same pattern. The gate is therefore not specifically too strict for \texttt{Chute04}: these falls lie where the two context models disagree, and relaxing the gate to keep them readmits nearly all rejected false positives (ungated rescue, 60/17/7). We name more diverse context members as the more promising direction. In each of the five cases the supporting member reaches 0.35 on 76--100\% of the proposal frames, so the disagreement is complete rather than marginal (new Table in the supplement).
+\where{Section~5.4, Section~6.}
+
+\begin{point}{R1.12}
+Report runtime and the latency implied by future context.
+\end{point}
+\reply The full pipeline (HDF5 reading, descriptors, six networks, fusion) replays the 2.05~h validation split in 79.6~s on an RTX~3050, about 39~s per radar-hour (Table~6). The algorithmic look-ahead is at least $4+1.28=5.28$~s (4~s of future descriptors plus half the main TCN receptive field) before the context TCN's support and before the decoder waits for the end of an interval. Impulse propagation through the frozen networks now gives the exact look-ahead: 3.98~s for the descriptors, 1.28~s for a base network and 5.34~s for a context network; run on a stream, anchor alarms would come a median 5.4~s after fall onset. A per-stage CPU profile shows that the six networks take 79\% of the time; decoding and fusion are negligible.
+\where{Section~5.5, Table~6.}
+
+%======================================================================
+\section*{Reviewer 2}
+
+\begin{point}{R2.1}
+The gain is small and was selected on the validation set; the paper reads as a position paper rather than a validated method.
+\end{point}
+\reply We accept this criticism and have changed the framing accordingly. The paper no longer claims a statistically supported improvement. It reports intervals for every system and for paired differences (Tables~1--2), all of which include zero, and states in the abstract, Section~5.5 and Section~6 that all scores are selected development estimates. We add a selection-adjusted estimate that re-selects the fusion policy inside each bootstrap resample and evaluates it out of bag, and we state that it corrects only the fusion stage. This estimate is 0.819 for the six fusion policies and 0.814 when controls and 96 gate settings are included, i.e.\ the apparent gain is about the size of the selection optimism. What we do claim is narrower and checkable: a formally defined acceptance rule whose effect on the score is exactly analysable (R2.3), controlled ablations of the context branch (R1.3) and shortcut checks (R1.5).
+\where{Abstract, Section~1 (contributions), Tables~1--2, Section~5.5, Section~6.}
+
+\begin{point}{R2.2}
+F1 at tIoU 0.5 is lower than for the base ensemble.
+\end{point}
+\reply Correct, and now stated in the abstract and Section~4.1: at tIoU 0.5 the final system has the same 48 true positives as the base ensemble and one more false positive (0.744 vs 0.750; blend 0.748). The gain comes from tIoU 0.1 and 0.3. Section~5.3 discusses why: added intervals inherit boundaries from a decoder tuned for sensitivity, so refining their boundaries is a separate problem from accepting them.
+\where{Abstract, Section~4.1, Section~5.3.}
+
+\begin{point}{R2.3}
+The novelty of the anchor constraint is unclear; please define it and compare it with standard smoothing or fusion.
+\end{point}
+\reply Section~3.6 now gives a formal definition and Proposition~1 with three properties: (P1) anchor boundaries are unchanged, (P2) anchors keep their order and rank above every addition, and (P3) under the official greedy matcher every anchor keeps its match. Corollary~1 follows: additions raise $F_{1,\tau}$ if and only if their precision exceeds half the anchors' $F_{1,\tau}$. This explains the observed results exactly: with blend anchors ($F_{1,0.3}=0.846$), ungated additions have precision 8/21 (38\%) and lower F1, whereas gated additions have 3/6 (50\%) and raise it (Section~4.4). We also explain which properties conventional rules violate (averaging, max fusion and smoothing re-decode anchors; temporal NMS can replace anchors and interleave scores; weighted boxes fusion moves boundaries), and we say plainly that the rule is close to a priority union; its contribution is a fixed priority that makes additions analysable, combined with a corroboration gate. Table~5 compares the rule empirically with five conventional fusion rules under the same evaluator and tuning budget. Two conventional rules score higher in sample (union with temporal NMS 0.848, 0.835 after correcting for tuning; temporal weighted-box fusion 0.840), none significantly; we state this and no longer claim a score advantage for our rule, only its structural guarantees and fixed setting.
+\where{Section~3.6, Section~4.4, Table~5, Section~2.4.}
+
+\begin{point}{R2.4}
+No untouched test set is used.
+\end{point}
+\reply We agree that this is the main limitation and state it first in Section~5.5. The challenge segments do not allow a clean held-out split to be built after the fact, since the supplied segments contain both training and validation material. All artifacts were frozen, with checksums in the supplement, before the organizers' hidden-test inference, which is the only independent evaluation. \TBD{WP-C: organizer hidden-test score, if released}
+\where{Section~5.5.}
+
+\begin{point}{R2.5}
+Report uncertainty per stream.
+\end{point}
+\reply Per-stream counts and scores are now reported in the supplement, referenced from Section~4.1. With five streams of unequal size (four to 21 falls), we present them as descriptive rather than as a basis for a stream-level interval. The final system is best on two streams and below the base ensemble on one.
+\where{Section~4.1; supplement.}
+
+\begin{point}{R2.6}
+Runtime and the latency of future context are not reported.
+\end{point}
+\reply Please see our response to R1.12; we also train a past-only (causal) context variant (Table~4) as a first step toward an online version.
+\where{Section~5.5, Tables~4 and~6.}
+
+%======================================================================
+\section*{Reviewer 3}
+
+\begin{point}{R3.1}
+Figure~1 looks like an AI-generated image.
+\end{point}
+\reply The original figures were drawn programmatically from the architecture description (scripts in the supplement), not generated by an image model. We nevertheless agree that Figure~1 had real defects: connectors crossed panel titles, the base branch entered the averaging block from the side, the context-descriptor box was fed only from the motion channels, symbols were typeset inconsistently ($pB$ instead of $p_B$), internal codes were unexplained, and the gate inputs were unlabelled. Figure~2 lacked the connection from radar fusion to the addition node. Both figures have been redrawn with LaTeX typography and consistent notation, and Figure~3 now separates overlapping curves and shows confidence intervals. \TBD{confirm final figure changes from the figures revision}
+\where{Figures~1--3.}
+
+\begin{point}{R3.2}
+More ablation experiments are needed.
+\end{point}
+\reply We added the context ablations of Section~4.3 (Table~4) and the fusion comparison of Section~4.4 (Table~5); see also R1.3 and R2.3.
+\where{Sections~4.3--4.4, Tables~4--5.}
+
+\begin{point}{R3.3}
+References should be numbered in order of appearance in the main body.
+\end{point}
+\reply The bibliography style is now \texttt{unsrt}, which numbers references in order of first citation.
+\where{Bibliography.}
+
+\begin{point}{R3.4}
+At least 30 references are expected, preferably including ABC/IJABC papers.
+\end{point}
+\reply The reference list grows from 24 to 44 entries, all checked against DOI or publisher records. Six are ABC or IJABC papers (on ambient fall detection, activity-model error handling, inertial action localization, ensemble recovery of minority classes and HMM decoding in the ABC2026 challenge). Each new reference supports a specific statement in Sections~1, 2, 3.8 or~5.6.
+\where{Sections~1, 2, 3.8, 5.5; bibliography.}
+
+\begin{point}{R3.5}
+Add introductory text between a section heading and its first subsection.
+\end{point}
+\reply Sections~2, 3, 4 and 5 now open with a short paragraph that states what the section covers and how its subsections are ordered.
+\where{Sections~2--5.}
+
+\begin{point}{R3.6}
+The Discussion and Conclusion are too short.
+\end{point}
+\reply The Discussion now has five subsections: the context branch (with the ablations and epoch analysis), event acceptance and its false-alarm and complexity cost relative to the blend, boundary localization and F1 at tIoU 0.5, subtype errors and context-member disagreement, and scope and limitations. The Conclusion has two paragraphs, on what the evidence shows and what it does not, followed by concrete next steps.
+\where{Sections~5 and~6.}
+
+%======================================================================
+\section*{Reviewer 4}
+
+\begin{point}{R4.1}
+Provide confidence intervals and a paired test.
+\end{point}
+\reply Please see our response to R1.1 (Tables~1--2, Section~3.8). An exact McNemar test on falls detected by only one system gives 3 versus 1 for final versus base ($p=0.63$) and 3 versus 0 for final versus blend ($p=0.25$) at tIoU 0.3.
+\where{Section~3.8, Section~4.1, Tables~1--2.}
+
+\begin{point}{R4.2}
+Soften the claims.
+\end{point}
+\reply Claims such as ``demonstrating the importance of'' have been removed. The abstract and Section~1 state that the paired differences are not statistically resolved on 67 falls, and the Conclusion separates what the evidence shows from what it does not.
+\where{Abstract, Section~1, Sections~5--6.}
+
+\begin{point}{R4.3}
+State that F1 at tIoU 0.5 does not improve and that the gain comes from looser thresholds.
+\end{point}
+\reply Done; see R2.2.
+\where{Abstract, Section~4.1, Section~5.3, Section~6.}
+
+\begin{point}{R4.4}
+Check that predictions are not triggered by segment joins.
+\end{point}
+\reply No final prediction with tIoU below 0.3 to every event lies within 2.2~s of a segment join (583 joins, 358 between two ADL segments); ten of the eleven such predictions fire early or late around a fall, and none lies in a fall-corpus recording without a fall.
+\where{Section~4.5.}
+
+\begin{point}{R4.5}
+Discuss the complexity--benefit trade-off relative to the simpler blend.
+\end{point}
+\reply Table~6 compares networks, parameters, decoders, runtime, FA/h and $\meanf$ with intervals for the base ensemble, the blend and the final system. The blend and final system share the same six networks, so their compute differs only by the proposal decoder and gate, while the final system pays 1.47 additional false alarms per hour for $+0.82$ points with an interval that includes zero. Section~5.2 now recommends the simpler blend when the lowest false-alarm rate is the priority. The per-network CPU profile shows that each network costs about the same (10.7--11.2~s per radar-hour), so the base ensemble needs about two thirds of the compute of the blend and the final system.
+\where{Section~5.2, Table~6.}
+
+\begin{point}{R4.6}
+State in the abstract that the system is offline and non-causal.
+\end{point}
+\reply The second sentence of the abstract now says so, and Sections~1 and~5.5 quantify the look-ahead.
+\where{Abstract, Section~1, Section~5.5.}
+
+\end{document}

@@ -1,0 +1,48 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs,array,graphicx,amsmath,amssymb,xcolor,adjustbox}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{tables/}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\newcommand{\meanf}{\overline{F}_1}
+\title{Supplementary Material for the Revision:\\Context-Augmented Temporal Ensembles with Anchor-Preserving Event Fusion for Continuous UWB Fall Localization}
+\author{Anonymous submission}
+\date{}
+\begin{document}
+\maketitle
+This addendum collects the analyses that the revised paper refers to as ``supplement''. All numbers use the official validation split (67 evaluable falls, official evaluator with \texttt{--ignore-flagged}), which was also used for selection. Every table is produced by the script with the same prefix in \texttt{code/analysis/} or \texttt{code/ablation/}; the raw outputs are in \texttt{results/}. Decoder codes: E35 is the anchor decoder (0.80/0.30, gap 0.40~s, minimum 0.20~s), D08 the proposal decoder (0.35/0.20, 0.20~s, 0.60~s).
+
+\section{Uncertainty: resampling units and paired differences (A1)}
+Intervals with 60, 120 and 300~s blocks and with falls as the resampling unit; the paper reports 120~s blocks.
+\input{tables/A1_paired_ci.tex}
+\clearpage
+\section{Per-stream results (A2)}
+\input{tables/A2_per_stream.tex}
+\section{Selection-adjusted estimate (A3)}
+\input{tables/A3_selection_adjusted.tex}
+\section{Epoch summaries of the submitted context/control pairs (A4)}
+\input{tables/A4_epoch_curves.tex}
+\begin{figure}[!htbp]\centering\includegraphics[width=0.8\linewidth]{A4_epoch_curves.pdf}\caption{Validation $\meanf$ per epoch for the submitted matched-seed context and control runs (fixed proposal decoder).}\end{figure}
+\clearpage
+\section{Conventional fusion baselines (A5)}
+\input{tables/A5_fusion_baselines.tex}
+\section{Look-ahead and runtime (A6)}
+\input{tables/A6_lookahead.tex}
+\input{tables/A6_runtime_cpu.tex}
+\clearpage
+\section{Gate sensitivity (A7)}
+\input{tables/A7_gate_grid.tex}
+\begin{figure}[!htbp]\centering\includegraphics[width=0.8\linewidth]{A7_gate_grid.pdf}\caption{Mean event F1 over the gate grid with blend anchors; the submitted setting is (0.35, 0.20).}\end{figure}
+\clearpage
+\section{Shortcut checks (A8)}
+\input{tables/A8_shortcut_joins.tex}
+\input{tables/A8_occlusion_cpu.tex}
+\section{Rejected proposals that match falls (A9)}
+\input{tables/A9_rejected_proposals.tex}
+\clearpage
+\section{All retrained ablation runs}
+The 26 models of Table~3 of the paper, retrained on one GPU type with the original recipe. Because retraining on different hardware is not bit-reproducible, they are compared only with each other. Code: \texttt{code/ablation/} (\texttt{abl\_prepare.py}, \texttt{abl\_train.py}, \texttt{abl\_queue.py}, \texttt{abl\_aggregate.py}, \texttt{make\_table.py}).
+\input{tables/S_ablation_all.tex}
+\end{document}

@@ -1,0 +1,191 @@
+{
+ "script": "A6_runtime_cpu.py",
+ "script_sha256": "973a5b5afc19c495b1a22c9832feace4b3213a3a471ef697fae0cdb7de5a715f",
+ "common_sha256": "2eab4e77a69995d2e75b961fefc49fe901820405d01c6c298e38b9fa1a25d799",
+ "inputs_sha256": {
+  "C:/workspace/project/ABC2027/data/streams/val/stream_00.h5": "125001b0108ae758a3c481e40d2f7a666a331743112aff17e67078790a208ae4",
+  "C:/workspace/project/ABC2027/data/streams/val/stream_01.h5": "b16193ed09c3ce47cf1e52bf0c32174d3cf9e0554d5375f0f3066f3feec6ca47",
+  "C:/workspace/project/ABC2027/data/streams/val/stream_02.h5": "7d2ae0cd564a2ee1cfda1343048a6bdc1681fca5d2831ad3c3f5cd7283d2ca1b",
+  "C:/workspace/project/ABC2027/data/streams/val/stream_03.h5": "81f422f33ac840c733c3523f1f42a5c21c41e8fc96af6dbb1c54c1ccd4c8cabf",
+  "C:/workspace/project/ABC2027/data/streams/val/stream_04.h5": "fd8b04f9dbdf6458264bdb6546cf2bc28f3a8083e89d1595155506de2376d6dd",
+  "C:/workspace/project/ABC2027/supplementary/checkpoints/best_083204/base_models/member_00.pt": "1fa17f58092b2eafef5398d915a3f7f4330d3504b72f8240160e85d8e3019daa",
+  "C:/workspace/project/ABC2027/supplementary/checkpoints/best_083204/base_models/member_01.pt": "170957961309bae94b50024e5b7bfc27bc9bdff18ee289114b8a108baf555427",
+  "C:/workspace/project/ABC2027/supplementary/checkpoints/best_083204/base_models/member_02.pt": "748e7d46908b810bd6fe372ccd73d51c72e8794e8ca609265092ebb2c772a689",
+  "C:/workspace/project/ABC2027/supplementary/checkpoints/best_083204/base_models/member_03.pt": "cafff950dcb19c706990a02c728b2020d304db87fc668ef22e321042752b10dc",
+  "C:/workspace/project/ABC2027/supplementary/checkpoints/best_083204/base_models/member_04.pt": "34f534318be1d7109551e3558102133088dc0b80a6cc7659122dc9c02aa8c3b0",
+  "C:/workspace/project/ABC2027/supplementary/checkpoints/best_083204/base_models/member_05.pt": "e4eb05d3d812ba13c4dcfe1a723a3edb82909fda8f6b7f088f55b0f561178bb1",
+  "C:/workspace/project/ABC2027/supplementary/checkpoints/best_083204/base_models/pipeline.json": "f675cc471ab3d7ab620cf3fe5610183ea484d8ce8ec650d52a5343f7ad1c5e10",
+  "C:/workspace/project/ABC2027/supplementary/results/validation_rtx3050/members/val_00.members.npz": "3c8b3ee921f3779a432294d18d8d0283407da876fd352029d15c20d5d7bb68ba",
+  "C:/workspace/project/ABC2027/supplementary/results/validation_rtx3050/members/val_01.members.npz": "ed32725654d58a81f22b7f421a4e9594e64af04eb141ba9eb22ea08138563e5d",
+  "C:/workspace/project/ABC2027/supplementary/results/validation_rtx3050/members/val_02.members.npz": "0dfd8788ab7c72347732660afba5953eaa7fb96ecb5cb87d50623b3d1310e65a",
+  "C:/workspace/project/ABC2027/supplementary/results/validation_rtx3050/members/val_03.members.npz": "867093e15a1aae491f72d3cb4ae1b3d57c16a62f6cc25ff30480bdd27e33aeb6",
+  "C:/workspace/project/ABC2027/supplementary/results/validation_rtx3050/members/val_04.members.npz": "f77bade5c6334ad40342e35d434de80fd1eb96da8def66fa671c777c12d9a3e0"
+ },
+ "notes": "A6 (part 2). CPU timing breakdown of the full raw-H5 pipeline (run under WSL ~/abl_env).\n\nReplays the frozen inference on validation streams with per-stage timers:\nH5 read, EMA residual / frame difference, context descriptors, window assembly,\neach of the six networks, decoding + fusion.  Reports seconds per hour of\nthree-radar recording, and checks the CPU member probabilities against the saved\nGPU probabilities.  Note: the machine was shared with a GPU training job, so the\nnumbers are an upper bound for this CPU.\n",
+ "streams": [
+  "val_00",
+  "val_01",
+  "val_02",
+  "val_03",
+  "val_04"
+ ],
+ "summary": {
+  "frames": 368790,
+  "hours": 2.0488333333333335,
+  "total_s": 170.3395709890101,
+  "s_per_radar_hour": 83.13978898023757,
+  "networks_s_per_radar_hour": 65.5049858905109,
+  "realtime_factor": 43.300566962657605,
+  "torch_threads": 6,
+  "cpu": "x86_64",
+  "loadavg_at_end": [
+   5.21044921875,
+   2.5146484375,
+   1.5087890625
+  ],
+  "python": "3.13.18",
+  "torch": "2.15.0+cpu"
+ },
+ "stages": {
+  "1_h5_read": {
+   "seconds": 6.035717426999327,
+   "s_per_radar_hour": 2.9459289483442572,
+   "share": 0.03543344269305889
+  },
+  "2_ema_residual_and_difference": {
+   "seconds": 9.650737906999893,
+   "s_per_radar_hour": 4.71035771918973,
+   "share": 0.05665587773273502
+  },
+  "3_context_descriptors": {
+   "seconds": 9.600563070999215,
+   "s_per_radar_hour": 4.685868252338346,
+   "share": 0.056361320010713305
+  },
+  "4_window_assembly": {
+   "seconds": 10.824912881002547,
+   "s_per_radar_hour": 5.2834521504933925,
+   "share": 0.06354902045456569
+  },
+  "5_network_m0": {
+   "seconds": 22.200783021000916,
+   "s_per_radar_hour": 10.835816979256933,
+   "share": 0.1303325051959492
+  },
+  "5_network_m1": {
+   "seconds": 22.371981158998096,
+   "s_per_radar_hour": 10.919375819896572,
+   "share": 0.1313375455221822
+  },
+  "5_network_m2": {
+   "seconds": 22.172820517004766,
+   "s_per_radar_hour": 10.822168966243275,
+   "share": 0.13016834777889222
+  },
+  "5_network_m3": {
+   "seconds": 22.016029528999752,
+   "s_per_radar_hour": 10.745642005531481,
+   "share": 0.1292478864492395
+  },
+  "5_network_m4": {
+   "seconds": 22.88233110000556,
+   "s_per_radar_hour": 11.168468770847909,
+   "share": 0.1343336194117917
+  },
+  "5_network_m5": {
+   "seconds": 22.564853265999318,
+   "s_per_radar_hour": 11.013513348734719,
+   "share": 0.13246982562528087
+  },
+  "6_decode_and_fusion": {
+   "seconds": 0.018841111000710953,
+   "s_per_radar_hour": 0.009196019360958733,
+   "share": 0.00011060912559141373
+  }
+ },
+ "parameters": {
+  "member_0": 327213,
+  "member_1": 327213,
+  "member_2": 327213,
+  "member_3": 327213,
+  "member_4": 347278,
+  "member_5": 347278,
+  "total": 2003408
+ },
+ "reproduction_vs_saved_gpu": {
+  "val_00": {
+   "frames": 88189,
+   "max_abs_diff_per_member": {
+    "0": 5.513429641723633e-06,
+    "1": 1.6093254089355469e-06,
+    "2": 5.543231964111328e-06,
+    "3": 2.8014183044433594e-06,
+    "4": 3.0994415283203125e-06,
+    "5": 4.231929779052734e-06
+   },
+   "final_events_identical": true,
+   "n_events": 22,
+   "wall_s": 44.306284518999746
+  },
+  "val_01": {
+   "frames": 88421,
+   "max_abs_diff_per_member": {
+    "0": 4.0531158447265625e-06,
+    "1": 1.6093254089355469e-06,
+    "2": 3.844499588012695e-06,
+    "3": 2.8908252716064453e-06,
+    "4": 2.86102294921875e-06,
+    "5": 4.32133674621582e-06
+   },
+   "final_events_identical": true,
+   "n_events": 21,
+   "wall_s": 39.302574898999865
+  },
+  "val_02": {
+   "frames": 88084,
+   "max_abs_diff_per_member": {
+    "0": 5.364418029785156e-06,
+    "1": 2.384185791015625e-06,
+    "2": 6.9141387939453125e-06,
+    "3": 2.1457672119140625e-06,
+    "4": 3.6954879760742188e-06,
+    "5": 5.4836273193359375e-06
+   },
+   "final_events_identical": true,
+   "n_events": 21,
+   "wall_s": 41.315835418999995
+  },
+  "val_03": {
+   "frames": 88526,
+   "max_abs_diff_per_member": {
+    "0": 4.708766937255859e-06,
+    "1": 2.086162567138672e-06,
+    "2": 2.771615982055664e-06,
+    "3": 1.9669532775878906e-06,
+    "4": 2.384185791015625e-06,
+    "5": 2.682209014892578e-06
+   },
+   "final_events_identical": true,
+   "n_events": 6,
+   "wall_s": 47.567429547999836
+  },
+  "val_04": {
+   "frames": 15570,
+   "max_abs_diff_per_member": {
+    "0": 3.2782554626464844e-06,
+    "1": 1.4901161193847656e-06,
+    "2": 3.874301910400391e-06,
+    "3": 1.430511474609375e-06,
+    "4": 2.2649765014648438e-06,
+    "5": 2.8312206268310547e-06
+   },
+   "final_events_identical": true,
+   "n_events": 4,
+   "wall_s": 7.5366260239998155
+  }
+ },
+ "gpu_reference": {
+  "note": "revision plan 2.6: run.py validate on RTX 3050, 5 streams (2.05 h) in 79.6 s incl. H5, features, 6 networks, fusion",
+  "s_per_radar_hour": 38.8520109332292
+ }
+}

@@ -1,0 +1,46 @@
+\begin{table}[!htbp]\centering\footnotesize
+\caption{All 26 retrained ablation runs (one GPU type, recipe of Section~3.7 of the paper). Selected epoch by the fixed proposal decoder; TP/FP/FN and FA/h at tIoU 0.3 at that epoch; mean over epochs 11--30 and the value at epoch 30.}
+\label{tab:ablation_all}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrcrrrr}
+\toprule
+Arm & Seed & Params & Ep. & $\overline{F}_1$ & TP/FP/FN & FA/h & $F_{1,0.5}$ & Ep.\ 11--30 & Ep.\ 30\\
+\midrule
+Control & 2027 & 327,213 & 14 & 0.754 & 53/17/14 & 8.30 & 0.672 & 0.725 & 0.745\\
+Control & 3407 & 327,213 & 24 & 0.731 & 51/17/16 & 8.30 & 0.622 & 0.696 & 0.687\\
+Control & 4242 & 327,213 & 13 & 0.731 & 55/24/12 & 11.71 & 0.630 & 0.683 & 0.671\\
+Control & 5151 & 327,213 & 16 & 0.773 & 57/20/10 & 9.76 & 0.694 & 0.748 & 0.749\\
+Control & 6060 & 327,213 & 23 & 0.743 & 55/17/12 & 8.30 & 0.590 & 0.719 & 0.729\\
+\midrule
+Context & 2027 & 347,278 & 13 & 0.809 & 57/12/10 & 5.86 & 0.706 & 0.756 & 0.741\\
+Context & 3407 & 347,278 & 17 & 0.793 & 53/12/14 & 5.86 & 0.712 & 0.768 & 0.769\\
+Context & 4242 & 347,278 & 25 & 0.783 & 55/15/12 & 7.32 & 0.730 & 0.752 & 0.779\\
+Context & 5151 & 347,278 & 24 & 0.776 & 52/15/15 & 7.32 & 0.701 & 0.748 & 0.769\\
+Context & 6060 & 347,278 & 12 & 0.795 & 56/17/11 & 8.30 & 0.714 & 0.771 & 0.780\\
+\midrule
+Capacity-matched control & 2027 & 346,017 & 13 & 0.740 & 50/19/17 & 9.27 & 0.647 & 0.701 & 0.700\\
+Capacity-matched control & 3407 & 346,017 & 19 & 0.723 & 54/20/13 & 9.76 & 0.610 & 0.696 & 0.700\\
+\midrule
+Shuffled context & 2027 & 347,278 & 30 & 0.708 & 47/16/20 & 7.81 & 0.631 & 0.679 & 0.708\\
+Shuffled context & 3407 & 347,278 & 30 & 0.736 & 47/11/20 & 5.37 & 0.640 & 0.705 & 0.736\\
+\midrule
+Context, no $U$ & 2027 & 347,278 & 23 & 0.802 & 59/12/8 & 5.86 & 0.681 & 0.765 & 0.772\\
+Context, no $U$ & 3407 & 347,278 & 10 & 0.810 & 59/14/8 & 6.83 & 0.700 & 0.791 & 0.792\\
+\midrule
+Context, past only & 2027 & 347,278 & 8 & 0.733 & 56/18/11 & 8.79 & 0.567 & 0.682 & 0.692\\
+Context, past only & 3407 & 347,278 & 28 & 0.723 & 48/16/19 & 7.81 & 0.611 & 0.702 & 0.713\\
+\midrule
+Context, $h=1$~s & 2027 & 347,278 & 19 & 0.764 & 52/18/15 & 8.79 & 0.701 & 0.736 & 0.747\\
+Context, $h=1$~s & 3407 & 347,278 & 22 & 0.720 & 53/17/14 & 8.30 & 0.599 & 0.687 & 0.676\\
+\midrule
+Context, no cross-radar & 2027 & 347,278 & 10 & 0.793 & 55/10/12 & 4.88 & 0.697 & 0.766 & 0.770\\
+Context, no cross-radar & 3407 & 347,278 & 26 & 0.781 & 54/13/13 & 6.35 & 0.672 & 0.763 & 0.775\\
+\midrule
+Control, magnitude & 2027 & 327,213 & 13 & 0.769 & 56/21/11 & 10.25 & 0.681 & 0.720 & 0.723\\
+Control, magnitude & 3407 & 327,213 & 16 & 0.789 & 59/21/8 & 10.25 & 0.721 & 0.766 & 0.778\\
+\midrule
+Control, I/Q channels & 2027 & 327,861 & 26 & 0.662 & 48/18/19 & 8.79 & 0.511 & 0.635 & 0.633\\
+Control, I/Q channels & 3407 & 327,861 & 23 & 0.749 & 53/18/14 & 8.79 & 0.638 & 0.730 & 0.731\\
+\bottomrule
+\end{tabular}
+\end{table}
